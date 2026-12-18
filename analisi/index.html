@@ -2581,6 +2581,28 @@ function readJSON(id, url) {
     }
     return;
   }
+  if ((m = /^#arg=([a-z0-9]+)\.(\d+)$/.exec(h))) {
+    clear();
+    var pa = m[1], kk = +m[2];
+    var firstFree = function (key) { var st = eval('store'), d = (st.done || {})[key] || {}, i = 0; while (d[i] != null && i < 2000) i++; var tp = (eval('DB').topics || []).find(function (t) { return String(t.k) === key; }); return tp && i < tp.items.length ? i : 0; };
+    if (ID === 'chimica') {
+      var it2 = +pa[1] || 1;
+      when(function () { return has('selectIt') && document.querySelector('.itcard'); }, function () {
+        Promise.resolve(eval('selectIt')(it2)).then(function () {
+          when(function () { return !busy() && has('DB'); }, function () {
+            var st = eval('store'); st.lvl = 'base'; eval('save')(); if (has('setLvlUI')) eval('setLvlUI')();
+            eval('go')({ v: 'topic', k: kk, i: firstFree(String(kk)), shown: false, sel: null, hist: [] });
+          });
+        });
+      });
+    } else {
+      when(function () { return has('DB') && !busy(); }, function () {
+        var i0 = firstFree(String(kk));
+        eval('go')(ID === 'analisi' ? { v: 'topic', k: kk, i: i0, shown: false, sel: null, val: '', hist: [] } : { v: 'topic', k: kk, i: i0, shown: false, sel: null, inp: '', hist: [] });
+      });
+    }
+    return;
+  }
   if ((m = /^#tr=([A-Za-z0-9_-]+)$/.exec(h))) {
     clear();
     var id = m[1];

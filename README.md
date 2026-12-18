@@ -8,6 +8,8 @@ App web (PWA, funziona anche offline) che riunisce gli eserciziari del primo ann
 
 **Inquadra.** Fotografi un esercizio stampato e il testo viene letto direttamente sul telefono (Tesseract, senza inviare la foto a nessuno). L'esercizio viene poi ritrovato tra i 46.000 delle tre materie e si apre con la soluzione passo passo.
 
+**Megaquiz.** Per ogni materia c'è una prova lunga da 30 domande, pesata sugli argomenti che escono davvero agli esami: per Analisi le domande del prof e 28 tracce vere, per Chimica le domande delle prove passate, per Informatica la teoria d'esame e le 27 tracce. Alla fine mostra le lacune in ordine di importanza e, da lì in poi, la sessione di Oggi ci lavora sopra.
+
 **Le materie.**
 - **Analisi 1**: 20 argomenti con 10.000 esercizi e 100 tracce dello scritto.
 - **Chimica**: primo e secondo itinere, livello base e avanzato, simulazioni del test.
