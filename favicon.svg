@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="bgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1146"/><stop offset=".55" stop-color="#120a26"/><stop offset="1" stop-color="#070611"/></linearGradient>
+<radialGradient id="glf" cx=".18" cy=".1" r=".75"><stop offset="0" stop-color="#ff6b5b" stop-opacity=".62"/><stop offset="1" stop-color="#ff6b5b" stop-opacity="0"/></radialGradient>
+<radialGradient id="gvf" cx=".95" cy="1" r=".7"><stop offset="0" stop-color="#7b69ff" stop-opacity=".5"/><stop offset="1" stop-color="#7b69ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="gbf" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#ffc857"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+<linearGradient id="gof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd27a" stop-opacity=".25"/><stop offset=".5" stop-color="#ffe7a6" stop-opacity=".95"/><stop offset="1" stop-color="#ffd27a" stop-opacity=".35"/></linearGradient>
+<radialGradient id="p1f" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#d9fff6"/><stop offset=".35" stop-color="#1fc3a7"/><stop offset="1" stop-color="#0a5a4e"/></radialGradient>
+<radialGradient id="p2f" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ece8ff"/><stop offset=".35" stop-color="#8f7dff"/><stop offset="1" stop-color="#3a2a9e"/></radialGradient>
+<radialGradient id="p3f" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#e2efff"/><stop offset=".35" stop-color="#3d8bff"/><stop offset="1" stop-color="#123f9a"/></radialGradient>
+<clipPath id="frontf"><rect x="0" y="282.0" width="512" height="512"/></clipPath>
+<clipPath id="backf"><rect x="0" y="0" width="512" height="282.0"/></clipPath>
+<filter id="shf" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8.0" stdDeviation="10.0" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="512" height="512" rx="116.0" fill="url(#bgf)"/>
+<rect width="512" height="512" rx="116.0" fill="url(#glf)"/>
+<rect width="512" height="512" rx="116.0" fill="url(#gvf)"/>
+<g transform="rotate(-16 256.0 282.0)" clip-path="url(#backf)"><ellipse cx="256.0" cy="282.0" rx="214.0" ry="64.0" fill="none" stroke="url(#gof)" stroke-width="11.0"/></g>
+<circle cx="56.7" cy="316.4" r="25.0" fill="url(#p1f)"/>
+<path d="M124.33333333333333 405.0V119.0H247.83333333333331Q274.7 119.0 296.15 123.54999999999998Q317.6 128.09999999999997 332.76666666666665 137.41666666666666Q347.93333333333334 146.73333333333335 355.95000000000005 161.25Q363.9666666666667 175.76666666666665 363.9666666666667 195.7Q363.9666666666667 212.6 356.8166666666667 225.16666666666666Q349.6666666666667 237.73333333333332 334.5 245.5333333333333Q319.3333333333333 253.33333333333331 294.2 255.93333333333334V263.29999999999995Q335.8 265.9 355.73333333333335 283.23333333333335Q375.6666666666667 300.56666666666666 375.6666666666667 330.0333333333333Q375.6666666666667 355.1666666666667 362.23333333333335 371.6333333333333Q348.8 388.1 322.8 396.55Q296.8 405.0 258.6666666666667 405.0ZM191.06666666666666 349.5333333333333H256.06666666666666Q282.5 349.5333333333333 295.06666666666666 341.95Q307.6333333333333 334.3666666666667 307.6333333333333 317.9Q307.6333333333333 299.7 292.4666666666667 290.6Q277.3 281.5 246.10000000000002 281.5H191.06666666666666ZM191.06666666666666 239.03333333333333H236.56666666666666Q267.3333333333333 239.03333333333333 281.6333333333333 230.58333333333331Q295.93333333333334 222.13333333333333 295.93333333333334 205.23333333333332Q295.93333333333334 188.76666666666665 282.7166666666667 181.18333333333334Q269.5 173.6 242.63333333333333 173.6H191.06666666666666Z" fill="url(#gbf)" filter="url(#shf)"/>
+<g transform="rotate(-16 256.0 282.0)" clip-path="url(#frontf)"><ellipse cx="256.0" cy="282.0" rx="214.0" ry="64.0" fill="none" stroke="url(#gof)" stroke-width="11.0"/></g>
+<circle cx="445.9" cy="258.8" r="19.0" fill="url(#p2f)"/>
+<circle cx="195.3" cy="361.1" r="22.0" fill="url(#p3f)"/>
+</svg>

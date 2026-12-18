@@ -1,0 +1,36 @@
+/* ByBle PoliTo: la home e ogni materia hanno la propria cache; una materia si salva la prima volta che la apri */
+const V = {"analisi": "byble-analisi-a9121f7a", "chimica": "byble-chimica-7d9bec7d", "informatica": "byble-informatica-11fd8707", "py": "byble-python-0.29.5", "core": "byble-core-4c85fa3e"};
+const CORE = ['./', 'manifest.webmanifest', 'favicon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+const BASE = new URL('./', self.location).href;
+function norm(url) { const u = new URL(url); u.search = ''; u.hash = ''; if (u.pathname.endsWith('/index.html')) u.pathname = u.pathname.slice(0, -10); return u.href; }
+function bucket(href) {
+  const rel = href.slice(BASE.length);
+  if (rel.startsWith('informatica/py/')) return V.py;
+  for (const s of ['analisi', 'chimica', 'informatica']) if (rel === s + '/' || rel.startsWith(s + '/')) return V[s];
+  return V.core;
+}
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(V.core).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  const keep = Object.values(V);
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('byble-') && !keep.includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET' || !req.url.startsWith(BASE)) return;
+  const key = norm(req.url);
+  e.respondWith((async () => {
+    const c = await caches.open(bucket(key));
+    const hit = await c.match(key);
+    if (hit) return hit;
+    try {
+      const r = await fetch(req);
+      if (r.ok && r.type === 'basic') c.put(key, r.clone());
+      return r;
+    } catch (x) {
+      if (req.mode === 'navigate') { const h = await (await caches.open(V.core)).match(BASE); if (h) return h; }
+      throw x;
+    }
+  })());
+});
