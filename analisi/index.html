@@ -1208,6 +1208,8 @@ p, li, .lead, small { text-wrap: pretty; }
 .tool:hover { background: var(--hover) !important; }
 .tool .ti { background: transparent !important; border: 1px solid var(--line) !important; border-radius: var(--r-m) !important; }
 .tool.wide .ti { color: var(--s-informatica); border-color: color-mix(in srgb, var(--s-informatica) 40%, var(--line)) !important; }
+.tool.wide[data-s="analisi"] .ti { color: var(--s-analisi); border-color: color-mix(in srgb, var(--s-analisi) 40%, var(--line)) !important; }
+.tool.wide[data-s="chimica"] .ti { color: var(--s-chimica); border-color: color-mix(in srgb, var(--s-chimica) 40%, var(--line)) !important; }
 .sec-h h2 { font-size: 1.3rem !important; }
 .ex-list { gap: 0 !important; border-top: 1px solid var(--line); }
 .ex { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; padding: 14px 2px 16px !important; }
@@ -1245,8 +1247,8 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
   --lv-paper: #16181d; --lv-grid: rgba(150, 175, 230, .075); --lv-ink: #ebe8df; --lv-dim: #8d93a1; --lv-acc: #7fb0ff; --lv-red: #ff8a73; --lv-ok: #5fd39a;
   --lv-mark: rgba(255, 205, 40, .2); --lv-markb: rgba(127, 176, 255, .16); --lv-ctl: #ebe8df; --lv-line: rgba(235, 232, 223, .12);
 }
-:root[data-subj="analisi"] { --lv-acc: #0f7a5c; } :root[data-subj="analisi"][data-theme="dark"] { --lv-acc: #4fd1a5; }
-:root[data-subj="chimica"] { --lv-acc: #b4531a; } :root[data-subj="chimica"][data-theme="dark"] { --lv-acc: #f0a35e; }
+:root[data-subj="analisi"] { --lv-acc: #0a6b4f; } :root[data-subj="analisi"][data-theme="dark"] { --lv-acc: #4fd1a5; }
+:root[data-subj="chimica"] { --lv-acc: #9a4310; } :root[data-subj="chimica"][data-theme="dark"] { --lv-acc: #f0a35e; }
 .lav { display: grid; gap: 0; border: 1px solid var(--lv-line); border-radius: 12px; overflow: hidden; background: var(--lv-paper); outline: none; }
 .lav:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--lv-acc) 45%, transparent); }
 .lav-stage { background: var(--lv-paper); }
@@ -1321,6 +1323,152 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .lav rect.lv-orb { fill: none; stroke: var(--lv-ink); stroke-width: 1.2; opacity: .75; }
 .lav .lv-el .lv-stroke, .lav .lv-el .lv-head { stroke-width: 1.8; }
 
+/* ===== Impara (Analisi, Chimica): elenco, lezione, esempio svolto sul quaderno, «Prova tu» ===== */
+.imp.narrow { max-width: 760px; margin: 0 auto; padding: 4px 2px 24px; }
+.imp .lnk { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; padding: 8px 2px; min-height: 40px; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px; }
+.imp .lnk:hover { text-decoration-color: currentColor; }
+.imp .lnk:disabled { color: var(--faint); cursor: default; text-decoration: none; }
+.imp .sechead h1 { margin: 6px 0 8px; }
+.imp .sechead p { color: var(--muted); margin: 0 0 14px; max-width: 62ch; line-height: 1.55; }
+.imp .summary { display: flex; gap: 28px; margin: 6px 0 18px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.imp .summary .stat { display: grid; gap: 2px; }
+.imp .summary .stat b { font-size: 1.55rem; line-height: 1; }
+.imp .summary .stat span { color: var(--muted); font-size: .82rem; }
+.imp .imp-it { display: inline-flex; margin: 0 0 14px; }
+.imp .imp-it button { min-height: 40px; }
+.imp .lnext { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; text-align: left; color: var(--ink); font: inherit; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); border-radius: var(--r-l); padding: 14px 16px; cursor: pointer; transition-property: transform, border-color; transition-duration: var(--d1); }
+.imp .lnext:hover { border-color: var(--accent); }
+.imp .lnext:active { transform: scale(.985); }
+.imp .lnn { width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; background: var(--accent); color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.imp .lnt { display: grid; gap: 3px; min-width: 0; }
+.imp .lnt small { color: var(--accent); font-weight: 700; font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; }
+.imp .lnt b { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.22; }
+.imp .lnt > span { color: var(--muted); font-size: .9rem; }
+.imp .lgo { font-size: 1.4rem; color: var(--accent); }
+.imp .lblk { font-size: 1.12rem; margin: 26px 2px 6px; color: var(--ink); }
+.imp .trlist { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.imp .trow2 { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; text-align: left; color: var(--ink); font: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 12px 4px; cursor: pointer; transition-property: background-color; transition-duration: var(--d1); }
+.imp .trow2:hover { background: var(--hover); }
+.imp .trow2 .tid { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 1rem; border: 1px solid var(--line2); color: var(--muted); font-variant-numeric: tabular-nums; }
+.imp .trow2.part .tid { border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent); }
+.imp .trow2.ok .tid { background: var(--ok); border-color: var(--ok); color: var(--ok-ink); }
+.imp .trow2 .tt b { display: block; font-weight: 600; font-size: 1rem; line-height: 1.3; }
+.imp .trow2 .tt small { display: block; color: var(--muted); font-size: .84rem; margin-top: 2px; line-height: 1.4; }
+.imp .lprog { display: inline-flex; gap: 4px; align-items: center; }
+.imp .lprog i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--line2); display: inline-block; }
+.imp .lprog i.on { background: var(--ok); border-color: var(--ok); }
+.imp .lnt .lprog { margin-top: 4px; }
+.imp .vfoot { margin-top: 22px; }
+
+/* ---------------------------------------------- lezione */
+.imp.lesson { line-height: 1.62; }
+.imp.lesson > p, .imp.lesson .box p, .imp.lesson li { font-size: 1.01rem; }
+.imp .imp-back { margin: 0 0 4px -2px; text-decoration: none; }
+.imp .lkick { margin: 6px 0 0; color: var(--accent); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+.imp.lesson h1 { margin: 4px 0 12px; }
+.imp .lgoal { margin: 0 0 18px; padding: 0 0 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.imp .lgoal b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.imp .box { margin: 16px 0; padding: 2px 0 2px 16px; border-left: 3px solid var(--line2); border-radius: 0; background: none; }
+.imp .box .bt { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; margin: 4px 0 2px; }
+.imp .box p { margin: 4px 0 6px; }
+.imp .box.idea { border-left-color: var(--ok); } .imp .box.idea .bt { color: var(--ok); }
+.imp .box.trappola { border-left-color: var(--bad); } .imp .box.trappola .bt { color: var(--bad); }
+.imp .box.segnali { border-left-color: var(--accent); } .imp .box.segnali .bt { color: var(--accent); }
+.imp .box.casi { border-left-color: var(--xp); } .imp .box.casi .bt { color: var(--xp); }
+.imp .box.nota .bt { color: var(--muted); }
+.imp .imp-math { margin: 14px 0; padding: 10px 0; text-align: center; overflow-x: auto; overflow-y: hidden; font-size: 1.06rem; }
+.imp .imp-met { margin: 18px 0; padding: 14px 16px 6px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface); }
+.imp .imp-met .bt { font-family: var(--font-display); font-weight: 600; font-size: 1.06rem; margin-bottom: 6px; }
+.imp .imp-met ol { list-style: none; counter-reset: st; margin: 0; padding: 0; }
+.imp .imp-met li { counter-increment: st; position: relative; padding: 0 0 10px 38px; }
+.imp .imp-met li::before { content: counter(st); position: absolute; left: 0; top: .1em; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 .82rem/1 var(--font-body); background: var(--accent); color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.imp .imp-tabw { overflow-x: auto; margin: 14px 0; }
+.imp .imp-tab { border-collapse: collapse; width: 100%; font-size: .95rem; }
+.imp .imp-tab th { text-align: left; font-weight: 600; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; padding: 6px 10px; border-bottom: 1px solid var(--line2); }
+.imp .imp-tab td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.imp .imp-h3 { font-size: 1.18rem !important; margin: 26px 0 8px; }
+.imp .imp-h4 { font-family: var(--font-display); font-weight: 600; font-size: 1.04rem; margin: 16px 0 8px; }
+.imp-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 30px 0 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+.imp-nav .lnk { text-align: left; max-width: 45%; }
+
+/* ---------------------------------------------- esempio svolto: righe sul foglio a quadretti */
+.dv { display: grid; border: 1px solid var(--lv-line); border-radius: 12px; overflow: hidden; background: var(--lv-paper); color: var(--lv-ink); outline: none; }
+.dv:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--lv-acc) 45%, transparent); }
+.dv-q { padding: 12px 16px; border-bottom: 1px solid var(--lv-line); font-size: .98rem; line-height: 1.55; }
+.dv-paper { padding: 10px 14px 12px; background-image: linear-gradient(var(--lv-grid) 1px, transparent 1px), linear-gradient(90deg, var(--lv-grid) 1px, transparent 1px); background-size: 20px 20px; background-position: -1px -1px; }
+.dv-r { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, .85fr); gap: 4px 12px; align-items: center; padding: 6px 4px; border-radius: 8px; transition-property: opacity, background-color; transition-duration: 200ms; }
+.dv-r.off { display: none; }
+.dv-r.cur { background: var(--lv-markb); }
+.dv-r .dv-i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 .72rem/1 var(--font-body); border: 1.5px solid var(--lv-acc); color: var(--lv-acc); font-variant-numeric: tabular-nums; }
+.dv-r.fin .dv-i { background: var(--lv-ok); border-color: var(--lv-ok); color: var(--lv-paper); }
+.dv-m { overflow-x: auto; overflow-y: hidden; padding: 4px 0; font-size: 1.04rem; }
+.dv-m .katex { color: var(--lv-ink); }
+.dv-n { font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-size: 1.22rem; line-height: 1.25; color: var(--lv-acc); }
+.dv-n .katex { font-size: .78em; color: var(--lv-acc); }
+.dv-r:not(:has(.dv-m)) .dv-n, .dv-r.fin .dv-n { grid-column: 2 / -1; }
+.dv-r.fin .dv-n { color: var(--lv-ok); font-weight: 600; }
+.dv .lav-bar { border-top: 1px solid var(--lv-line); }
+.dv .dv-all { color: var(--lv-acc); font-weight: 600; font-size: .86rem; background: none; border: 0; min-height: 40px; padding: 0 6px; cursor: pointer; }
+.dv.playing .lav-play .i-play { display: none; } .dv.playing .lav-play .i-pause { display: block; }
+@media (max-width: 600px) {
+  .dv-r { grid-template-columns: 24px minmax(0, 1fr); }
+  .dv-r .dv-n { grid-column: 2; }
+  .dv-paper { padding: 8px 8px 10px; }
+}
+
+/* ---------------------------------------------- Prova tu */
+.imp-try { margin: 26px 0 8px; }
+.try { border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: var(--r-xl); padding: 14px 16px 10px; background: var(--surface); }
+.try-h { display: flex; align-items: center; gap: 12px; }
+.try-h .sp { flex: 1; }
+.try-k { font-family: var(--font-display); font-weight: 600; font-size: 1.14rem; }
+.try-h .lnk { padding: 6px 2px; text-decoration: none; white-space: nowrap; }
+.try-h { flex-wrap: wrap; row-gap: 0; }
+.try-q { margin: 10px 0 12px; font-size: 1.04rem; line-height: 1.6; }
+.try-q .katex-display, .try-q .katex { font-size: 1.06em; }
+.try-a { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.try-in { flex: 1 1 180px; min-width: 0; height: 44px; padding: 0 12px; border-radius: var(--r-m); border: 1px solid var(--line2); background: var(--bg); color: var(--ink); font: 500 1.05rem/1 var(--font-body); font-variant-numeric: tabular-nums; transition-property: border-color, box-shadow; transition-duration: var(--d1); }
+.try-in:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.try-in.ok { border-color: var(--ok); background: var(--ok-soft); }
+.try-in.bad { border-color: var(--bad); background: var(--bad-soft); }
+.try-u { color: var(--muted); font-size: .95rem; }
+.try-a .btn { height: 44px; }
+.try-how { margin: 6px 0 0; }
+.try-opts { display: grid; gap: 8px; }
+.try .opt { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; width: 100%; min-height: 46px; padding: 8px 12px; border-radius: var(--r-m); border: 1px solid var(--line2); background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; transition-property: border-color, background-color, transform; transition-duration: var(--d1); }
+.try .opt:hover:not(:disabled) { border-color: var(--accent); }
+.try .opt:active:not(:disabled) { transform: scale(.99); }
+.try .opt .ol { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; font-weight: 700; font-size: .8rem; border: 1px solid var(--line2); color: var(--muted); }
+.try .opt.ok { border-color: var(--ok); background: var(--ok-soft); } .try .opt.ok .ol { background: var(--ok); color: var(--ok-ink); border-color: var(--ok); }
+.try .opt.bad { border-color: var(--bad); background: var(--bad-soft); opacity: .8; }
+.try .opt:disabled { cursor: default; }
+.try-fb { margin-top: 10px; }
+.try-fb:empty { display: none; }
+.try-fb > p { margin: 0; padding: 10px 12px; border-radius: var(--r-m); line-height: 1.5; }
+.try-fb.bad > p { background: var(--bad-soft); }
+.try-fb.warn > p { background: var(--xp-soft); }
+.try-fb.seen > p { background: var(--accent-soft); }
+.try-fb.ok .fbh { margin: 0; }
+.try-next { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.try-hl { display: grid; gap: 6px; }
+.try-hl:empty { display: none; }
+.try-hl { margin-top: 10px; }
+.try-hint-r { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 10px; border-radius: var(--r-m); background: var(--lv-paper); border: 1px solid var(--lv-line); color: var(--lv-ink); }
+.try-hint-r .dv-i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 .72rem/1 var(--font-body); border: 1.5px solid var(--lv-acc); color: var(--lv-acc); margin-top: 3px; }
+.try-hint-r .dv-m { padding: 2px 0 0; }
+.try-tools { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 4px; }
+.try-solbox:empty { display: none; }
+.try-solbox .lav-cta { margin-top: 10px; }
+@media (max-width: 520px) {
+  .imp .lnext { grid-template-columns: 44px minmax(0, 1fr); }
+  .imp .lnn { width: 44px; height: 44px; font-size: 1.15rem; }
+  .imp .lgo { display: none; }
+  .imp .summary { gap: 20px; }
+  .try { padding: 12px 12px 8px; }
+  .imp-nav .lnk { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .imp .lnext, .imp .trow2, .try .opt { transition: none; } }
+
 </style>
 </head>
 <body>
@@ -1330,6 +1478,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
     <div class="brand"><span class="tile-mini" aria-hidden="true">∫</span><span class="bt">Analisi 1</span></div>
     <span class="spacer-m"></span>
     <div class="tabs main-tabs" role="tablist" aria-label="Sezioni">
+      <button id="tab-imp" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.6c3.2 2.2 7.8 2.2 11 0v-4.6"/><path d="M21.5 9.5v5"/></svg>Impara</button>
       <button id="tab-quiz" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg>Sentiero</button>
       <button id="tab-exam" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h11v13.5a3.5 3.5 0 0 1-3.5 3.5H6.5A3.5 3.5 0 0 1 3 16.5V16h11v.5a3.5 3.5 0 0 0 3.5 3.5"/><path d="M8 3a3 3 0 0 0-3 3v10M11 8h5M11 12h5"/></svg>Esame</button>
       <button id="tab-stats" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M10.5 20V5M16 20v-6M20.5 20h-18"/></svg>Progressi</button>
@@ -1340,6 +1489,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 </header>
 <main id="main"><p class="muted">Caricamento degli esercizi…</p></main>
 <nav class="dock" id="dock" aria-label="Sezioni">
+  <button data-dock="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.6c3.2 2.2 7.8 2.2 11 0v-4.6"/><path d="M21.5 9.5v5"/></svg><span>Impara</span></button>
   <button data-dock="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg><span>Sentiero</span></button>
   <button data-dock="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h11v13.5a3.5 3.5 0 0 1-3.5 3.5H6.5A3.5 3.5 0 0 1 3 16.5V16h11v.5a3.5 3.5 0 0 0 3.5 3.5"/><path d="M8 3a3 3 0 0 0-3 3v10M11 8h5M11 12h5"/></svg><span>Esame</span></button>
   <button data-dock="form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Formulario</span></button>
@@ -3282,6 +3432,29 @@ const LMATH = (() => {
     return best;
   }
   /* ======================================================== generatori per argomento */
+  function derivScene(src, f, x0, y0, m, g) {
+    const dom = domainAround(f, x0, 2.2); if (!dom) return null;
+    const yr = yRange([f], dom[0], dom[1], [y0]); if (!yr) return null;
+    const F = frame(dom[0], dom[1], yr[0], yr[1]);
+    const steps = [];
+    steps.push({ say: 'Il grafico di ' + tex('f(x)=' + src) + ' e il punto ' + tex('P=(' + M.texNum(x0) + ',\\ ' + M.texNum(y0) + ')') + '.', ops: F.ops.concat([{ o: 'path', id: 'f', d: pathOf(f, F), cls: 'lv-curve', dur: 1000, at: 0.2 }, { o: 'dot', id: 'P', cx: F.sx(x0), cy: F.sy(y0), at: 0.8 }]) });
+    const line = (mm, id, cls) => { const xa = dom[0], xb = dom[1]; return { o: 'line', id, x1: F.sx(xa), y1: F.sy(y0 + mm * (xa - x0)), x2: F.sx(xb), y2: F.sy(y0 + mm * (xb - x0)), cls }; };
+    let prev = null;
+    const hs = [1.2, 0.6, 0.25, 0.08].map(h => h * (dom[1] - dom[0]) / 4.4);
+    hs.forEach((h, j) => {
+      const x1 = x0 + h, y1 = f(x1); if (!isFinite(y1)) return;
+      const mm = (y1 - y0) / h, ops = [];
+      if (prev) { ops.push({ o: 'hide', id: prev[0] }, { o: 'hide', id: prev[1] }); }
+      ops.push(line(mm, 's' + j, 'lv-faint-s'), { o: 'dot', id: 'Q' + j, cx: F.sx(x1), cy: F.sy(y1), cls: 'lv-dot2' });
+      prev = ['s' + j, 'Q' + j];
+      steps.push({ say: (j ? 'Più vicino: ' : 'Una retta secante passa per ' + tex('P') + ' e per un punto vicino ' + tex('Q') + '. ') + 'pendenza ' + tex('\\frac{f(x_0+h)-f(x_0)}{h} \\approx ' + (Math.round(mm * 1000) / 1000).toString().replace('-', '-')) + ' con ' + tex('h = ' + (Math.round(h * 1000) / 1000)), ops });
+    });
+    const ops = [];
+    if (prev) ops.push({ o: 'hide', id: prev[0] }, { o: 'hide', id: prev[1] });
+    ops.push(line(m, 'tg', 'lv-curve2 lv-stroke'));
+    steps.push({ say: 'Quando ' + tex('h \\to 0') + ' le secanti diventano la <b>retta tangente</b>: pendenza ' + tex("f'(" + M.texNum(x0) + ') = ' + M.texNum(m)) + '. Equazione: ' + tex('y = ' + M.texNum(y0) + (m >= 0 ? ' + ' : ' - ') + M.texNum(Math.abs(m)) + '\\,(x' + (x0 ? (x0 > 0 ? ' - ' + x0 : ' + ' + (-x0)) : '') + ')'), ops, hold: 3800 });
+    return { title: g === '92' ? 'La derivata come pendenza' : 'La retta tangente', w: W, h: H, steps };
+  }
   const GEN = [];
   /* Taylor: polinomio (16/g116), coefficiente (g111), derivata n-esima (g112, 13/g97), ordine (g114), centro x0 (g113) */
   GEN.push((it, ctx) => {
@@ -3355,30 +3528,10 @@ const LMATH = (() => {
     if (!isFinite(m) || !isFinite(y0)) return null;
     if (g === '92' && !near(m, optVal(it), 1e-5)) return null;
     if (g === '93' && it.o) { try { const tl = M.fn(String(it.o[it.c]).replace(/\$/g, '').replace(/^y\s*=/, '')); if (!near(tl(x0 + 1.37), y0 + m * 1.37, 1e-6)) return null; } catch (e) { return null; } }
-    const dom = domainAround(f, x0, 2.2); if (!dom) return null;
-    const yr = yRange([f], dom[0], dom[1], [y0]); if (!yr) return null;
-    const F = frame(dom[0], dom[1], yr[0], yr[1]);
-    const steps = [];
-    steps.push({ say: 'Il grafico di ' + tex('f(x)=' + src) + ' e il punto ' + tex('P=(' + M.texNum(x0) + ',\\ ' + M.texNum(y0) + ')') + '.', ops: F.ops.concat([{ o: 'path', id: 'f', d: pathOf(f, F), cls: 'lv-curve', dur: 1000, at: 0.2 }, { o: 'dot', id: 'P', cx: F.sx(x0), cy: F.sy(y0), at: 0.8 }]) });
-    const line = (mm, id, cls) => { const xa = dom[0], xb = dom[1]; return { o: 'line', id, x1: F.sx(xa), y1: F.sy(y0 + mm * (xa - x0)), x2: F.sx(xb), y2: F.sy(y0 + mm * (xb - x0)), cls }; };
-    let prev = null;
-    const hs = [1.2, 0.6, 0.25, 0.08].map(h => h * (dom[1] - dom[0]) / 4.4);
-    hs.forEach((h, j) => {
-      const x1 = x0 + h, y1 = f(x1); if (!isFinite(y1)) return;
-      const mm = (y1 - y0) / h, ops = [];
-      if (prev) { ops.push({ o: 'hide', id: prev[0] }, { o: 'hide', id: prev[1] }); }
-      ops.push(line(mm, 's' + j, 'lv-faint-s'), { o: 'dot', id: 'Q' + j, cx: F.sx(x1), cy: F.sy(y1), cls: 'lv-dot2' });
-      prev = ['s' + j, 'Q' + j];
-      steps.push({ say: (j ? 'Più vicino: ' : 'Una retta secante passa per ' + tex('P') + ' e per un punto vicino ' + tex('Q') + '. ') + 'pendenza ' + tex('\\frac{f(x_0+h)-f(x_0)}{h} \\approx ' + (Math.round(mm * 1000) / 1000).toString().replace('-', '-')) + ' con ' + tex('h = ' + (Math.round(h * 1000) / 1000)), ops });
-    });
-    const ops = [];
-    if (prev) ops.push({ o: 'hide', id: prev[0] }, { o: 'hide', id: prev[1] });
-    ops.push(line(m, 'tg', 'lv-curve2 lv-stroke'));
-    steps.push({ say: 'Quando ' + tex('h \\to 0') + ' le secanti diventano la <b>retta tangente</b>: pendenza ' + tex("f'(" + M.texNum(x0) + ') = ' + M.texNum(m)) + '. Equazione: ' + tex('y = ' + M.texNum(y0) + (m >= 0 ? ' + ' : ' - ') + M.texNum(Math.abs(m)) + '\\,(x' + (x0 ? (x0 > 0 ? ' - ' + x0 : ' + ' + (-x0)) : '') + ')'), ops, hold: 3800 });
-    return { title: g === '92' ? 'La derivata come pendenza' : 'La retta tangente', w: W, h: H, steps };
+    return derivScene(src, f, x0, y0, m, g);
   });
   GEN.forEach(fn => LAV.register('analisi', fn));
-  LAV.anTools = { frame, pathOf, yRange, taylorScene, limitScene };
+  LAV.anTools = { frame, pathOf, yRange, taylorScene, limitScene, derivScene: (src, x0, g) => { const f = M.fn(src), c = M.taylor(f, 2, x0); return derivScene(src, f, x0, c[0], c[1], g || '92'); } };
 })();
 
 /* Collega la Lavagna alla soluzione degli esercizi della materia: quando la soluzione è visibile e per
@@ -3412,11 +3565,1041 @@ const LMATH = (() => {
 
 </script>
 <script>
+/* ===== Impara: lezioni passo passo per Analisi e Chimica =====
+   Ogni lezione spiega un metodo con parole semplici, lo mostra su un esempio svolto riga per riga
+   (su un foglio a quadretti) e poi fa provare con esercizi generati al momento, controllati subito,
+   con aiuti progressivi e lo svolgimento completo. Le lezioni si registrano con IMP.add({...}). */
+const IMP = (() => {
+  const SID = 'analisi';
+  const KEY = 'byble-impara-' + SID;
+  const NEED = 3;                                   /* esercizi giusti per completare una lezione */
+  const LS = [];
+  const add = l => { l.n = LS.length + 1; LS.push(l); };
+  const byId = id => LS.find(l => l.id === id);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const Rx = s => (typeof R === 'function' ? R(s) : String(s));
+  const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+
+  /* ---------------------------------------------------------------- utilità per i contenuti */
+  const U = {
+    gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; },
+    fr(p, q) { if (q < 0) { p = -p; q = -q; } const g = U.gcd(p, q); return [p / g, q / g]; },
+    tfr(p, q) { [p, q] = U.fr(p, q); if (q === 1) return String(p); return (p < 0 ? '-' : '') + '\\frac{' + Math.abs(p) + '}{' + q + '}'; },
+    /* numero all'italiana con al più d decimali */
+    it(x, d) { if (!isFinite(x)) return x > 0 ? '+\\infty' : '-\\infty'; d = d == null ? 3 : d; let s = (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, ''); if (s === '-0') s = '0'; return s.replace('.', '{,}'); },
+    /* cifre significative; notazione scientifica fuori da [0,001; 100000) */
+    sig(x, n) {
+      n = n || 3; if (x === 0) return '0';
+      const e = Math.floor(Math.log10(Math.abs(x)));
+      if (e < -3 || e >= 5) { const m = x / Math.pow(10, e); let ms = m.toFixed(n - 1).replace('.', '{,}'); if (ms.startsWith('10{,}') || ms === '10') return U.sig(x * 1.0000001, n); return ms + ' \\cdot 10^{' + e + '}'; }
+      const d = Math.max(0, n - 1 - e); let s = x.toFixed(d); return s.replace('.', '{,}');
+    },
+    /* formula chimica: H2SO4 → \mathrm{H_2SO_4}; SO4^2- → \mathrm{SO_4^{2-}} */
+    ch(f) {
+      const m = /^(.*?)(\^?\(?(\d*[+-])\)?)?$/.exec(f); let core = m[1], q = m[3] || '';
+      if (!/\^/.test(f) && !/[+-]$/.test(f)) { core = f; q = ''; }
+      core = core.replace(/\^$/, '').replace(/(\d+)/g, '_{$1}').replace(/·/g, '\\cdot ');
+      return '\\mathrm{' + core + (q ? '^{' + q + '}' : '') + '}';
+    },
+    pick(a, r) { return a[Math.floor((r ? r() : Math.random()) * a.length)]; },
+    shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+    /* opzioni mescolate: la prima è quella giusta */
+    opts(right, wrong) { const all = [right].concat(wrong.filter((w, i, a) => w !== right && a.indexOf(w) === i)).slice(0, 5); const sh = U.shuffle(all); return { opts: sh, c: sh.indexOf(right) }; }
+  };
+  /* generatore casuale con seme (per gli esempi svolti sempre uguali) */
+  function rng(seed) {
+    let s = seed == null ? Math.floor(Math.random() * 2147483646) + 1 : seed;
+    const f = () => (s = s * 16807 % 2147483647) / 2147483647;
+    for (let i = 0; i < 4; i++) f();
+    f.int = (a, b) => a + Math.floor(f() * (b - a + 1));
+    f.nz = (a, b) => { let v = 0; while (!v) v = f.int(a, b); return v; };
+    f.pick = a => a[Math.floor(f() * a.length)];
+    f.sign = () => (f() < 0.5 ? -1 : 1);
+    return f;
+  }
+
+  /* ---------------------------------------------------------------- lettura delle risposte */
+  function parseNum(src) {
+    let s = String(src).trim().toLowerCase().replace(/\s+/g, '').replace(/[{}]/g, '').replace(/[−–]/g, '-').replace(/,/g, '.').replace(/×|·/g, '*');
+    if (!s) return NaN;
+    if (/^\+?(inf|infinity|infinito|∞|\+∞|\+inf)$/.test(s)) return Infinity;
+    if (/^-(inf|infinity|infinito|∞)$/.test(s)) return -Infinity;
+    let m;
+    if ((m = /^([+-]?\d*\.?\d+)\*?(?:x)?10\^\(?([+-]?\d+)\)?$/.exec(s))) return +m[1] * Math.pow(10, +m[2]);
+    if ((m = /^([+-]?)e\^\(?(.+?)\)?$/.exec(s))) { const v = parseNum(m[2]); return (m[1] === '-' ? -1 : 1) * Math.exp(v); }
+    if ((m = /^([+-]?)\(?(\d*\.?\d+)\)?\/\(?(\d*\.?\d+)\)?$/.exec(s))) return (m[1] === '-' ? -1 : 1) * (+m[2]) / (+m[3]);
+    if (/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/.test(s)) return +s;
+    return NaN;
+  }
+  function checkAns(c, raw) {
+    const a = c.a;
+    if (a && a.check) return a.check(raw);
+    const v = parseNum(raw); if (isNaN(v)) return null;
+    if (!isFinite(a)) return v === a;
+    if (!isFinite(v)) return false;
+    const tol = c.tol == null ? 0.005 : c.tol, abs = c.abs == null ? 1e-9 : c.abs;
+    return Math.abs(v - a) <= Math.max(abs, tol * Math.abs(a));
+  }
+
+  /* ---------------------------------------------------------------- progressi */
+  function st() { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.read = s.read || {}; s.ok = s.ok || {}; return s; } catch (e) { return { read: {}, ok: {} }; } }
+  function sv(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  const okOf = (s, l) => Math.min(NEED, s.ok[l.id] || 0);
+  const doneL = (s, l) => okOf(s, l) >= NEED;
+  function visible() { return LS.filter(l => SID !== 'chimica' || !l.it || l.it === curIt()); }
+  function curIt() { try { return (0, eval)('IT') === 2 ? 2 : 1; } catch (e) { return 1; } }
+  function resume(s, list) {
+    const i = list.findIndex(l => l.id === s.last);
+    if (i >= 0) { if (!doneL(s, list[i])) return list[i]; for (let k = i + 1; k < list.length; k++) if (!doneL(s, list[k])) return list[k]; }
+    return list.find(l => !doneL(s, l)) || list[list.length - 1];
+  }
+  const dots = (s, l) => '<span class="lprog" role="img" aria-label="' + okOf(s, l) + ' esercizi giusti su ' + NEED + '">' + Array.from({ length: NEED }, (_, j) => '<i class="' + (j < okOf(s, l) ? 'on' : '') + '"></i>').join('') + '</span>';
+
+  /* ---------------------------------------------------------------- navigazione dentro l'app della materia */
+  let mainEl = null;
+  function show(v) {
+    mainEl = mainEl || document.getElementById('main');
+    const old = view;
+    if (old.v !== 'imp' || old.l !== v.l) { mainEl.classList.remove('enter'); void mainEl.offsetWidth; mainEl.classList.add('enter'); }
+    view = v;
+    document.body.classList.toggle('at-home', !v.l);
+    const hh = document.getElementById('hdr-home'), hr = document.getElementById('hdr-run');
+    if (hh) { hh.hidden = false; hh.classList.remove('choosing'); } if (hr) hr.hidden = true;
+    try { if (typeof setLvlUI === 'function') setLvlUI(); } catch (e) {}
+    setTab('imp');
+    if (v.l && byId(v.l)) renderLesson(byId(v.l)); else renderHome();
+    if (!v.keep) window.scrollTo(0, 0);
+  }
+  function hook() {
+    const go0 = go, set0 = setTab;
+    go = function (v) { if (v && (v.v === 'imp' || (v.v === 'home' && v.tab === 'imp'))) { show(v.v === 'imp' ? v : { v: 'imp' }); return; } return go0.apply(this, arguments); };
+    setTab = function (tab) { set0(tab); const b = document.getElementById('tab-imp'); if (b) b.setAttribute('aria-selected', tab === 'imp'); };
+    const tb = document.getElementById('tab-imp'); if (tb) tb.onclick = () => go({ v: 'imp' });
+    document.querySelectorAll('#dock [data-dock="imp"]').forEach(b => b.onclick = () => go({ v: 'imp' }));
+    window.addEventListener('gtheme', () => { if (view.v === 'imp') show(Object.assign({}, view, { keep: true })); });
+  }
+
+  /* ---------------------------------------------------------------- elenco delle lezioni */
+  const META = {
+    analisi: { h: 'Impara Analisi passo passo', p: 'Dai limiti agli sviluppi di Taylor, con le parole più semplici possibili. Ogni lezione ha un esempio svolto riga per riga e esercizi sempre nuovi, controllati subito: ' + NEED + ' giusti e la lezione è fatta.' },
+    chimica: { h: 'Impara Chimica passo passo', p: 'I calcoli e i ragionamenti che escono nel test, uno per volta: il metodo, un esempio svolto riga per riga ed esercizi sempre nuovi controllati subito. ' + NEED + ' giusti e la lezione è fatta.' }
+  }[SID];
+  function renderHome() {
+    const s = st(), list = visible(), next = resume(s, list);
+    const nDone = list.filter(l => doneL(s, l)).length, nOk = list.reduce((a, l) => a + okOf(s, l), 0);
+    const started = list.some(l => s.read[l.id]);
+    let h = '<div class="narrow impara imp"><div class="sechead"><h1>' + META.h + '</h1><p>' + META.p + '</p></div>';
+    if (SID === 'chimica') { const it = curIt(); h += '<div class="tabs imp-it" role="group" aria-label="Itinere"><button data-it="1" aria-pressed="' + (it === 1) + '">1° itinere</button><button data-it="2" aria-pressed="' + (it === 2) + '">2° itinere</button></div>'; }
+    h += '<div class="summary"><div class="stat"><b class="num">' + nDone + '/' + list.length + '</b><span>lezioni completate</span></div><div class="stat"><b class="num">' + nOk + '/' + list.length * NEED + '</b><span>esercizi per completarle</span></div></div>';
+    h += '<button class="lnext" data-l="' + next.id + '"><span class="lnn">' + next.n0 + '</span><span class="lnt"><small>' + (started ? 'Riprendi da qui' : 'Comincia da qui') + '</small><b>' + Rx(next.title) + '</b><span>' + Rx(next.goal) + '</span>' + dots(s, next) + '</span><span class="lgo" aria-hidden="true">→</span></button>';
+    let blk = null;
+    list.forEach(l => {
+      if (l.blk !== blk) { if (blk) h += '</div>'; blk = l.blk; h += '<h2 class="lblk">' + esc(blk) + '</h2><div class="trlist">'; }
+      const ok = okOf(s, l), cls = ok >= NEED ? ' ok' : ok || s.read[l.id] ? ' part' : '';
+      h += '<button class="trow2 lrow' + cls + '" data-l="' + l.id + '"><span class="tid">' + l.n0 + '</span><span class="tt"><b>' + Rx(l.title) + '</b><small>' + Rx(l.goal) + '</small></span><span class="trs">' + dots(s, l) + '</span></button>';
+    });
+    if (blk) h += '</div>';
+    h += '<p class="muted small vfoot">Gli esercizi sono generati al momento: puoi rifarli quante volte vuoi, i numeri cambiano ogni volta.</p></div>';
+    mainEl.innerHTML = h;
+    mainEl.querySelectorAll('[data-l]').forEach(b => b.onclick = () => go({ v: 'imp', l: b.dataset.l }));
+    mainEl.querySelectorAll('[data-it]').forEach(b => b.onclick = async () => {
+      const want = +b.dataset.it; if (want === curIt()) return;
+      try { await selectIt(want); } catch (e) {}
+      go({ v: 'imp' });
+    });
+  }
+
+  /* ---------------------------------------------------------------- lezione */
+  function renderLesson(l) {
+    const s = st(), list = visible(), i = list.indexOf(l);
+    const first = !s.read[l.id];
+    s.read[l.id] = 1; s.last = l.id; sv(s);
+    if (first) { try { G.bump(5, 0); const p = document.querySelector('.xpill'); if (p) p.outerHTML = G.xpill(); } catch (e) {} }
+    let h = '<div class="narrow imp lesson"><button class="lnk imp-back" data-back>← Tutte le lezioni</button>' +
+      '<p class="lkick">Lezione ' + l.n0 + ' di ' + list.length + ' · ' + esc(l.blk) + '</p><h1>' + Rx(l.title) + '</h1>' +
+      '<p class="lgoal"><b>Alla fine saprai</b> ' + Rx(l.goal) + '</p>';
+    l.body.forEach((b, j) => { h += blockHTML(b, j); });
+    h += '<nav class="imp-nav">' + (i > 0 ? '<button class="lnk" data-l="' + list[i - 1].id + '">← ' + Rx(list[i - 1].title) + '</button>' : '<span></span>') +
+      (i < list.length - 1 ? '<button class="btn" data-l="' + list[i + 1].id + '">Lezione dopo: ' + Rx(list[i + 1].title) + ' →</button>' : '<button class="btn" data-back>Tutte le lezioni</button>') + '</nav>';
+    if (l.topic) h += '<p class="muted small vfoot">Quando ti senti pronto, allenati sugli esercizi del corso: <button class="lnk" data-topic="' + l.topic + '">' + esc(l.topicName || 'argomento ' + l.topic) + ' →</button></p>';
+    mainEl.innerHTML = h + '</div>';
+    mainEl.querySelectorAll('[data-back]').forEach(b => b.onclick = () => go({ v: 'imp' }));
+    mainEl.querySelectorAll('.imp-nav [data-l]').forEach(b => b.onclick = () => go({ v: 'imp', l: b.dataset.l }));
+    mainEl.querySelectorAll('[data-topic]').forEach(b => b.onclick = () => openTopicK(+b.dataset.topic));
+    l.body.forEach((b, j) => bindBlock(b, j, l));
+  }
+  function openTopicK(k) { try { if (typeof openTopic === 'function') openTopic(k); } catch (e) {} }
+  function blockHTML(b, j) {
+    switch (b.k) {
+      case 'p': return '<p>' + Rx(b.h) + '</p>';
+      case 'math': return '<div class="imp-math">' + Rx('$\\displaystyle ' + b.m + '$') + '</div>';
+      case 'idea': case 'trappola': case 'regola': case 'nota': case 'casi':
+        return '<div class="box ' + ({ regola: 'segnali' }[b.k] || b.k) + '"><div class="bt">' + Rx(b.t || { idea: 'L’idea', trappola: 'Attenzione', regola: 'La regola', nota: 'Nota', casi: 'I casi' }[b.k]) + '</div>' + [].concat(b.h).map(x => '<p>' + Rx(x) + '</p>').join('') + '</div>';
+      case 'metodo': return '<div class="imp-met"><div class="bt">' + Rx(b.t || 'Il metodo') + '</div><ol>' + b.s.map(x => '<li>' + Rx(x) + '</li>').join('') + '</ol></div>';
+      case 'tab': return '<div class="imp-tabw"><table class="imp-tab">' + (b.head ? '<thead><tr>' + b.head.map(x => '<th>' + Rx(x) + '</th>').join('') + '</tr></thead>' : '') + '<tbody>' + b.rows.map(r => '<tr>' + r.map(x => '<td>' + Rx(x) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+      case 'es': return '<section class="imp-es"><h3 class="imp-h3">' + Rx(b.t || 'Esempio svolto') + '</h3><div class="dvw" data-j="' + j + '"></div></section>';
+      case 'lav': return '<section class="imp-lav"><h3 class="imp-h3">' + Rx(b.t) + '</h3>' + (b.h ? '<p>' + Rx(b.h) + '</p>' : '') + '<div class="lav-cta" data-j="' + j + '">' + LAV.buttonHTML(b.btn || 'Guarda l’animazione') + '</div></section>';
+      case 'try': return '<section class="imp-try"><div class="try" data-j="' + j + '"></div></section>';
+    }
+    return '';
+  }
+  function bindBlock(b, j, l) {
+    if (b.k === 'es') {
+      const box = mainEl.querySelector('.dvw[data-j="' + j + '"]');
+      let ex = b; if (b.gen) { ex = null; for (let t = 0; t < 40 && !ex; t++) { try { ex = b.gen(rng((b.seed || 7) + t * 101)); } catch (e) { if (window.LAV_DEBUG) console.error(e); } } }
+      if (!ex) { box.remove(); return; }
+      stepper(box, { q: ex.q, steps: ex.steps, fin: ex.fin });
+    } else if (b.k === 'lav') {
+      const w = mainEl.querySelector('.lav-cta[data-j="' + j + '"]');
+      w.querySelector('button').onclick = () => {
+        let sc = null; try { sc = b.scene(); } catch (e) { if (window.LAV_DEBUG) console.error(e); }
+        if (!sc) { w.innerHTML = '<p class="muted small">Animazione non disponibile.</p>'; return; }
+        const box = document.createElement('div'); box.className = 'lav-inline'; w.replaceWith(box);
+        LAV.mount(box, sc, { render: Rx });
+      };
+    } else if (b.k === 'try') tryBox(mainEl.querySelector('.try[data-j="' + j + '"]'), l, b);
+  }
+
+  /* ---------------------------------------------------------------- esempio svolto: righe che si scrivono una alla volta */
+  const IC = {
+    prev: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', next: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+    play: '<svg viewBox="0 0 24 24" class="i-play"><path d="M8 5.5v13l11-6.5z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M8 5v14M16 5v14"/></svg>'
+  };
+  function stepper(box, ex, opt) {
+    opt = opt || {};
+    const S = ex.steps.map(s => Array.isArray(s) ? { m: s[0], n: s[1] } : s);
+    if (ex.fin && !opt.noFin) S.push({ m: ex.fin.m || null, n: ex.fin.n || ex.fin, fin: true });
+    box.classList.add('dv');
+    box.innerHTML = (ex.q ? '<div class="dv-q">' + Rx(ex.q) + '</div>' : '') + '<div class="dv-paper">' +
+      S.map((s, i) => '<div class="dv-r off' + (s.fin ? ' fin' : '') + '" data-k="' + i + '"><span class="dv-i num">' + (s.fin ? '✓' : i + 1) + '</span>' +
+        (s.m ? '<div class="dv-m">' + Rx('$\\displaystyle ' + s.m + '$') + '</div>' : '') + (s.n ? '<div class="dv-n">' + Rx(s.n) + '</div>' : '') + '</div>').join('') + '</div>' +
+      '<div class="lav-bar"><button class="lav-b" data-a="prev" aria-label="Riga precedente">' + IC.prev + '</button>' +
+      '<button class="lav-b lav-play" data-a="play" aria-label="Scrivi da solo">' + IC.play + '</button>' +
+      '<button class="lav-b" data-a="next" aria-label="Riga successiva">' + IC.next + '</button>' +
+      '<div class="lav-track" aria-hidden="true">' + S.map((s, i) => '<i data-k="' + i + '"></i>').join('') + '</div>' +
+      '<button class="lnk dv-all">Tutto</button><span class="lav-n num"></span></div>';
+    const rows = [...box.querySelectorAll('.dv-r')], nEl = box.querySelector('.lav-n');
+    let k = -1, timer = 0, playing = false;
+    function set(to, anim) {
+      to = Math.max(0, Math.min(S.length - 1, to));
+      rows.forEach((r, i) => { r.classList.toggle('off', i > to); r.classList.toggle('cur', i === to); });
+      if (anim && to === k + 1 && !reduced()) {
+        const r = rows[to], m = r.querySelector('.dv-m'), n = r.querySelector('.dv-n');
+        if (m) m.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
+        if (n) n.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: m ? 420 : 0, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+        r.querySelector('.dv-i').animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' });
+      }
+      k = to;
+      nEl.textContent = (k + 1) + '/' + S.length;
+      box.querySelectorAll('.lav-track i').forEach((t, j) => t.className = j < k ? 'done' : j === k ? 'on' : '');
+      box.querySelector('[data-a="prev"]').disabled = k === 0;
+      box.querySelector('[data-a="next"]').disabled = k === S.length - 1;
+      box.querySelector('.dv-all').hidden = k === S.length - 1;
+    }
+    function pause() { playing = false; clearTimeout(timer); box.classList.remove('playing'); }
+    function play() {
+      if (k >= S.length - 1) set(0, false);
+      playing = true; box.classList.add('playing');
+      const loop = () => { if (!playing) return; if (k >= S.length - 1) { pause(); return; } timer = setTimeout(() => { set(k + 1, true); loop(); }, 1500 + String(S[k].n || '').replace(/<[^>]+>|\$[^$]*\$/g, 'xx').length * 28); };
+      loop();
+    }
+    box.querySelector('[data-a="prev"]').onclick = () => { pause(); set(k - 1, false); };
+    box.querySelector('[data-a="next"]').onclick = () => { pause(); set(k + 1, true); };
+    box.querySelector('[data-a="play"]').onclick = () => playing ? pause() : play();
+    box.querySelector('.dv-all').onclick = () => { pause(); set(S.length - 1, false); };
+    box.querySelectorAll('.lav-track i').forEach(t => t.onclick = () => { pause(); set(+t.dataset.k, false); });
+    box.tabIndex = 0;
+    box.onkeydown = e => { if (e.target.closest('input,button')) return; if (e.key === 'ArrowRight') { e.preventDefault(); pause(); set(k + 1, true); } else if (e.key === 'ArrowLeft') { e.preventDefault(); pause(); set(k - 1, false); } };
+    set(opt.all ? S.length - 1 : 0, !opt.all);
+    return { set, pause };
+  }
+
+  /* ---------------------------------------------------------------- «Prova tu»: esercizi generati */
+  function tryBox(box, l, b) {
+    let c, wrong, hints, solSeen, solved, rewarded;
+    function fresh() {
+      for (let t = 0; t < 30; t++) { try { c = b.gen(rng()); if (c) break; } catch (e) { if (window.LAV_DEBUG) console.error(e); } }
+      box.__c = c; wrong = 0; hints = 0; solSeen = false; solved = false; rewarded = false; draw();
+    }
+    const steps = () => c.steps.map(s => Array.isArray(s) ? { m: s[0], n: s[1] } : s);
+    const finTex = () => c.fin ? (c.fin.n || c.fin) : (c.a && c.a.show) ? c.a.show : c.a && c.a.opts ? c.a.opts[c.a.c] : '$' + U.it(c.a, 4) + '$' + (c.unit ? ' ' + c.unit : '');
+    function draw() {
+      const s = st(), isOpt = c.a && c.a.opts;
+      let h = '<div class="try-h"><span class="try-k">' + Rx(b.t || 'Prova tu') + '</span>' + dots(s, l) + '<span class="sp"></span><button class="lnk try-new">↻ Un altro</button></div>' +
+        '<div class="try-q">' + Rx(c.q) + '</div>';
+      if (isOpt) h += '<div class="try-opts">' + c.a.opts.map((o, i) => '<button class="opt" data-o="' + i + '"><span class="ol">' + 'ABCDE'[i] + '</span><span class="ot">' + Rx(o) + '</span></button>').join('') + '</div>';
+      else h += '<div class="try-a"><input class="try-in" type="text" inputmode="' + (c.a && c.a.check ? 'text' : 'text') + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="La tua risposta" placeholder="' + esc(c.ph || (c.a && c.a.ph) || 'La tua risposta') + '">' +
+        (c.unit ? '<span class="try-u">' + Rx(c.unit) + '</span>' : '') + '<button class="btn primary try-go">Verifica</button></div>' + (c.how ? '<p class="try-how muted small">' + Rx(c.how) + '</p>' : '');
+      h += '<div class="try-fb" aria-live="polite"></div><div class="try-hl"></div>' +
+        '<div class="try-tools"><button class="lnk try-hint">Un aiuto</button><button class="lnk try-sol">Mostra la soluzione</button></div><div class="try-solbox"></div>';
+      box.innerHTML = h;
+      box.querySelector('.try-new').onclick = () => { fresh(); const q = box.querySelector('.try-in'); if (q) q.focus({ preventScroll: true }); };
+      box.querySelector('.try-hint').onclick = hint;
+      box.querySelector('.try-sol').onclick = () => solution(true);
+      if (isOpt) box.querySelectorAll('.opt').forEach(o => o.onclick = () => verify(+o.dataset.o, o));
+      else {
+        const inp = box.querySelector('.try-in');
+        box.querySelector('.try-go').onclick = () => verify(inp.value, inp);
+        inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); verify(inp.value, inp); } };
+      }
+      hintLabel();
+    }
+    function hintLabel() {
+      const n = steps().length, bt = box.querySelector('.try-hint');
+      bt.textContent = hints >= n - 1 ? 'Nessun altro aiuto' : 'Un aiuto' + (hints ? ' (' + (hints + 1) + ' di ' + (n - 1) + ')' : '');
+      bt.disabled = hints >= n - 1 || solSeen || solved;
+    }
+    function hint() {
+      const S = steps(); if (hints >= S.length - 1) return;
+      const s = S[hints++];
+      const d = document.createElement('div'); d.className = 'try-hint-r';
+      d.innerHTML = '<span class="dv-i num">' + hints + '</span><div>' + (s.n ? '<div class="dv-n">' + Rx(s.n) + '</div>' : '') + (s.m ? '<div class="dv-m">' + Rx('$\\displaystyle ' + s.m + '$') + '</div>' : '') + '</div>';
+      box.querySelector('.try-hl').appendChild(d);
+      if (!reduced()) d.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' });
+      hintLabel();
+    }
+    function solution(byUser) {
+      const sb = box.querySelector('.try-solbox'); if (sb.dataset.on) { sb.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); return; }
+      if (byUser && !solved) solSeen = true;
+      sb.dataset.on = 1;
+      sb.innerHTML = '<h4 class="imp-h4">Lo svolgimento</h4><div class="dvw"></div>' + (c.lav ? '<div class="lav-cta">' + LAV.buttonHTML() + '</div>' : '');
+      stepper(sb.querySelector('.dvw'), { steps: c.steps, fin: c.fin || { n: 'Risultato: ' + finTex() } }, { all: !byUser && solved });
+      if (c.lav) sb.querySelector('.lav-cta button').onclick = () => {
+        let sc = null; try { sc = c.lav(); } catch (e) {}
+        const w = sb.querySelector('.lav-cta'); if (!sc) { w.remove(); return; }
+        const bx = document.createElement('div'); bx.className = 'lav-inline'; w.replaceWith(bx); LAV.mount(bx, sc, { render: Rx });
+      };
+      box.querySelector('.try-sol').hidden = true; hintLabel();
+      if (byUser) { const fb = box.querySelector('.try-fb'); if (!solved) { fb.className = 'try-fb seen'; fb.innerHTML = '<p>Risposta: <b>' + Rx(finTex()) + '</b>. Segui lo svolgimento riga per riga, poi prova con «Un altro»: questo non conta per la lezione.</p>'; } }
+    }
+    function verify(raw, el) {
+      if (solved) return;
+      const isOpt = c.a && c.a.opts;
+      const res = isOpt ? raw === c.a.c : checkAns(c, raw);
+      const fb = box.querySelector('.try-fb');
+      if (res === null) { fb.className = 'try-fb warn'; fb.innerHTML = '<p>Non riesco a leggere la risposta. ' + Rx(c.how || 'Scrivi un numero (con la virgola o il punto), una frazione come 3/4, oppure +inf o -inf.') + '</p>'; return; }
+      if (res) {
+        solved = true;
+        let r = null;
+        if (!solSeen) {
+          const s = st(), before = okOf(s, l); s.ok[l.id] = (s.ok[l.id] || 0) + 1; sv(s);
+          try { r = G.answer(wrong || hints ? 'self' : 'ok'); } catch (e) {}
+          if (before < NEED && okOf(s, l) >= NEED) setTimeout(() => { try { G.gtoast('<span><b>Lezione completata</b> · ' + esc(String(l.title).replace(/\$[^$]*\$/g, '…')) + '</span>', 'star'); } catch (e) {} }, 900);
+          const dd = box.querySelector('.try-h .lprog'); if (dd) dd.outerHTML = dots(s, l);
+        }
+        if (isOpt) { box.querySelectorAll('.opt').forEach((o, i) => { o.disabled = true; if (i === c.a.c) o.classList.add('ok'); }); }
+        else { el.classList.add('ok'); el.readOnly = true; box.querySelector('.try-go').disabled = true; }
+        fb.className = 'try-fb ok';
+        fb.innerHTML = (r ? G.fbHead(r, wrong ? 'Giusto al ' + (wrong + 1) + '° tentativo' : hints ? 'Con ' + hints + (hints === 1 ? ' aiuto' : ' aiuti') : 'Al primo colpo') : '<p><b>Giusto.</b></p>') +
+          '<div class="try-next"><button class="btn primary try-more">Un altro esercizio</button><button class="lnk try-see">Rivedi lo svolgimento</button></div>';
+        fb.querySelector('.try-more').onclick = () => { fresh(); box.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); const q = box.querySelector('.try-in'); if (q) q.focus({ preventScroll: true }); };
+        fb.querySelector('.try-see').onclick = () => { solution(false); fb.querySelector('.try-see').remove(); };
+        box.querySelector('.try-hint').disabled = true; box.querySelector('.try-sol').hidden = true;
+        if (r) try { G.react(r, { anchor: el, verdict: fb }); } catch (e) {}
+      } else {
+        wrong++;
+        let r = null;
+        if (wrong === 1 && !solSeen) { try { r = G.answer('bad'); } catch (e) {} }
+        if (isOpt) { el.classList.add('bad'); el.disabled = true; }
+        else el.classList.add('bad');
+        let why = '';
+        if (c.why) { try { why = c.why(isOpt ? raw : parseNum(raw), raw) || ''; } catch (e) {} }
+        fb.className = 'try-fb bad';
+        fb.innerHTML = '<p><b>Non ancora.</b> ' + (why ? Rx(why) + ' ' : '') + (wrong >= 2 ? 'Prova con un aiuto: ti mostra il primo passo che manca.' : 'Ricontrolla i conti e riprova.') + '</p>';
+        if (!isOpt) { el.addEventListener('input', () => el.classList.remove('bad'), { once: true }); el.select(); }
+        if (r) try { G.react(r, { wrong: el, verdict: fb }); } catch (e) {}
+      }
+    }
+    fresh();
+  }
+
+  /* ---------------------------------------------------------------- avvio */
+  function start() {
+    let blk = null, n = 0;
+    LS.forEach(l => { l.n0 = ++n; });
+    if (SID === 'chimica') { const c = { 1: 0, 2: 0 }; LS.forEach(l => { l.n0 = ++c[l.it || 1]; }); }
+    hook();
+  }
+  return { add, start, U, rng, stepper, parseNum, checkAns, list: () => LS, SID, KEY, NEED };
+})();
+
+/* ===== Impara · Analisi 1: limiti, o-piccolo, derivate, Taylor =====
+   Ogni generatore restituisce il testo, la risposta, i passaggi (per aiuti e soluzione) e, dove serve, una scena animata.
+   I conti sono esatti (frazioni): i test confrontano ogni risposta con una valutazione numerica indipendente. */
+(() => {
+  const { U } = IMP, T = s => '$' + s + '$';
+  const AT = () => (LAV.anTools || {});
+  const tay = (...a) => { const r = AT().taylorScene(...a); return r && r.sc; };
+  /* ---------------------------------------------------------------- frazioni e serie esatte */
+  const Q = (p, q) => U.fr(p, q == null ? 1 : q);
+  const qa = (a, b) => U.fr(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
+  const qm = (a, b) => U.fr(a[0] * b[0], a[1] * b[1]);
+  const qd = (a, b) => U.fr(a[0] * b[1], a[1] * b[0]);
+  const qn = a => [-a[0], a[1]];
+  const qv = a => a[0] / a[1];
+  const qt = a => U.tfr(a[0], a[1]);
+  const fact = k => (k <= 1 ? 1 : k * fact(k - 1));
+  const BASE = {
+    exp: k => Q(1, fact(k)),
+    sin: k => (k % 2 ? Q(k % 4 === 1 ? 1 : -1, fact(k)) : Q(0)),
+    cos: k => (k % 2 ? Q(0) : Q(k % 4 === 0 ? 1 : -1, fact(k))),
+    log: k => (k ? Q(k % 2 ? 1 : -1, k) : Q(0)),
+    geo: () => Q(1),
+    sqrt: k => { let r = Q(1); for (let j = 0; j < k; j++) r = qm(r, Q(1 - 2 * j, 2 * (j + 1))); return r; },
+    tan: k => [Q(0), Q(1), Q(0), Q(1, 3), Q(0), Q(2, 15), Q(0), Q(17, 315)][k] || Q(0),
+    atan: k => (k % 2 ? Q(k % 4 === 1 ? 1 : -1, k) : Q(0))
+  };
+  /* serie di f(c·x^p) fino a x^N */
+  function ser(name, c, p, N) {
+    const out = Array.from({ length: N + 1 }, () => Q(0));
+    for (let k = 0; k * p <= N; k++) out[k * p] = qm(BASE[name](k), Q(Math.pow(c, k)));
+    return out;
+  }
+  const sadd = (a, b) => a.map((x, i) => qa(x, b[i]));
+  const sneg = a => a.map(qn);
+  const smul = (a, b) => a.map((_, k) => { let s = Q(0); for (let i = 0; i <= k; i++) s = qa(s, qm(a[i], b[k - i])); return s; });
+  const xp = k => (k === 0 ? '' : k === 1 ? 'x' : 'x^{' + k + '}');
+  const oT = k => 'o(' + (k === 1 ? 'x' : 'x^{' + k + '}') + ')';
+  /* polinomio con coefficienti frazionari: 1 + 2x - \frac{x^{3}}{6} */
+  function polyTex(cf, from) {
+    let s = '';
+    cf.forEach((c, k) => {
+      if (k < (from || 0) || c[0] === 0) return;
+      const neg = c[0] < 0, p = Math.abs(c[0]), q = c[1];
+      let body;
+      if (k === 0) body = q === 1 ? String(p) : '\\frac{' + p + '}{' + q + '}';
+      else if (q === 1) body = (p === 1 ? '' : p) + xp(k);
+      else if (p === 1) body = '\\frac{' + xp(k) + '}{' + q + '}';
+      else body = '\\frac{' + p + '}{' + q + '}' + xp(k);
+      s += s ? (neg ? ' - ' : ' + ') + body : (neg ? '-' : '') + body;
+    });
+    return s || '0';
+  }
+  /* monomio intero con segno: first → senza «+» davanti */
+  function mono(c, p, first) {
+    if (!c) return '';
+    const a = Math.abs(c), body = (a === 1 && p > 0 ? '' : a) + xp(p);
+    return first ? (c < 0 ? '-' : '') + body : (c < 0 ? ' - ' : ' + ') + body;
+  }
+  const polyM = terms => terms.filter(t => t[0]).map((t, i) => mono(t[0], t[1], i === 0)).join('');
+  const sum = parts => parts.filter(Boolean).join(' + ').replace(/\+ -/g, '- ');
+  const argT = (c, p) => (c === 1 ? '' : c === -1 ? '-' : c) + xp(p);
+  const FN = {
+    exp: (c, p) => 'e^{' + argT(c, p) + '}',
+    sin: (c, p) => (c === 1 && p === 1 ? '\\sin x' : '\\sin(' + argT(c, p) + ')'),
+    cos: (c, p) => (c === 1 && p === 1 ? '\\cos x' : '\\cos(' + argT(c, p) + ')'),
+    tan: (c, p) => (c === 1 && p === 1 ? '\\tan x' : '\\tan(' + argT(c, p) + ')'),
+    atan: (c, p) => (c === 1 && p === 1 ? '\\arctan x' : '\\arctan(' + argT(c, p) + ')'),
+    log: (c, p) => '\\ln(1' + (c < 0 ? ' - ' : ' + ') + argT(Math.abs(c), p) + ')',
+    geo: (c, p) => '\\frac{1}{1' + (c < 0 ? ' + ' : ' - ') + argT(Math.abs(c), p) + '}',
+    sqrt: (c, p) => '\\sqrt{1' + (c < 0 ? ' - ' : ' + ') + argT(Math.abs(c), p) + '}'
+  };
+  /* geo è 1/(1-t): il suo argomento «t» è c·x^p */
+  const BTEX = {
+    exp: 'e^{t} = 1 + t + \\frac{t^{2}}{2} + \\frac{t^{3}}{6} + \\dots',
+    sin: '\\sin t = t - \\frac{t^{3}}{6} + \\frac{t^{5}}{120} - \\dots',
+    cos: '\\cos t = 1 - \\frac{t^{2}}{2} + \\frac{t^{4}}{24} - \\dots',
+    log: '\\ln(1+t) = t - \\frac{t^{2}}{2} + \\frac{t^{3}}{3} - \\dots',
+    geo: '\\frac{1}{1-t} = 1 + t + t^{2} + t^{3} + \\dots',
+    sqrt: '\\sqrt{1+t} = 1 + \\frac{t}{2} - \\frac{t^{2}}{8} + \\frac{t^{3}}{16} - \\dots',
+    tan: '\\tan t = t + \\frac{t^{3}}{3} + \\frac{2t^{5}}{15} + \\dots',
+    atan: '\\arctan t = t - \\frac{t^{3}}{3} + \\frac{t^{5}}{5} - \\dots'
+  };
+  const NAME = { exp: 'e^t', sin: '\\sin t', cos: '\\cos t', log: '\\ln(1+t)', geo: '\\frac{1}{1-t}', sqrt: '\\sqrt{1+t}', tan: '\\tan t', atan: '\\arctan t' };
+  const HOW = 'Scrivi un numero, una frazione come 3/4, oppure +inf o -inf.';
+  const finQ = q => ({ n: 'Risultato: ' + T(qt(q)) });
+  const L = IMP.add;
+  const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const hp = terms => polyM(terms).replace(/x/g, 'h');
+
+  /* ================================================================ LIMITI */
+  function lower(r, deg) {
+    const out = []; for (let p = deg - 1; p >= 0 && out.length < 2; p--) if (r() < 0.6) out.push([r.nz(-9, 9), p]);
+    return out;
+  }
+  function genRatio(r) {
+    const n = r.int(1, 3), m = r.int(1, 3), a = r.nz(-6, 6), b = r.nz(-5, 5), neg = r() < 0.3;
+    const num = [[a, n]].concat(lower(r, n)), den = [[b, m]].concat(lower(r, m));
+    const to = neg ? '-\\infty' : '+\\infty', lim = '\\lim_{x \\to ' + to + '}';
+    const steps = [[lim + '\\frac{' + mono(a, n, true) + '}{' + mono(b, m, true) + '}', 'Sopra e sotto tengo solo il termine di grado più alto: gli altri, per x enorme, non contano']];
+    let ans, fin;
+    if (n === m) {
+      ans = a / b; fin = qt(Q(a, b));
+      steps.push(['\\frac{' + a + '\\cancel{' + xp(n) + '}}{' + b + '\\cancel{' + xp(m) + '}} = ' + fin, 'Stesso grado: le potenze di x si semplificano e resta il rapporto dei coefficienti']);
+    } else if (n < m) {
+      ans = 0; fin = '0';
+      steps.push(['\\frac{' + a + '}{' + b + xp(m - n) + '}', 'Il grado sotto è più alto: dopo aver semplificato, la x resta al denominatore']);
+      steps.push(['\\to 0', 'Un numero diviso per qualcosa che diventa enorme si avvicina a 0']);
+    } else {
+      const k = n - m, sx = neg && k % 2 ? -1 : 1, s = Math.sign(a / b) * sx;
+      ans = s * Infinity; fin = s > 0 ? '+\\infty' : '-\\infty';
+      steps.push([qt(Q(a, b)) + '\\,' + xp(k), 'Il grado sopra è più alto: dopo aver semplificato resta ' + T(xp(k)) + ' al numeratore']);
+      steps.push([xp(k) + ' \\to ' + (sx > 0 ? '+\\infty' : '-\\infty'), neg ? (k % 2 ? 'Esponente dispari e x negativo: la potenza va a $-\\infty$' : 'Esponente pari: la potenza va a $+\\infty$ anche se x è negativo') : 'Per $x \\to +\\infty$ ogni potenza di x va a $+\\infty$']);
+      steps.push(['\\to ' + fin, 'Conta il segno del numero davanti, ' + T(qt(Q(a, b)))]);
+    }
+    return {
+      q: 'Calcola ' + T('\\displaystyle ' + lim + '\\frac{' + polyM(num) + '}{' + polyM(den) + '}'), a: ans, steps, fin: { n: 'Il limite vale ' + T(fin) }, how: HOW,
+      why(v) {
+        if (n === m && Math.abs(v - b / a) < 1e-9 && a !== b) return 'Hai fatto il rapporto al contrario: è il coefficiente di sopra diviso quello di sotto.';
+        if (!isFinite(ans) && v === -ans) return 'Il risultato ha il segno opposto: guarda il segno del coefficiente e, se $x \\to -\\infty$, se l’esponente che resta è pari o dispari.';
+        if (n < m && Math.abs(v) > 0) return 'Il grado del denominatore è più alto.';
+        if (n !== m && isFinite(v) && Math.abs(v - a / b) < 1e-9) return 'Il rapporto dei coefficienti vale solo quando i gradi sono uguali.';
+      }
+    };
+  }
+  const WHO = [
+    k => ['\\frac{x^{' + k + '}}{e^{x}}', '0', 'L’esponenziale batte qualunque potenza: sotto corre di più'],
+    k => ['\\frac{e^{x}}{x^{' + k + '}}', '+\\infty', 'L’esponenziale batte qualunque potenza: sopra corre di più'],
+    k => ['\\frac{(\\ln x)^{' + k + '}}{x}', '0', 'Il logaritmo (anche elevato a una potenza) perde contro qualunque potenza di x'],
+    () => ['\\frac{x}{\\ln x}', '+\\infty', 'x batte il logaritmo: il rapporto cresce senza limite'],
+    () => ['\\frac{\\sqrt{x}}{\\ln x}', '+\\infty', 'Anche $\\sqrt{x} = x^{1/2}$ batte il logaritmo'],
+    (k, a, b) => ['\\frac{' + mono(a, 0, true) + 'e^{x} + x^{' + k + '}}{' + mono(b, 0, true) + 'e^{x} + x}', qt(Q(a, b)), 'Sopra e sotto comanda $e^{x}$: le potenze sono trascurabili, resta il rapporto dei coefficienti di $e^{x}$'],
+    (k, a, b) => ['\\frac{' + mono(a, k, true) + ' + \\ln x}{' + mono(b, k, true) + ' + 1}', qt(Q(a, b)), 'Comanda $x^{' + k + '}$ sopra e sotto: il logaritmo è trascurabile']
+  ];
+  function genWho(r) {
+    const i = r.int(0, WHO.length - 1), k = r.int(2, 5), a = r.int(2, 7), b = r.pick([3, 4, 5, 6, 8, -2]);
+    const [f, right, why] = WHO[i](k, a, b);
+    const wrong = ['0', '+\\infty', '1', '-\\infty', qt(Q(a, b)), qt(Q(b, a))];
+    const o = U.opts(right, wrong.slice(0, 6));
+    return {
+      q: 'Quanto vale ' + T('\\displaystyle\\lim_{x \\to +\\infty} ' + f) + '?', a: { opts: o.opts.map(T), c: o.c },
+      steps: [[f, 'Per prima cosa guardo chi «corre» più veloce, sopra e sotto: $\\ln x \\ll x^{a} \\ll e^{x}$'], [null, why]], fin: { n: 'Il limite vale ' + T(right) }
+    };
+  }
+
+  /* ---------------- o-piccolo */
+  function genO(r) {
+    const N = r.int(2, 4);
+    const mk = (kind, ord) => {
+      if (kind === 'xm' && ord >= 2) { const m = r.int(1, ord - 1); return { t: xp(m) + '\\,' + oT(ord - m), ord, inner: ord - m, conv: xp(m) + '\\,' + oT(ord - m) + ' = ' + oT(ord) }; }
+      if (kind === 'c') { const c = r.pick([2, 3, 5, -2, -4]); return { t: c + '\\,' + oT(ord), ord, conv: c + '\\,' + oT(ord) + ' = ' + oT(ord) }; }
+      return { t: oT(ord), ord };
+    };
+    const forms = [mk(r.pick(['plain', 'xm', 'xm', 'c']), N)];
+    if (r() < 0.6) forms.push(mk(r.pick(['plain', 'xm', 'c']), N + r.int(1, 2)));
+    if (r() < 0.5) forms.reverse();
+    let pw = []; const pool = [1, 2, 3, 4, 5, 6].filter(p => p <= N + 2);
+    while (pw.length < 3) { const p = r.pick(pool); if (!pw.includes(p)) pw.push(p); }
+    if (!pw.some(p => p > N)) pw[0] = N + 1;
+    if (!pw.some(p => p <= N)) pw[1] = r.int(1, N);
+    pw = [...new Set(pw)].sort((a, b) => a - b);
+    const mon = pw.map(p => [r.nz(-5, 5), p]);
+    const expr = sum(mon.map(([c, p]) => mono(c, p, true)).concat(forms.map(f => f.t)));
+    const keep = mon.filter(([, p]) => p <= N), drop = mon.filter(([, p]) => p > N);
+    const res = t => sum(t.map(([c, p]) => mono(c, p, true)).concat([oT(N)]));
+    const right = res(keep);
+    const wrong = [res(mon)];
+    if (keep.some(([, p]) => p === N)) wrong.push(res(keep.filter(([, p]) => p < N)));
+    const big = Math.max(...forms.map(f => f.ord)); if (big > N) wrong.push(sum(mon.filter(([, p]) => p <= big).map(([c, p]) => mono(c, p, true)).concat([oT(big)])));
+    forms.filter(f => f.inner).forEach(f => wrong.push(sum(mon.filter(([, p]) => p <= f.inner).map(([c, p]) => mono(c, p, true)).concat([oT(f.inner)]))));
+    wrong.push(sum(keep.map(([c, p]) => mono(c, p, true))));
+    const o = U.opts(right, wrong);
+    const steps = [];
+    const convs = forms.filter(f => f.conv).map(f => f.conv);
+    if (convs.length) steps.push([convs.join(',\\qquad '), 'Semplifico gli o-piccolo: una costante davanti sparisce, una potenza di x davanti si somma all’esponente']);
+    steps.push([forms.length > 1 ? oT(Math.min(...forms.map(f => f.ord))) + ' + ' + oT(big) + ' = ' + oT(N) : oT(N), forms.length > 1 ? 'Tra due o-piccolo resta quello con l’esponente più basso: il livello di precisione è ' + T(xp(N)) : 'Il livello di precisione è ' + T(xp(N)) + ': quello che è più piccolo non si vede più']);
+    steps.push([sum(drop.map(([c, p]) => mono(c, p, true))) + ' + ' + oT(N) + ' = ' + oT(N), 'Le potenze con esponente più alto di ' + N + ' sono trascurabili: finiscono dentro ' + T(oT(N))]);
+    return { q: 'Per $x \\to 0$, a che cosa è uguale ' + T(expr) + '?', a: { opts: o.opts.map(T), c: o.c }, steps, fin: { n: 'Si semplifica in ' + T(right) } };
+  }
+
+  /* ---------------- limiti notevoli */
+  const NUM1 = [
+    ['sin', a => FN.sin(a, 1), a => Q(a), 'sin'], ['tan', a => FN.tan(a, 1), a => Q(a), 'tan'], ['atan', a => FN.atan(a, 1), a => Q(a), 'atan'],
+    ['exp', a => FN.exp(a, 1) + ' - 1', a => Q(a), 'exp'], ['log', a => FN.log(a, 1), a => Q(a), 'log'], ['sqrt', a => FN.sqrt(a, 1) + ' - 1', a => Q(a, 2), 'sqrt']
+  ];
+  const DEN1 = [
+    ['lin', b => b + 'x', b => Q(b)], ['sin', b => FN.sin(b, 1), b => Q(b)], ['tan', b => FN.tan(b, 1), b => Q(b)],
+    ['log', b => FN.log(b, 1), b => Q(b)], ['exp', b => FN.exp(b, 1) + ' - 1', b => Q(b)]
+  ];
+  const NUM2 = [['cos', a => '1 - ' + FN.cos(a, 1), a => Q(a * a, 2)], ['exp2', a => FN.exp(a, 2) + ' - 1', a => Q(a)], ['log2', a => FN.log(a, 2), a => Q(a)]];
+  const DEN2 = [['lin', b => b + 'x^{2}', b => Q(b)], ['xsin', b => 'x\\sin(' + argT(b, 1) + ')', b => Q(b)], ['log2', b => FN.log(b, 2), b => Q(b)]];
+  const PRINC = {
+    sin: (t, c) => [t, c + ' + o(x)', '$\\sin \\square = \\square + o(\\square)$'], tan: (t, c) => [t, c + ' + o(x)', '$\\tan \\square = \\square + o(\\square)$'], atan: (t, c) => [t, c + ' + o(x)', '$\\arctan \\square = \\square + o(\\square)$'],
+    exp: (t, c) => [t, c + ' + o(x)', '$e^{\\square} - 1 = \\square + o(\\square)$'], log: (t, c) => [t, c + ' + o(x)', '$\\ln(1+\\square) = \\square + o(\\square)$'],
+    sqrt: (t, c) => [t, c + ' + o(x)', '$(1+\\square)^{1/2} - 1 = \\frac{1}{2}\\square + o(\\square)$']
+  };
+  function coefX(q, k) { return polyTex([Q(0)].concat(Array.from({ length: k }, (_, i) => (i === k - 1 ? q : Q(0)))), 1); }
+  function genNot(r) {
+    const two = r() < 0.3, a = r.pick([2, 3, 4, 5, -2, -3]), b = r.pick([2, 3, 4, 5, -2]);
+    let nf, df, nt, dt, nc, dc, k = two ? 2 : 1, notes;
+    if (!two) { nf = r.pick(NUM1); df = r.pick(DEN1); }
+    else { nf = r.pick(NUM2); df = r.pick(DEN2); }
+    nt = nf[1](a); nc = nf[2](a); dt = df[1](b); dc = df[2](b);
+    const ans = qd(nc, dc), frac = '\\frac{' + nt + '}{' + dt + '}';
+    const steps = [[frac + '\\;\\to\\;\\frac{0}{0}', 'Per $x \\to 0$ sopra e sotto vanno a 0: è una forma indeterminata, servono i limiti notevoli']];
+    const nNote = !two ? PRINC[nf[3]](nt, coefX(nc, 1))[2] : { cos: '$1 - \\cos \\square = \\frac{\\square^{2}}{2} + o(\\square^{2})$', exp2: '$e^{\\square} - 1 = \\square + o(\\square)$ con $\\square = ' + argT(a, 2) + '$', log2: '$\\ln(1+\\square) = \\square + o(\\square)$ con $\\square = ' + argT(a, 2) + '$' }[nf[0]];
+    steps.push([nt + ' = ' + coefX(nc, k) + ' + ' + oT(k), 'Sopra: ' + nNote + (two ? '' : ', con $\\square = ' + argT(a, 1) + '$')]);
+    if (df[0] !== 'lin') steps.push([dt + ' = ' + coefX(dc, k) + ' + ' + oT(k), 'Sotto: stessa idea' + (df[0] === 'xsin' ? ' ($x \\cdot \\sin \\square$ con $\\sin \\square = \\square + o(\\square)$)' : '')]);
+    steps.push(['\\frac{' + coefX(nc, k) + ' + ' + oT(k) + '}{' + coefX(dc, k) + (df[0] === 'lin' ? '' : ' + ' + oT(k)) + '}', 'Divido sopra e sotto per ' + T(xp(k)) + ': ' + T('\\frac{' + oT(k) + '}{' + xp(k) + '} \\to 0')]);
+    steps.push(['\\to \\frac{' + qt(nc) + '}{' + qt(dc) + '} = ' + qt(ans), 'Resta il rapporto dei coefficienti']);
+    return {
+      q: 'Calcola ' + T('\\displaystyle\\lim_{x \\to 0} ' + frac), a: qv(ans), steps, fin: finQ(ans), how: HOW,
+      why(v) { if (Math.abs(v - qv(qd(dc, nc))) < 1e-9 && qv(ans) !== 1) return 'Hai fatto il rapporto al contrario.'; if (Math.abs(v - 1) < 1e-9) return 'Il limite notevole dà 1 solo se l’argomento è proprio x: qui c’è un numero davanti.'; },
+      src: frac, ans: qv(ans)
+    };
+  }
+
+  /* ---------------- 1^∞ e radici */
+  function genForme(r) {
+    if (r() < 0.5) {
+      const a = r.nz(-4, 4), b = r.nz(-3, 3), atInf = r() < 0.6;
+      const base = atInf ? '\\left(1 ' + (a < 0 ? '-' : '+') + ' \\frac{' + Math.abs(a) + '}{x}\\right)^{' + argT(b, 1) + '}' : '\\left(1 ' + (a < 0 ? '-' : '+') + ' ' + argT(Math.abs(a), 1) + '\\right)^{\\frac{' + b + '}{x}}';
+      const to = atInf ? '+\\infty' : '0', tA = atInf ? '\\frac{' + Math.abs(a) + '}{x}' : argT(Math.abs(a), 1), t = (a < 0 ? '-' : '') + tA, ex = atInf ? argT(b, 1) : (b < 0 ? '-' : '') + '\\frac{' + Math.abs(b) + '}{x}', onePlus = '1 ' + (a < 0 ? '-' : '+') + ' ' + tA;
+      const ab = a * b;
+      return {
+        q: 'Calcola ' + T('\\displaystyle\\lim_{x \\to ' + to + '} ' + base), a: Math.exp(ab), tol: 0.004, how: 'Puoi scrivere e^' + ab + ' oppure il valore con la virgola.',
+        steps: [
+          [base + '\\;\\to\\; 1^{\\infty}', 'La base tende a 1 e l’esponente a infinito: è una forma indeterminata (non fa 1!)'],
+          ['= e^{\\,' + ex + '\\,\\ln\\left(' + onePlus + '\\right)}', 'Riscrivo la potenza come esponenziale: $f^{\\,g} = e^{\\,g \\ln f}$'],
+          ['\\ln\\left(' + onePlus + '\\right) = ' + t + ' + o\\!\\left(' + t + '\\right)', 'Limite notevole del logaritmo: ' + T(t) + ' tende a 0'],
+          [ex + '\\cdot \\left(' + t + '\\right) = ' + ab, 'L’esponente tende a ' + T(String(ab)) + ' (le x si semplificano)']
+        ], fin: { n: 'Il limite vale ' + T('e^{' + ab + '}') },
+        why(v) { if (Math.abs(v - 1) < 1e-9) return '$1^{\\infty}$ è una forma indeterminata: non vale 1.'; if (Math.abs(v - Math.exp(-ab)) < 1e-6) return 'Controlla il segno dell’esponente.'; }
+      };
+    }
+    let a = r.int(-6, 8), d = r.int(-6, 6); while (a === d) d = r.int(-6, 6);
+    const c = r.int(0, 9), e = r.int(0, 9);
+    const rad = (p, k) => '\\sqrt{x^{2}' + mono(p, 1) + mono(k, 0) + '}';
+    const R2 = d === 0 && e === 0 ? 'x' : rad(d, e);
+    const ans = Q(a - d, 2);
+    return {
+      q: 'Calcola ' + T('\\displaystyle\\lim_{x \\to +\\infty} \\left(' + rad(a, c) + ' - ' + R2 + '\\right)'), a: qv(ans), how: HOW,
+      steps: [
+        [rad(a, c) + ' - ' + R2 + '\\;\\to\\; \\infty - \\infty', 'Tutti e due i pezzi vanno a $+\\infty$: forma indeterminata'],
+        ['= \\frac{(x^{2}' + mono(a, 1) + mono(c, 0) + ') - (' + (R2 === 'x' ? 'x^{2}' : 'x^{2}' + mono(d, 1) + mono(e, 0)) + ')}{' + rad(a, c) + ' + ' + R2 + '}', 'Moltiplico e divido per la somma: $(A - B)(A + B) = A^{2} - B^{2}$ fa sparire le radici di sopra'],
+        ['= \\frac{' + (polyM([[a - d, 1], [c - e, 0]]) || '0') + '}{' + rad(a, c) + ' + ' + R2 + '}', 'Sopra gli $x^{2}$ si cancellano'],
+        ['\\sqrt{x^{2} + \\dots} \\approx x', 'Per x enorme ogni radice si comporta come $\\sqrt{x^{2}} = x$: sotto c’è circa $2x$'],
+        ['\\frac{' + mono(a - d, 1, true) + '}{2x} = ' + qt(ans), 'Tengo i termini più grandi e semplifico la x']
+      ], fin: finQ(ans),
+      why(v) { if (Math.abs(v) < 1e-9 && a !== d) return '$\\infty - \\infty$ non fa 0: è una forma indeterminata.'; if (Math.abs(v - (a - d)) < 1e-9) return 'Ricorda che sotto c’è circa $2x$, non $x$.'; }
+    };
+  }
+
+  /* ================================================================ DERIVATE */
+  function lineEq(m, q) { /* y = mx + q */ const t = []; if (m[0]) t.push(polyTex([Q(0), m], 1)); if (q[0] || !t.length) t.push(qt(q)); return 'y = ' + t.join(' + ').replace(/\+ -/g, '- '); }
+  function genDef(r) {
+    const a = r.nz(-3, 3), b = r.int(-5, 5), c = r.int(-5, 5), x0 = r.nz(-3, 3);
+    const f = polyM([[a, 2], [b, 1], [c, 0]]), m = 2 * a * x0 + b;
+    const fx0 = a * x0 * x0 + b * x0 + c;
+    const sh = '(' + x0 + ' + h)';
+    return {
+      q: 'Con la definizione di derivata calcola ' + T("f'(" + x0 + ')') + ' per ' + T('f(x) = ' + f) + '.', a: m, how: 'Scrivi un numero.',
+      steps: [
+        ["f'(" + x0 + ') = \\lim_{h \\to 0} \\frac{f(' + x0 + ' + h) - f(' + x0 + ')}{h}', 'La definizione: pendenza della secante tra i punti di ascissa ' + T(String(x0)) + ' e ' + T(x0 + ' + h') + ', poi h → 0'],
+        ['f(' + x0 + ' + h) = ' + (a === 1 ? '' : a === -1 ? '-' : a) + sh + '^{2}' + (b ? (b < 0 ? ' - ' : ' + ') + (Math.abs(b) === 1 ? '' : Math.abs(b)) + sh : '') + mono(c, 0) + ' = ' + (hp([[a, 2], [m, 1], [fx0, 0]]) || '0'), 'Calcolo f nel punto spostato di h e sviluppo il quadrato'],
+        ['f(' + x0 + ' + h) - f(' + x0 + ') = ' + hp([[a, 2], [m, 1]]), 'Tolgo ' + T('f(' + x0 + ') = ' + fx0) + ': i numeri senza h si cancellano'],
+        ['\\frac{' + hp([[a, 2], [m, 1]]) + '}{h} = ' + hp([[a, 1], [m, 0]]), 'Divido per h'],
+        ['\\to ' + m, 'Per $h \\to 0$ il pezzo con h sparisce']
+      ], fin: { n: T("f'(" + x0 + ') = ' + m) }, lav: () => AT().derivScene(f, x0)
+    };
+  }
+  function genTan(r) {
+    let cs, x0, f, m, y0;
+    for (let t = 0; t < 20; t++) {
+      cs = r() < 0.5 ? [[r.nz(-3, 3), 2], [r.int(-4, 4), 1], [r.int(-5, 5), 0]] : [[r.nz(-2, 2), 3], [r.int(-3, 3), 1], [r.int(-4, 4), 0]];
+      x0 = r.nz(-2, 2); m = cs.reduce((s, [c, p]) => s + c * p * Math.pow(x0, p - 1), 0); y0 = cs.reduce((s, [c, p]) => s + c * Math.pow(x0, p), 0);
+      if (m && y0 !== m) break;
+    }
+    f = polyM(cs); const der = polyM(cs.filter(([, p]) => p > 0).map(([c, p]) => [c * p, p - 1])) || '0';
+    const q = y0 - m * x0, right = lineEq(Q(m), Q(q));
+    const o = U.opts(right, [lineEq(Q(m), Q(y0)), lineEq(Q(y0), Q(q)), lineEq(Q(m), Q(-q)), lineEq(Q(-m), Q(y0 + m * x0)), lineEq(Q(y0), Q(y0 - y0 * x0 + m))]);
+    return {
+      q: 'Qual è la retta tangente al grafico di ' + T('f(x) = ' + f) + ' nel punto di ascissa ' + T('x_0 = ' + x0) + '?', a: { opts: o.opts.map(T), c: o.c },
+      steps: [
+        ['f(' + x0 + ') = ' + y0, 'Il punto di tangenza: calcolo f in ' + T(String(x0))],
+        ["f'(x) = " + der, 'Derivo il polinomio un termine alla volta: $(x^{n})\' = n x^{n-1}$'],
+        ["f'(" + x0 + ') = ' + m, 'La pendenza della tangente'],
+        ['y = ' + y0 + (m < 0 ? ' - ' : ' + ') + (Math.abs(m) === 1 ? '' : Math.abs(m)) + '(x ' + (x0 < 0 ? '+ ' + -x0 : '- ' + x0) + ')', 'Formula: $y = f(x_0) + f\'(x_0)(x - x_0)$'],
+        [right, 'Sviluppo e sommo i numeri']
+      ], fin: { n: T(right) }, lav: () => AT().derivScene(f, x0, '93')
+    };
+  }
+  const BAS0 = [ /* x0 = 0 */
+    (r) => { const a = r.nz(-5, 5), n = r.int(2, 4); return { t: mono(a, n, true), d: mono(a * n, n - 1, true), v: () => Q(0) }; },
+    (r) => { const k = r.nz(-6, 6); return { t: mono(k, 1, true), d: String(k), v: () => Q(k) }; },
+    (r) => { const b = r.nz(-4, 4); return { t: (b === 1 ? '' : b === -1 ? '-' : b) + 'e^{x}', d: (b === 1 ? '' : b === -1 ? '-' : b) + 'e^{x}', v: () => Q(b) }; },
+    (r) => { const c = r.nz(-4, 4); return { t: (c === 1 ? '' : c === -1 ? '-' : c) + '\\sin x', d: (c === 1 ? '' : c === -1 ? '-' : c) + '\\cos x', v: () => Q(c) }; },
+    (r) => { const c = r.nz(-4, 4); return { t: (c === 1 ? '' : c === -1 ? '-' : c) + '\\cos x', d: (-c === 1 ? '' : -c === -1 ? '-' : -c) + '\\sin x', v: () => Q(0) }; }
+  ];
+  const BAS1 = [ /* x0 = 1 oppure 4 */
+    (r) => { const a = r.nz(-5, 5), n = r.int(2, 3); return { t: mono(a, n, true), d: mono(a * n, n - 1, true), v: x => Q(a * n * Math.pow(x, n - 1)) }; },
+    (r) => { const b = r.pick([2, 3, 4, 6, -2, -4]); return { t: b + '\\sqrt{x}', d: '\\frac{' + b + '}{2\\sqrt{x}}', v: x => Q(b, 2 * Math.sqrt(x)) }; },
+    (r) => { const c = r.nz(-6, 6); return { t: (c < 0 ? '-' : '') + '\\frac{' + Math.abs(c) + '}{x}', d: (c < 0 ? '' : '-') + '\\frac{' + Math.abs(c) + '}{x^{2}}', v: x => Q(-c, x * x) }; },
+    (r) => { const d = r.nz(-5, 5); return { t: (d === 1 ? '' : d === -1 ? '-' : d) + '\\ln x', d: (d < 0 ? '-' : '') + '\\frac{' + Math.abs(d) + '}{x}', v: x => Q(d, x) }; }
+  ];
+  function genBasic(r) {
+    const z = r() < 0.4, x0 = z ? 0 : r.pick([1, 4]), pool = z ? BAS0 : BAS1;
+    const idx = shuf(pool.map((_, i) => i), r).slice(0, r.int(2, 3)).sort((a, b) => a - b), parts = idx.map(i => pool[i](r));
+    const val = parts.reduce((s, p) => qa(s, p.v(x0)), Q(0));
+    const vals = parts.map(p => qt(p.v(x0)));
+    return {
+      q: 'Calcola ' + T("f'(" + x0 + ')') + ' per ' + T('f(x) = ' + sum(parts.map(p => p.t))) + '.', a: qv(val), how: 'Scrivi un numero o una frazione come 3/4.',
+      steps: [
+        ["f'(x) = " + sum(parts.map(p => p.d)), 'La derivata di una somma è la somma delle derivate: derivo un pezzo alla volta con la tabella'],
+        ["f'(" + x0 + ') = ' + sum(vals), 'Metto ' + T('x = ' + x0) + ' in ogni pezzo' + (z ? ' ($e^{0} = 1$, $\\cos 0 = 1$, $\\sin 0 = 0$)' : x0 === 4 ? ' ($\\sqrt{4} = 2$)' : '')],
+        ['= ' + qt(val), 'Sommo']
+      ], fin: finQ(val)
+    };
+  }
+  function genProd(r) {
+    const kind = r.int(0, 4);
+    if (kind === 0 || kind === 1) {
+      const a = r.nz(-4, 4), b = r.nz(-5, 5), ex = kind === 0, g = ex ? 'e^{x}' : '\\sin x', gd = ex ? 'e^{x}' : '\\cos x';
+      const fx = polyM([[a, 1], [b, 0]]), ans = ex ? a + b : b;
+      return {
+        q: 'Calcola ' + T("f'(0)") + ' per ' + T('f(x) = (' + fx + ')\\,' + g) + '.', a: ans, how: 'Scrivi un numero.',
+        steps: [
+          ["(u \\cdot v)' = u'\\,v + u\\,v'", 'È un prodotto: uso la regola del prodotto'],
+          ['u = ' + fx + ',\\quad u\' = ' + a + ',\\qquad v = ' + g + ',\\quad v\' = ' + gd, 'Chi è u, chi è v, e le loro derivate'],
+          ["f'(x) = " + a + '\\,' + g + ' + (' + fx + ')\\,' + gd, 'Metto tutto nella formula'],
+          ["f'(0) = " + a + '\\cdot ' + (ex ? 1 : 0) + ' + ' + (b < 0 ? '(' + b + ')' : b) + '\\cdot 1 = ' + ans, ex ? 'In 0: $e^{0} = 1$' : 'In 0: $\\sin 0 = 0$ e $\\cos 0 = 1$']
+        ], fin: { n: T("f'(0) = " + ans) }
+      };
+    }
+    if (kind === 2) {
+      const a = r.nz(-3, 3), b = r.nz(-4, 4), c = r.nz(-3, 3), d = r.int(-4, 4), x0 = r.int(-2, 2);
+      const u = polyM([[a, 2], [b, 0]]), v = polyM([[c, 1], [d, 0]]);
+      const uu = a * x0 * x0 + b, vv = c * x0 + d, du = 2 * a * x0, ans = du * vv + uu * c;
+      return {
+        q: 'Calcola ' + T("f'(" + x0 + ')') + ' per ' + T('f(x) = (' + u + ')(' + v + ')') + '.', a: ans, how: 'Scrivi un numero.',
+        steps: [
+          ["(u \\cdot v)' = u'\\,v + u\\,v'", 'Regola del prodotto (si può anche moltiplicare prima, ma così è più sicuro)'],
+          ["u' = " + mono(2 * a, 1, true) + ",\\qquad v' = " + c, 'Derivo i due fattori'],
+          ['u(' + x0 + ') = ' + uu + ",\\;\\; u'(" + x0 + ') = ' + du + ',\\;\\; v(' + x0 + ') = ' + vv, 'Calcolo tutto nel punto'],
+          ["f'(" + x0 + ') = ' + du + '\\cdot ' + (vv < 0 ? '(' + vv + ')' : vv) + ' + ' + (uu < 0 ? '(' + uu + ')' : uu) + '\\cdot ' + (c < 0 ? '(' + c + ')' : c) + ' = ' + ans, 'Metto i numeri nella formula']
+        ], fin: { n: T("f'(" + x0 + ') = ' + ans) }
+      };
+    }
+    if (kind === 3) {
+      let a, b, c, d, x0;
+      do { a = r.nz(-4, 4); b = r.int(-5, 5); c = r.nz(-3, 3); d = r.int(-4, 4); x0 = r.int(-2, 2); } while (c * x0 + d === 0 || a * d - b * c === 0);
+      const den = c * x0 + d, ans = Q(a * d - b * c, den * den);
+      const u = polyM([[a, 1], [b, 0]]), v = polyM([[c, 1], [d, 0]]);
+      return {
+        q: 'Calcola ' + T("f'(" + x0 + ')') + ' per ' + T('f(x) = \\frac{' + u + '}{' + v + '}') + '.', a: qv(ans), how: 'Scrivi un numero o una frazione come 3/4.',
+        steps: [
+          ["\\left(\\frac{u}{v}\\right)' = \\frac{u'\\,v - u\\,v'}{v^{2}}", 'È un quoziente: regola del quoziente (attento all’ordine: prima $u\'v$, poi il meno)'],
+          ["u' = " + a + ",\\qquad v' = " + c, 'Derivo sopra e sotto'],
+          ["f'(x) = \\frac{" + a + '(' + v + ') - (' + u + ')\\cdot ' + (c < 0 ? '(' + c + ')' : c) + '}{(' + v + ')^{2}} = \\frac{' + (a * d - b * c) + '}{(' + v + ')^{2}}', 'Sopra i termini con x si cancellano'],
+          ["f'(" + x0 + ') = \\frac{' + (a * d - b * c) + '}{' + (den < 0 ? '(' + den + ')' : den) + '^{2}} = ' + qt(ans), 'Metto ' + T('x = ' + x0)]
+        ], fin: finQ(ans)
+      };
+    }
+    const a = r.nz(-3, 3), b = r.int(-4, 4), c = r.int(1, 3), x0 = r.int(-1, 1);
+    const u = polyM([[a, 1], [b, 0]]), v = 'x^{2} + ' + c, vv = x0 * x0 + c, uu = a * x0 + b, top = a * vv - uu * 2 * x0, ans = Q(top, vv * vv);
+    return {
+      q: 'Calcola ' + T("f'(" + x0 + ')') + ' per ' + T('f(x) = \\frac{' + u + '}{' + v + '}') + '.', a: qv(ans), how: 'Scrivi un numero o una frazione come 3/4.',
+      steps: [
+        ["\\left(\\frac{u}{v}\\right)' = \\frac{u'\\,v - u\\,v'}{v^{2}}", 'Regola del quoziente'],
+        ["u' = " + a + ",\\qquad v' = 2x", 'Derivo sopra e sotto'],
+        ['u(' + x0 + ') = ' + uu + ",\\;\\; v(" + x0 + ') = ' + vv + ",\\;\\; v'(" + x0 + ') = ' + 2 * x0, 'Calcolo tutto nel punto'],
+        ["f'(" + x0 + ') = \\frac{' + a + '\\cdot ' + vv + ' - ' + (uu < 0 ? '(' + uu + ')' : uu) + '\\cdot ' + (2 * x0 < 0 ? '(' + 2 * x0 + ')' : 2 * x0) + '}{' + vv + '^{2}} = ' + qt(ans), 'Metto i numeri nella formula']
+      ], fin: finQ(ans)
+    };
+  }
+  function genChain(r) {
+    const kind = r.int(0, 3);
+    if (kind === 0) {
+      const a = r.nz(-3, 3), x0 = r.nz(-2, 2), b = -a * x0, inner = polyM([[a, 2], [b, 1]]), di = polyM([[2 * a, 1], [b, 0]]), gi = 2 * a * x0 + b;
+      return {
+        q: 'Calcola ' + T("f'(" + x0 + ')') + ' per ' + T('f(x) = e^{' + inner + '}') + '.', a: gi, how: 'Scrivi un numero.',
+        steps: [
+          ['f = e^{\\square},\\qquad \\square = ' + inner, 'Fuori c’è l’esponenziale, dentro un polinomio'],
+          ["f'(x) = e^{" + inner + '}\\cdot (' + di + ')', 'Derivo fuori lasciando dentro com’è ($e^{\\square}$ resta $e^{\\square}$), poi moltiplico per la derivata di dentro'],
+          ['\\square(' + x0 + ') = 0 \\;\\Rightarrow\\; e^{0} = 1', 'Nel punto l’esponente vale 0'],
+          ["f'(" + x0 + ') = 1 \\cdot ' + (gi < 0 ? '(' + gi + ')' : gi) + ' = ' + gi, 'Metto i numeri']
+        ], fin: { n: T("f'(" + x0 + ') = ' + gi) }
+      };
+    }
+    if (kind === 1) {
+      let a, b, x0; do { a = r.nz(-3, 3); b = r.int(1, 6); x0 = r.nz(-2, 2); } while (a * x0 * x0 + b <= 0);
+      const inner = polyM([[a, 2], [b, 0]]), gv = a * x0 * x0 + b, ans = Q(2 * a * x0, gv);
+      return {
+        q: 'Calcola ' + T("f'(" + x0 + ')') + ' per ' + T('f(x) = \\ln(' + inner + ')') + '.', a: qv(ans), how: 'Scrivi un numero o una frazione come 3/4.',
+        steps: [
+          ['f = \\ln \\square,\\qquad \\square = ' + inner, 'Fuori il logaritmo, dentro un polinomio'],
+          ["f'(x) = \\frac{1}{" + inner + '}\\cdot ' + mono(2 * a, 1, true), 'La derivata di $\\ln \\square$ è $\\frac{1}{\\square}$, poi moltiplico per la derivata di dentro'],
+          ["f'(" + x0 + ') = \\frac{' + 2 * a * x0 + '}{' + gv + '} = ' + qt(ans), 'Metto ' + T('x = ' + x0)]
+        ], fin: finQ(ans)
+      };
+    }
+    if (kind === 2) {
+      const a = r.nz(-3, 3), b = r.int(-3, 3), n = r.int(2, 4), x0 = r.int(-2, 2), g = a * x0 + b, ans = n * a * Math.pow(g, n - 1), inner = polyM([[a, 1], [b, 0]]);
+      return {
+        q: 'Calcola ' + T("f'(" + x0 + ')') + ' per ' + T('f(x) = (' + inner + ')^{' + n + '}') + '.', a: ans, how: 'Scrivi un numero.',
+        steps: [
+          ['f = \\square^{' + n + '},\\qquad \\square = ' + inner, 'Fuori una potenza, dentro ' + T(inner)],
+          ["f'(x) = " + n + '(' + inner + ')^{' + (n - 1) + '}\\cdot ' + (a < 0 ? '(' + a + ')' : a), '$(\\square^{n})\' = n\\,\\square^{n-1}$, poi moltiplico per la derivata di dentro (non sviluppare la potenza!)'],
+          ["f'(" + x0 + ') = ' + n + '\\cdot ' + (g < 0 ? '(' + g + ')' : g) + '^{' + (n - 1) + '}\\cdot ' + (a < 0 ? '(' + a + ')' : a) + ' = ' + ans, 'Metto ' + T('x = ' + x0)]
+        ], fin: { n: T("f'(" + x0 + ') = ' + ans) }
+      };
+    }
+    const TR = [[1, 4, 9], [1, 3, 16], [2, 2, 1], [3, 1, 1], [1, 2, 5], [5, 2, 16], [3, 2, 4], [2, 1, 7], [1, 1, 3], [4, 1, 5], [-1, 2, 8], [-1, 1, 10], [-2, 1, 11]];
+    let [a, x0, b] = r.pick(TR); const sq = Math.round(Math.sqrt(a * x0 * x0 + b));
+    if (r() < 0.5) x0 = -x0;
+    const inner = polyM([[a, 2], [b, 0]]), ans = Q(a * x0, sq);
+    return {
+      q: 'Calcola ' + T("f'(" + x0 + ')') + ' per ' + T('f(x) = \\sqrt{' + inner + '}') + '.', a: qv(ans), how: 'Scrivi un numero o una frazione come 3/4.',
+      steps: [
+        ['f = \\sqrt{\\square},\\qquad \\square = ' + inner, 'Fuori la radice, dentro un polinomio'],
+        ["f'(x) = \\frac{1}{2\\sqrt{" + inner + '}}\\cdot ' + mono(2 * a, 1, true) + ' = \\frac{' + mono(a, 1, true) + '}{\\sqrt{' + inner + '}}', '$(\\sqrt{\\square})\' = \\frac{1}{2\\sqrt{\\square}}$, poi per la derivata di dentro; il 2 si semplifica'],
+        ["f'(" + x0 + ') = \\frac{' + a * x0 + '}{\\sqrt{' + (sq * sq) + '}} = ' + qt(ans), 'Metto ' + T('x = ' + x0)]
+      ], fin: finQ(ans)
+    };
+  }
+
+  /* ================================================================ TAYLOR */
+  const DERS = {
+    exp: (c, j) => [(Math.pow(c, j) === 1 ? '' : Math.pow(c, j) === -1 ? '-' : Math.pow(c, j)) + FN.exp(c, 1), Q(Math.pow(c, j))],
+    sin: (c, j) => { const s = [1, 1, -1, -1][j % 4] * Math.pow(c, j), f = j % 2 ? 'cos' : 'sin'; return [(s === 1 ? '' : s === -1 ? '-' : s) + FN[f](c, 1), Q(j % 2 ? s : 0)]; },
+    cos: (c, j) => { const s = [1, -1, -1, 1][j % 4] * Math.pow(c, j), f = j % 2 ? 'sin' : 'cos'; return [(s === 1 ? '' : s === -1 ? '-' : s) + FN[f](c, 1), Q(j % 2 ? 0 : s)]; },
+    log: (c, j) => { const k = (j % 2 ? 1 : -1) * fact(j - 1) * Math.pow(c, j); return [(k < 0 ? '-' : '') + '\\frac{' + Math.abs(k) + '}{(1' + (c < 0 ? ' - ' : ' + ') + argT(Math.abs(c), 1) + ')^{' + j + '}}', Q(k)]; },
+    geo: (c, j) => { const k = fact(j) * Math.pow(c, j); return [(k < 0 ? '-' : '') + '\\frac{' + Math.abs(k) + '}{(1' + (c < 0 ? ' + ' : ' - ') + argT(Math.abs(c), 1) + ')^{' + (j + 1) + '}}', Q(k)]; }
+  };
+  const pr = ["f'", "f''", "f'''", 'f^{(4)}'];
+  function genCoefDer(r) {
+    let name, c, k, co;
+    for (let t = 0; t < 40; t++) { name = r.pick(['exp', 'sin', 'cos', 'log', 'geo']); c = r.pick([2, 3, -1, -2, 2]); k = r.int(2, 4); co = ser(name, c, 1, k)[k]; if (co[0]) break; }
+    const f = FN[name](c, 1), rows = [];
+    for (let j = 1; j <= k; j++) { const [d, v] = DERS[name](c, j); rows.push([pr[j - 1] + '(x) = ' + d + (j === k ? '\\;\\Rightarrow\\; ' + pr[j - 1] + '(0) = ' + qt(v) : ''), j === 1 ? 'Derivo una volta (funzione composta: esce un ' + T(String(c)) + ' a ogni derivata)' : j === k ? 'Arrivo alla derivata ' + k + '-esima e la calcolo in 0' : 'Derivo ancora']); }
+    const vk = DERS[name](c, k)[1];
+    rows.push(['\\frac{' + pr[k - 1] + '(0)}{' + k + '!} = \\frac{' + qt(vk) + '}{' + fact(k) + '} = ' + qt(co), 'Il coefficiente di ' + T(xp(k)) + ' è la derivata ' + k + '-esima in 0 divisa per ' + T(k + '!') + ' (' + T(k + '! = ' + fact(k)) + ')']);
+    return {
+      q: 'Nello sviluppo di Mac Laurin di ' + T('f(x) = ' + f) + ', qual è il coefficiente di ' + T(xp(k)) + '? Calcolalo con le derivate.', a: qv(co), how: 'Scrivi un numero o una frazione come 3/4.', steps: rows, fin: finQ(co),
+      why(v) { if (Math.abs(v - qv(vk)) < 1e-9 && fact(k) > 1) return 'Hai dimenticato di dividere per ' + T(k + '!') + '.'; },
+      lav: () => tay(srcOf(f), k, 0, 'Il polinomio di Mac Laurin di ' + T(f))
+    };
+  }
+  function genSub(r) {
+    let name, c, p, k, co;
+    for (let t = 0; t < 50; t++) {
+      name = r.pick(['exp', 'sin', 'cos', 'log', 'geo', 'sqrt', 'atan']); p = r.pick([1, 2, 2]); c = r.pick([1, -1, 2, -2, 3]); if (c === 1 && p === 1) continue;
+      k = r.int(1, 3); if (name === 'sqrt' && k > 2) k = 2; co = ser(name, c, p, k * p)[k * p]; if (co[0] && !(Math.abs(c) === 3 && k === 3)) break;
+    }
+    const f = FN[name](c, p), arg = argT(c, p), b = BASE[name](k);
+    return {
+      q: 'Qual è il coefficiente di ' + T(xp(k * p)) + ' nello sviluppo di ' + T(f) + ' per $x \\to 0$?', a: qv(co), how: 'Scrivi un numero o una frazione come 3/4.',
+      steps: [
+        [BTEX[name], 'Parto dallo sviluppo che so a memoria, con t al posto di x'],
+        ['t = ' + arg, 'Qui al posto di t c’è ' + T(arg) + ' (va a 0 quando x va a 0, quindi si può sostituire)'],
+        ['\\text{termine con } t^{' + k + '}:\\quad ' + qt(b) + '\\,t^{' + k + '} \\;\\to\\; ' + qt(b) + '\\left(' + arg + '\\right)^{' + k + '} = ' + polyTex(Array.from({ length: k * p + 1 }, (_, i) => (i === k * p ? co : Q(0)))), 'Il termine giusto è quello con ' + T('t^{' + k + '}') + ': ' + T('(' + arg + ')^{' + k + '} = ' + (Math.pow(c, k) === 1 ? '' : Math.pow(c, k) === -1 ? '-' : Math.pow(c, k)) + xp(k * p))]
+      ], fin: { n: 'Il coefficiente è ' + T(qt(co)) },
+      why(v) { if (Math.abs(v - qv(b)) < 1e-9 && Math.pow(c, k) !== 1) return 'Ricorda di elevare anche il numero: ' + T('(' + arg + ')^{' + k + '}') + '.'; }
+    };
+  }
+  function genProdSer(r) {
+    let f, g, a, b, k, pr0, sf, sg, P;
+    for (let t = 0; t < 50; t++) {
+      f = r.pick(['exp', 'sin', 'cos', 'log', 'geo']); g = r.pick(['exp', 'sin', 'cos', 'log', 'geo']); if (f === g) continue;
+      a = r.pick([1, 1, 2, -1]); b = r.pick([1, 2, -1, 1]); k = r.int(2, 3);
+      sf = ser(f, a, 1, k); sg = ser(g, b, 1, k); P = smul(sf, sg); if (P[k][0]) break;
+    }
+    const F = FN[f](a, 1), G = FN[g](b, 1), cont = [];
+    for (let i = 0; i <= k; i++) if (sf[i][0] && sg[k - i][0]) cont.push([i, k - i]);
+    const piece = (cf, i) => polyTex(cf.map((x, j) => (j === i ? x : Q(0))));
+    return {
+      q: 'Qual è il coefficiente di ' + T(xp(k)) + ' nello sviluppo di ' + T(F + '\\cdot ' + G) + ' per $x \\to 0$?', a: qv(P[k]), how: 'Scrivi un numero o una frazione come 3/4.',
+      steps: [
+        [F + ' = ' + polyTex(sf) + ' + ' + oT(k), 'Sviluppo il primo fattore fino a ' + T(xp(k))],
+        [G + ' = ' + polyTex(sg) + ' + ' + oT(k), 'Sviluppo il secondo fattore fino a ' + T(xp(k))],
+        [cont.map(([i, j]) => '\\left(' + piece(sf, i) + '\\right)\\left(' + piece(sg, j) + '\\right)').join(' + '), 'Per avere ' + T(xp(k)) + ' moltiplico i termini i cui esponenti fanno ' + k + ': tutti gli altri prodotti danno altre potenze'],
+        [cont.map(([i, j]) => piece(smul(sf.map((x, q) => (q === i ? x : Q(0))), sg.map((x, q) => (q === j ? x : Q(0)))), k)).join(' + ').replace(/\+ -/g, '- ') + ' = ' + piece(P, k), 'Sommo i contributi']
+      ], fin: { n: 'Il coefficiente è ' + T(qt(P[k])) }
+    };
+  }
+  /* limiti con Taylor: numeratore = somma di pezzi, denominatore ~ d·x^n */
+  const TL = [
+    a => ({ n: 2, p: [['exp', a, 1, 1], ['poly', [Q(-1), Q(-a)]]] }),
+    a => ({ n: 3, p: [['sin', a, 1, 1], ['poly', [Q(0), Q(-a)]]] }),
+    a => ({ n: 2, p: [['log', a, 1, 1], ['poly', [Q(0), Q(-a)]]] }),
+    a => ({ n: 4, p: [['cos', a, 1, 1], ['poly', [Q(-1), Q(0), Q(a * a, 2)]]], small: true }),
+    a => ({ n: 2, p: [['exp', a, 1, 1], ['poly', [Q(-1)]], ['sin', a, 1, -1]] }),
+    a => ({ n: 3, p: [['tan', a, 1, 1], ['poly', [Q(0), Q(-a)]]], small: true }),
+    a => ({ n: 2, p: [['log', a, 1, 1], ['sin', a, 1, -1]] }),
+    a => ({ n: 2, p: [['exp', a, 1, 1], ['cos', a, 1, -1], ['poly', [Q(0), Q(-a)]]] }),
+    a => ({ n: 3, p: [['poly', [Q(0), Q(a)]], ['sin', a, 1, -1]], small: true }),
+    a => ({ n: 3, p: [['atan', a, 1, 1], ['poly', [Q(0), Q(-a)]]], small: true }),
+    a => ({ n: 2, p: [['sqrt', 2 * a, 1, 1], ['poly', [Q(-1), Q(-a)]]] })
+  ];
+  const DENS = {
+    2: [['x^{2}', Q(1), null], ['x\\sin x', Q(1), 'x\\sin x = x\\,(x + o(x)) = x^{2} + o(x^{2})'], ['\\sin^{2} x', Q(1), '\\sin^{2} x = (x + o(x))^{2} = x^{2} + o(x^{2})'], ['x\\ln(1+x)', Q(1), 'x\\ln(1+x) = x\\,(x + o(x)) = x^{2} + o(x^{2})']],
+    3: [['x^{3}', Q(1), null], ['x^{2}\\sin x', Q(1), 'x^{2}\\sin x = x^{2}(x + o(x)) = x^{3} + o(x^{3})'], ['x\\,(1 - \\cos x)', Q(1, 2), 'x\\,(1 - \\cos x) = x\\left(\\frac{x^{2}}{2} + o(x^{2})\\right) = \\frac{x^{3}}{2} + o(x^{3})']],
+    4: [['x^{4}', Q(1), null], ['x^{2}(1 - \\cos x)', Q(1, 2), 'x^{2}(1 - \\cos x) = x^{2}\\left(\\frac{x^{2}}{2} + o(x^{2})\\right) = \\frac{x^{4}}{2} + o(x^{4})']]
+  };
+  function genTL(r, fixed) {
+    let tp, a, num, N, lead;
+    for (let t = 0; t < 40; t++) {
+      tp = (fixed != null ? TL[fixed] : r.pick(TL)); a = r.pick([1, 2, -1, 2, 3, -2]);
+      const tt = tp(a); if (tt.small && Math.abs(a) > 2) continue;
+      N = tt.n; num = tt;
+      let s = Array.from({ length: N + 1 }, () => Q(0));
+      tt.p.forEach(pc => { const sp = pc[0] === 'poly' ? Array.from({ length: N + 1 }, (_, i) => pc[1][i] || Q(0)) : ser(pc[0], pc[1], pc[2], N); s = sadd(s, pc[0] !== 'poly' && pc[3] < 0 ? sneg(sp) : sp); });
+      if (s.slice(0, N).every(x => !x[0]) && s[N][0]) { lead = s; break; }
+    }
+    const [dTex, dC, dNote] = fixed != null ? DENS[N][0] : r.pick(DENS[N]);
+    const pieceTex = pc => pc[0] === 'poly' ? polyTex(pc[1]) : FN[pc[0]](pc[1], pc[2]);
+    let numTex = '';
+    num.p.forEach((pc, i) => { let t = pieceTex(pc); const neg = pc[0] !== 'poly' && pc[3] < 0; if (i === 0) numTex = (neg ? '-' : '') + t; else numTex += (neg ? ' - ' : (t.startsWith('-') ? ' ' : ' + ')) + t.replace(/^-/, '- '); });
+    const ans = qd(lead[N], dC), frac = '\\frac{' + numTex + '}{' + dTex + '}';
+    const steps = [[dNote || '\\text{sotto: } ' + dTex, 'Guardo il denominatore: si comporta come ' + T(polyTex(Array.from({ length: N + 1 }, (_, i) => (i === N ? dC : Q(0))))) + '. Quindi sviluppo il numeratore fino a ' + T(xp(N)) + ', con ' + T(oT(N))]];
+    num.p.forEach(pc => { if (pc[0] === 'poly') return; steps.push([FN[pc[0]](pc[1], pc[2]) + ' = ' + polyTex(ser(pc[0], pc[1], pc[2], N)) + ' + ' + oT(N), 'Sviluppo di ' + T(NAME[pc[0]]) + (pc[1] === 1 && pc[2] === 1 ? '' : ' con ' + T('t = ' + argT(pc[1], pc[2]))) + ' fino a ' + T(xp(N))]); });
+    steps.push(['\\text{numeratore} = ' + polyTex(lead) + ' + ' + oT(N), 'Sommo tutto: i termini di grado più basso si cancellano (per questo i limiti notevoli non bastavano)']);
+    steps.push(['\\frac{' + polyTex(lead) + ' + ' + oT(N) + '}{' + polyTex(Array.from({ length: N + 1 }, (_, i) => (i === N ? dC : Q(0)))) + ' + ' + oT(N) + '} \\to \\frac{' + qt(lead[N]) + '}{' + qt(dC) + '} = ' + qt(ans), 'Divido sopra e sotto per ' + T(xp(N)) + ': resta il rapporto dei coefficienti']);
+    return {
+      q: 'Calcola ' + T('\\displaystyle\\lim_{x \\to 0} ' + frac), a: qv(ans), how: HOW, steps, fin: finQ(ans), src: frac, ans: qv(ans),
+      why(v) { if (Math.abs(v) < 1e-9) return 'Se ottieni 0 probabilmente non hai sviluppato abbastanza: arriva fino a ' + T(xp(N)) + '.'; if (Math.abs(v + qv(ans)) < 1e-9) return 'Il segno è sbagliato: ricontrolla i segni degli sviluppi.'; },
+      lav: () => AT().limitScene(srcOf(frac), 0, qv(ans), 'Il limite visto da vicino')
+    };
+  }
+  /* formula per LMATH (che vuole le parentesi) */
+  const srcOf = t => String(t).replace(/\\(sin|cos|tan|arctan|ln)\s+x/g, '\\$1(x)').replace(/\\(sin)\^\{2\}\s*x/g, '(\\sin(x))^{2}');
+
+  /* ================================================================ LEZIONI */
+  const B1 = 'Limiti senza paura', B2 = 'Derivate', B3 = 'Taylor e Mac Laurin';
+  L({ id: 'a1', blk: B1, topic: 9, topicName: 'Limiti di funzioni', title: 'Chi vince all’infinito', goal: 'calcolare il limite di un rapporto di polinomi (e capire chi «corre più veloce») in pochi secondi.', body: [
+    { k: 'p', h: 'Quando $x \\to +\\infty$ molte funzioni diventano enormi, ma non tutte alla stessa velocità. In un rapporto vince chi cresce più in fretta: se vince il numeratore il rapporto esplode, se vince il denominatore il rapporto si spegne verso 0.' },
+    { k: 'regola', t: 'La classifica delle velocità', h: ['Dalla più lenta alla più veloce: $\\ln x \\;\\ll\\; \\sqrt{x} \\;\\ll\\; x \\;\\ll\\; x^{2} \\;\\ll\\; x^{3} \\;\\ll\\; e^{x}$.', 'Il simbolo $\\ll$ si legge «è trascurabile rispetto a»: per x enorme, il primo diventa niente in confronto al secondo.'] },
+    { k: 'idea', t: 'In un polinomio comanda il grado più alto', h: ['Raccogli la potenza più alta: $3x^{2} - 5x + 7 = x^{2}\\left(3 - \\frac{5}{x} + \\frac{7}{x^{2}}\\right)$. Per x enorme la parentesi diventa 3, quindi il polinomio si comporta come $3x^{2}$.', 'Per questo, in un rapporto di polinomi, sopra e sotto si tiene solo il termine di grado più alto.'] },
+    { k: 'metodo', t: 'Il metodo per i rapporti di polinomi', s: ['Sopra e sotto tieni solo il termine di grado più alto (si chiama «termine dominante»).', 'Semplifica le potenze di x.', 'Leggi il risultato: se resta un numero è il limite; se resta x sopra va a $\\pm\\infty$ (guarda il segno); se resta x sotto va a 0.'] },
+    { k: 'tab', head: ['Gradi', 'Limite per $x \\to \\pm\\infty$'], rows: [['sopra < sotto', '$0$'], ['sopra = sotto', 'rapporto dei coefficienti dominanti'], ['sopra > sotto', '$\\pm\\infty$ (dipende dai segni)']] },
+    { k: 'es', gen: genRatio, seed: 11 },
+    { k: 'trappola', t: 'Se $x \\to -\\infty$ conta il segno', h: 'Una potenza dispari di un numero negativo è negativa: $x^{3} \\to -\\infty$, mentre $x^{2} \\to +\\infty$. Per esempio $\\lim_{x\\to-\\infty} \\frac{2x^{3}}{x^{2}} = \\lim 2x = -\\infty$.' },
+    { k: 'lav', t: 'Guardalo succedere', h: 'Il grafico di $\\frac{2x^{2}+3}{x^{2}+1}$: più x cresce, più la curva si appiccica alla retta $y = 2$.', scene: () => AT().limitScene('\\frac{2x^{2}+3}{x^{2}+1}', Infinity, 2, 'Il rapporto si avvicina a 2') },
+    { k: 'try', gen: genRatio },
+    { k: 'try', t: 'Prova tu: chi vince?', gen: genWho }
+  ] });
+  L({ id: 'a2', blk: B1, topic: 12, topicName: 'Simboli di Landau e ordini', title: 'o-piccolo: scrivere «roba trascurabile»', goal: 'leggere e semplificare espressioni con gli o-piccolo senza sbagliare, che è la chiave di Taylor.', body: [
+    { k: 'p', h: 'Nei conti di Analisi capita spesso di avere un pezzo importante e altri pezzi che, vicino al punto che ci interessa, sono così piccoli da non contare. L’o-piccolo serve a scrivere proprio questo: «qui c’è qualcosa di trascurabile, e so quanto è piccolo».' },
+    { k: 'regola', t: 'La definizione', h: ['$f(x) = o(g(x))$ per $x \\to x_0$ vuol dire $\\displaystyle\\lim_{x \\to x_0} \\frac{f(x)}{g(x)} = 0$.', 'In parole: f diventa piccola molto più in fretta di g. Per esempio $x^{3} = o(x^{2})$ per $x \\to 0$, perché $\\frac{x^{3}}{x^{2}} = x \\to 0$.'] },
+    { k: 'idea', t: 'Vicino a 0, più alto è l’esponente, più è piccolo', h: ['Con $x = 0{,}1$: $x = 0{,}1$, poi $x^{2} = 0{,}01$, poi $x^{3} = 0{,}001$. Ogni potenza è dieci volte più piccola della precedente.', 'Quindi per $x \\to 0$: $x^{m} = o(x^{n})$ quando $m > n$. (A $+\\infty$ succede il contrario: comanda l’esponente più alto.)'] },
+    { k: 'p', h: 'Attenzione: $o(x^{2})$ non è un numero preciso, è «una qualunque cosa più piccola di $x^{2}$». Per questo valgono regole di calcolo che sembrano strane ma hanno senso.' },
+    { k: 'tab', head: ['Regola (per $x \\to 0$)', 'Perché'], rows: [
+      ['$o(x^{n}) \\pm o(x^{n}) = o(x^{n})$', 'due cose trascurabili, sommate o sottratte, restano trascurabili'],
+      ['$c \\cdot o(x^{n}) = o(x^{n})$', 'una costante non cambia l’ordine'],
+      ['$x^{m} \\cdot o(x^{n}) = o(x^{m+n})$', 'moltiplicare per una potenza alza l’ordine'],
+      ['$o(x^{m}) \\cdot o(x^{n}) = o(x^{m+n})$', 'idem per due o-piccolo'],
+      ['$o(x^{n}) + o(x^{m}) = o(x^{n})$ se $n < m$', 'vince l’esponente più basso, cioè la «roba» più grossa'],
+      ['$x^{m} + o(x^{n}) = o(x^{n})$ se $m > n$', 'una potenza più alta finisce dentro l’o-piccolo'],
+      ['$\\frac{o(x^{n})}{x^{m}} = o(x^{n-m})$', 'dividere abbassa l’ordine; $\\frac{o(x^{n})}{x^{n}} \\to 0$']] },
+    { k: 'trappola', t: '$o(x^{2}) - o(x^{2})$ non fa 0', h: 'Sono due oggetti diversi, tutti e due trascurabili: per esempio $x^{3}$ e $x^{4}$ sono entrambi $o(x^{2})$, ma $x^{3} - x^{4}$ non è zero. La differenza è ancora $o(x^{2})$.' },
+    { k: 'metodo', t: 'Come semplificare', s: ['Scrivi ogni o-piccolo nella forma più semplice ($x \\cdot o(x^{2}) = o(x^{3})$, $5\\,o(x) = o(x)$).', 'Tra gli o-piccolo tieni quello con l’esponente più basso: è il «livello di precisione».', 'Tutte le potenze di x con esponente più alto di quel livello finiscono dentro l’o-piccolo; quelle con esponente uguale o più basso restano.'] },
+    { k: 'es', gen: genO, seed: 5 },
+    { k: 'try', gen: genO }
+  ] });
+  L({ id: 'a3', blk: B1, topic: 9, topicName: 'Limiti di funzioni', title: 'I limiti notevoli scritti con l’o-piccolo', goal: 'risolvere le forme $\\frac{0}{0}$ con seni, esponenziali e logaritmi sostituendo il loro «pezzo principale».', body: [
+    { k: 'p', h: 'I limiti notevoli dicono come si comportano le funzioni più comuni vicino a 0. Scritti con l’o-piccolo diventano delle sostituzioni: al posto di $\\sin x$ scrivi $x + o(x)$, e il limite si fa da solo.' },
+    { k: 'tab', head: ['Limite notevole', 'Come sostituzione (per $x \\to 0$)'], rows: [
+      ['$\\lim \\frac{\\sin x}{x} = 1$', '$\\sin x = x + o(x)$'], ['$\\lim \\frac{\\tan x}{x} = 1$', '$\\tan x = x + o(x)$'], ['$\\lim \\frac{\\arctan x}{x} = 1$', '$\\arctan x = x + o(x)$'],
+      ['$\\lim \\frac{1-\\cos x}{x^{2}} = \\frac{1}{2}$', '$1 - \\cos x = \\frac{x^{2}}{2} + o(x^{2})$'], ['$\\lim \\frac{e^{x}-1}{x} = 1$', '$e^{x} - 1 = x + o(x)$'],
+      ['$\\lim \\frac{\\ln(1+x)}{x} = 1$', '$\\ln(1+x) = x + o(x)$'], ['$\\lim \\frac{(1+x)^{a}-1}{x} = a$', '$(1+x)^{a} - 1 = a\\,x + o(x)$']] },
+    { k: 'regola', t: 'Il trucco della sostituzione', h: ['Al posto di x puoi mettere qualunque cosa che tende a 0. Esempi: $\\sin(3x) = 3x + o(x)$, $\\;e^{x^{2}} - 1 = x^{2} + o(x^{2})$, $\\;\\ln(1 - 2x) = -2x + o(x)$.'] },
+    { k: 'metodo', t: 'Il metodo', s: ['Controlla che sia davvero una forma $\\frac{0}{0}$.', 'Sostituisci ogni funzione con il suo pezzo principale più l’o-piccolo.', 'Dividi sopra e sotto per la potenza di x che compare: gli o-piccolo divisi per quella potenza vanno a 0.', 'Leggi il numero che resta.'] },
+    { k: 'es', gen: genNot, seed: 3 },
+    { k: 'lav', t: 'Perché $\\frac{\\sin x}{x} \\to 1$', h: 'Vicino a 0 il grafico di $\\frac{\\sin x}{x}$ si avvicina a 1 da entrambi i lati, anche se in 0 la funzione non è definita.', scene: () => AT().limitScene('\\frac{\\sin(x)}{x}', 0, 1, 'sin x / x vicino a 0') },
+    { k: 'trappola', t: 'Quando il primo pezzo non basta', h: 'Se nel numeratore c’è una differenza in cui i pezzi principali si cancellano, come $\\sin x - x$, il limite notevole dà $x - x + o(x) = o(x)$, che non dice niente. Lì serve Taylor: lo vedi nell’ultima lezione.' },
+    { k: 'try', gen: genNot }
+  ] });
+  L({ id: 'a4', blk: B1, topic: 9, topicName: 'Limiti di funzioni', title: 'Due forme da riconoscere: $1^{\\infty}$ e $\\infty - \\infty$', goal: 'sbloccare le potenze del tipo $1^{\\infty}$ e le differenze di radici.', body: [
+    { k: 'p', h: 'Ci sono forme indeterminate che sembrano facili e invece ingannano. $1^{\\infty}$ non fa 1, e $\\infty - \\infty$ non fa 0: dipende da quanto velocemente le due parti si muovono.' },
+    { k: 'regola', t: 'Forma $1^{\\infty}$: trasformala in esponenziale', h: ['Si usa $f^{\\,g} = e^{\\,g \\ln f}$. Poi, siccome f tende a 1, $\\ln f$ si tratta con il limite notevole $\\ln(1 + t) = t + o(t)$.', 'Il risultato da ricordare: $\\displaystyle\\lim_{x\\to+\\infty}\\left(1 + \\frac{a}{x}\\right)^{b x} = e^{ab}$ e $\\displaystyle\\lim_{x\\to 0}(1 + a x)^{\\frac{b}{x}} = e^{ab}$.'] },
+    { k: 'regola', t: 'Forma $\\infty - \\infty$ con le radici: moltiplica per la somma', h: ['$\\sqrt{A} - \\sqrt{B} = \\frac{A - B}{\\sqrt{A} + \\sqrt{B}}$. Sopra le radici spariscono e di solito gli $x^{2}$ si cancellano; sotto, per x enorme, ogni $\\sqrt{x^{2} + \\dots}$ vale circa x.'] },
+    { k: 'es', gen: genForme, seed: 2 },
+    { k: 'es', t: 'Altro esempio svolto', gen: genForme, seed: 9 },
+    { k: 'trappola', t: 'Gli errori più comuni', h: ['Scrivere $1^{\\infty} = 1$: è falso, la base non è esattamente 1.', 'Dimenticare che sotto ci sono due radici: $\\sqrt{x^{2}+\\dots} + \\sqrt{x^{2}+\\dots} \\approx 2x$, non x.'] },
+    { k: 'try', gen: genForme }
+  ] });
+
+  L({ id: 'b1', blk: B2, topic: 13, topicName: 'Derivate', title: 'La derivata è la pendenza della tangente', goal: 'capire che cosa misura la derivata, calcolarla con la definizione e scrivere la retta tangente.', body: [
+    { k: 'p', h: 'La derivata di f in un punto $x_0$ dice quanto è ripida la funzione proprio lì. Se è positiva la funzione sale, se è negativa scende, se è 0 lì è «piatta». Geometricamente è la pendenza della retta tangente al grafico.' },
+    { k: 'regola', t: 'La definizione', h: ['$f\'(x_0) = \\displaystyle\\lim_{h\\to0} \\frac{f(x_0+h) - f(x_0)}{h}$.', 'Il rapporto è la pendenza della retta che passa per due punti del grafico (una secante). Quando h va a 0 il secondo punto scivola sul primo e la secante diventa la tangente.'] },
+    { k: 'lav', t: 'Le secanti che diventano la tangente', scene: () => AT().derivScene('x^{2} - 2x', 2) },
+    { k: 'es', gen: genDef, seed: 4 },
+    { k: 'regola', t: 'La retta tangente', h: '$y = f(x_0) + f\'(x_0)\\,(x - x_0)$: passa per il punto $(x_0, f(x_0))$ e ha pendenza $f\'(x_0)$.' },
+    { k: 'metodo', t: 'Per scrivere la tangente in $x_0$', s: ['Calcola $f(x_0)$: è il punto in cui la retta tocca il grafico.', 'Calcola $f\'(x)$ e poi $f\'(x_0)$: è la pendenza.', 'Metti tutto in $y = f(x_0) + f\'(x_0)(x - x_0)$ e sviluppa.'] },
+    { k: 'try', gen: genDef },
+    { k: 'try', t: 'Prova tu: la tangente', gen: genTan }
+  ] });
+  L({ id: 'b2', blk: B2, topic: 13, topicName: 'Derivate', title: 'Le derivate da sapere e le prime regole', goal: 'derivare somme di potenze, radici, esponenziali, logaritmi e funzioni trigonometriche.', body: [
+    { k: 'p', h: 'Nessuno calcola le derivate con la definizione ogni volta: si usa una tabella di derivate fondamentali più qualche regola. La tabella va saputa a memoria, come le tabelline.' },
+    { k: 'tab', head: ['Funzione', 'Derivata'], rows: [
+      ['$c$ (costante)', '$0$'], ['$x^{n}$', '$n\\,x^{n-1}$'], ['$\\sqrt{x}$', '$\\frac{1}{2\\sqrt{x}}$'], ['$\\frac{1}{x}$', '$-\\frac{1}{x^{2}}$'],
+      ['$e^{x}$', '$e^{x}$'], ['$a^{x}$', '$a^{x}\\ln a$'], ['$\\ln x$', '$\\frac{1}{x}$'], ['$\\sin x$', '$\\cos x$'], ['$\\cos x$', '$-\\sin x$'],
+      ['$\\tan x$', '$1 + \\tan^{2} x = \\frac{1}{\\cos^{2} x}$'], ['$\\arctan x$', '$\\frac{1}{1+x^{2}}$']] },
+    { k: 'regola', t: 'Somme e costanti', h: '$(f + g)\' = f\' + g\'$ e $(c\\,f)\' = c\\,f\'$: si deriva un pezzo alla volta e i numeri davanti restano lì.' },
+    { k: 'idea', t: 'Radici e frazioni sono potenze', h: 'Riscrivile come potenze e usa $n\\,x^{n-1}$: $\\sqrt[3]{x^{2}} = x^{2/3} \\to \\frac{2}{3}x^{-1/3}$, e $\\frac{1}{x^{3}} = x^{-3} \\to -3x^{-4}$.' },
+    { k: 'es', gen: genBasic, seed: 8 },
+    { k: 'trappola', t: 'La derivata di $e^{x}$ non è $x\\,e^{x-1}$', h: 'La regola $n\\,x^{n-1}$ vale quando la x è alla base, non all’esponente. $e^{x}$ è speciale: la sua derivata è se stessa.' },
+    { k: 'try', gen: genBasic }
+  ] });
+  L({ id: 'b3', blk: B2, topic: 13, topicName: 'Derivate', title: 'Prodotto e quoziente', goal: 'derivare prodotti e frazioni di funzioni senza confondere l’ordine dei pezzi.', body: [
+    { k: 'p', h: 'Quando due funzioni sono moltiplicate o divise, non basta derivarle separatamente: servono due formule apposta.' },
+    { k: 'regola', t: 'Le due formule', h: ['Prodotto: $(u\\,v)\' = u\'\\,v + u\\,v\'$, cioè «derivo il primo e lascio il secondo, più il primo per la derivata del secondo».', 'Quoziente: $\\left(\\frac{u}{v}\\right)\' = \\frac{u\'\\,v - u\\,v\'}{v^{2}}$. Qui l’ordine conta per via del meno.'] },
+    { k: 'trappola', t: 'La derivata del prodotto non è il prodotto delle derivate', h: '$(x \\cdot x)\' = (x^{2})\' = 2x$, mentre $x\' \\cdot x\' = 1$. Usa sempre la formula.' },
+    { k: 'es', gen: genProd, seed: 21 },
+    { k: 'es', t: 'Esempio svolto: un quoziente', gen: r => { let c; for (let t = 0; t < 30; t++) { c = genProd(r); if (/quoziente/.test(c.steps[0][1])) break; } return c; }, seed: 6 },
+    { k: 'try', gen: genProd }
+  ] });
+  L({ id: 'b4', blk: B2, topic: 13, topicName: 'Derivate', title: 'La funzione composta: fuori per dentro', goal: 'derivare $e^{\\dots}$, $\\ln(\\dots)$, $\\sqrt{\\dots}$ e potenze di qualcosa con la regola della catena.', body: [
+    { k: 'p', h: 'Una funzione composta è una funzione dentro un’altra: in $e^{x^{2}}$ fuori c’è l’esponenziale e dentro c’è $x^{2}$. È il caso più frequente negli esercizi, e la regola è una sola.' },
+    { k: 'regola', t: 'Fuori per dentro', h: ['$\\big(f(g(x))\\big)\' = f\'(g(x)) \\cdot g\'(x)$.', 'In parole: derivo la funzione di fuori lasciando dentro tutto com’è, poi moltiplico per la derivata di quello che c’è dentro.'] },
+    { k: 'tab', head: ['Funzione', 'Derivata'], rows: [['$e^{\\square}$', '$e^{\\square} \\cdot \\square\'$'], ['$\\ln \\square$', '$\\frac{\\square\'}{\\square}$'], ['$\\sin \\square$', '$\\cos \\square \\cdot \\square\'$'], ['$\\cos \\square$', '$-\\sin \\square \\cdot \\square\'$'], ['$\\square^{n}$', '$n\\,\\square^{n-1} \\cdot \\square\'$'], ['$\\sqrt{\\square}$', '$\\frac{\\square\'}{2\\sqrt{\\square}}$']] },
+    { k: 'es', gen: genChain, seed: 13 },
+    { k: 'trappola', t: 'Non dimenticare il «per dentro»', h: '$(e^{3x})\' = 3e^{3x}$, non $e^{3x}$. Quel 3 è la derivata di dentro, ed è l’errore più comune in assoluto.' },
+    { k: 'try', gen: genChain }
+  ] });
+
+  L({ id: 'c1', blk: B3, topic: 16, topicName: 'Taylor e sviluppi', title: 'Taylor: il polinomio che imita la funzione', goal: 'capire da dove vengono i coefficienti dello sviluppo e calcolarli con le derivate.', body: [
+    { k: 'p', h: 'Vicino a un punto, una funzione complicata si può imitare con un polinomio. Il polinomio di grado 1 è la retta tangente; quello di grado 2 segue anche la curvatura; più alto è il grado, più a lungo il polinomio resta incollato alla funzione.' },
+    { k: 'lav', t: 'Guarda il polinomio che si adatta', h: 'I polinomi di Mac Laurin di $e^{x}$ di grado crescente si appoggiano sulla curva sempre meglio.', scene: () => tay('e^{x}', 3, 0, 'Mac Laurin di e^x') },
+    { k: 'regola', t: 'La formula', h: ['$T_n(x) = f(x_0) + f\'(x_0)(x-x_0) + \\frac{f\'\'(x_0)}{2!}(x-x_0)^{2} + \\dots + \\frac{f^{(n)}(x_0)}{n!}(x-x_0)^{n}$', 'e vale $f(x) = T_n(x) + o\\big((x-x_0)^{n}\\big)$. Con $x_0 = 0$ si chiama polinomio di Mac Laurin.'] },
+    { k: 'idea', t: 'Il coefficiente di $x^{k}$', h: 'Nello sviluppo di Mac Laurin il coefficiente di $x^{k}$ è $\\frac{f^{(k)}(0)}{k!}$: la derivata k-esima in 0 divisa per k fattoriale. Così il polinomio ha lo stesso valore, la stessa pendenza, la stessa curvatura… di f in 0.' },
+    { k: 'es', gen: genCoefDer, seed: 3 },
+    { k: 'nota', t: 'Ricorda i fattoriali', h: '$2! = 2$, $3! = 6$, $4! = 24$, $5! = 120$.' },
+    { k: 'try', gen: genCoefDer }
+  ] });
+  L({ id: 'c2', blk: B3, topic: 16, topicName: 'Taylor e sviluppi', title: 'Gli sviluppi da sapere (e la sostituzione)', goal: 'usare gli sviluppi fondamentali e ricavarne di nuovi sostituendo $2x$, $-x$, $x^{2}$ al posto di x.', body: [
+    { k: 'p', h: 'Calcolare le derivate ogni volta è lento. In pratica si imparano a memoria pochi sviluppi e da quelli si ricava tutto il resto.' },
+    { k: 'tab', head: ['Funzione', 'Sviluppo per $x \\to 0$'], rows: [
+      ['$e^{x}$', '$1 + x + \\frac{x^{2}}{2} + \\frac{x^{3}}{6} + \\dots + \\frac{x^{n}}{n!} + o(x^{n})$'],
+      ['$\\sin x$', '$x - \\frac{x^{3}}{6} + \\frac{x^{5}}{120} + o(x^{6})$'], ['$\\cos x$', '$1 - \\frac{x^{2}}{2} + \\frac{x^{4}}{24} + o(x^{5})$'],
+      ['$\\ln(1+x)$', '$x - \\frac{x^{2}}{2} + \\frac{x^{3}}{3} - \\dots + o(x^{n})$'], ['$\\frac{1}{1-x}$', '$1 + x + x^{2} + \\dots + x^{n} + o(x^{n})$'],
+      ['$(1+x)^{a}$', '$1 + a\\,x + \\frac{a(a-1)}{2}x^{2} + o(x^{2})$'], ['$\\tan x$', '$x + \\frac{x^{3}}{3} + o(x^{4})$'], ['$\\arctan x$', '$x - \\frac{x^{3}}{3} + o(x^{4})$']] },
+    { k: 'idea', t: 'Seno e coseno «saltano»', h: 'Il seno ha solo potenze dispari e il coseno solo pari. Per questo dopo $-\\frac{x^{3}}{6}$ il seno ha $o(x^{4})$: il termine $x^{4}$ vale zero.' },
+    { k: 'regola', t: 'Sostituire', h: ['Per sviluppare $e^{-x^{2}}$ metti $-x^{2}$ al posto di x: $e^{-x^{2}} = 1 - x^{2} + \\frac{x^{4}}{2} + o(x^{4})$.', 'Eleva anche il numero davanti: in $\\cos(2x)$ il termine $\\frac{x^{2}}{2}$ diventa $\\frac{(2x)^{2}}{2} = 2x^{2}$.'] },
+    { k: 'lav', t: 'Il seno e i suoi polinomi', scene: () => tay('\\sin(x)', 5, 0, 'Mac Laurin di sin x') },
+    { k: 'es', gen: genSub, seed: 17 },
+    { k: 'try', gen: genSub }
+  ] });
+  L({ id: 'c3', blk: B3, topic: 16, topicName: 'Taylor e sviluppi', title: 'Moltiplicare due sviluppi', goal: 'trovare i primi termini dello sviluppo di un prodotto come $e^{x}\\sin x$.', body: [
+    { k: 'p', h: 'Per lo sviluppo di un prodotto non serve derivare: sviluppi ciascun fattore e moltiplichi come due polinomi, buttando via quello che supera l’ordine che ti interessa.' },
+    { k: 'metodo', t: 'Il metodo', s: ['Sviluppa ciascun fattore fino all’ordine n che ti serve.', 'Moltiplica come polinomi, ma calcola solo i prodotti che danno potenze fino a $x^{n}$.', 'Tutto il resto va dentro $o(x^{n})$.'] },
+    { k: 'es', gen: genProdSer, seed: 4 },
+    { k: 'idea', t: 'Per un solo coefficiente basta poco', h: 'Se ti serve solo il coefficiente di $x^{3}$, cerca le coppie di esponenti che sommano 3: (0, 3), (1, 2), (2, 1), (3, 0). Moltiplica solo quelle.' },
+    { k: 'try', gen: genProdSer }
+  ] });
+  L({ id: 'c4', blk: B3, topic: 17, topicName: 'Limiti con Taylor', title: 'Limiti con Taylor: il metodo completo', goal: 'risolvere i limiti d’esame in cui i limiti notevoli non bastano.', body: [
+    { k: 'p', h: 'Quando nel numeratore i pezzi principali si cancellano, il limite notevole non dice niente. Taylor permette di guardare «più in profondità», fino al primo termine che non si cancella.' },
+    { k: 'metodo', t: 'Il metodo in quattro passi', s: ['Guarda il denominatore: il suo primo termine (per esempio $x^{3}$) ti dice fino a che potenza sviluppare.', 'Sviluppa ogni funzione del numeratore fino a quella potenza, aggiungendo l’o-piccolo.', 'Somma: molti termini si cancellano e resta qualcosa come $c\\,x^{n} + o(x^{n})$.', 'Dividi: il limite è il rapporto tra i coefficienti di $x^{n}$ sopra e sotto.'] },
+    { k: 'es', gen: r => genTL(r, 1), seed: 1 },
+    { k: 'lav', t: 'Il limite visto da vicino', h: 'Il grafico di $\\frac{\\sin x - x}{x^{3}}$ vicino a 0 si avvicina a $-\\frac{1}{6}$.', scene: () => AT().limitScene('\\frac{\\sin(x) - x}{x^{3}}', 0, -1 / 6, 'Il limite vale −1/6') },
+    { k: 'trappola', t: 'Sviluppa abbastanza', h: ['Se sviluppi $\\sin x = x + o(x)$, il numeratore $\\sin x - x$ diventa $o(x)$, e $\\frac{o(x)}{x^{3}}$ non si sa quanto fa. Devi arrivare a $x^{3}$: $\\sin x - x = -\\frac{x^{3}}{6} + o(x^{3})$.', 'Al contrario, sviluppare troppo non è un errore: costa solo un po’ di conti in più.'] },
+    { k: 'casi', t: 'Che cosa può succedere alla fine', h: ['Sopra e sotto la stessa potenza → il limite è il rapporto dei coefficienti.', 'Sopra una potenza più alta → il limite è 0.', 'Sopra una potenza più bassa → il limite è infinito (attento al segno da destra e da sinistra).'] },
+    { k: 'try', gen: genTL }
+  ] });
+
+  /* per i test */
+  IMP.anGen = { genRatio, genWho, genO, genNot, genForme, genDef, genTan, genBasic, genProd, genChain, genCoefDer, genSub, genProdSer, genTL, ser, srcOf };
+})();
+IMP.start();
+
+</script>
+<script>
 /* ===== ByBle PoliTo: collegamento di una materia con la home
    - ricorda l'ultima visita
    - #vai=tab-esame,...   clicca in sequenza pulsanti della materia (scorciatoie della home)
    - #es=parte.k.i         apre un esercizio preciso con la soluzione (ricerca e fotocamera)
-   - #tr=id                apre una traccia d'esame */
+   - #tr=id                apre una traccia d'esame
+   - #imp=a3               apre una lezione di Impara (Analisi, Chimica) */
 (function () {
   var ID = 'analisi';
   try { var b = JSON.parse(localStorage.getItem('byble') || '{}'); b.visits = b.visits || {}; b.visits[ID] = Date.now(); b.last = { s: ID, t: Date.now() }; localStorage.setItem('byble', JSON.stringify(b)); } catch (e) {}
@@ -3492,6 +4675,19 @@ const LMATH = (() => {
       if (!eval('DB').learn) return;
       eval('go')(isEx ? { v: 'lab', id: lid, from: 'impara' } : { v: 'lesson', id: lid });
     });
+    return;
+  }
+  if ((m = /^#imp(?:=([a-z]\d+))?$/.exec(h))) {
+    clear();
+    var lid = m[1];
+    var open = function () { eval('go')(lid ? { v: 'imp', l: lid } : { v: 'imp' }); };
+    if (ID === 'chimica') {
+      when(function () { return has('selectIt') && has('IMP') && document.querySelector('.itcard'); }, function () {
+        var L = lid && eval('IMP').list().filter(function (l) { return l.id === lid; })[0];
+        var want = L ? L.it : (+(localStorage.getItem('chimica-itinere') || 0) || 1);
+        Promise.resolve(eval('selectIt')(want)).then(function () { when(function () { return !busy() && has('DB'); }, open); });
+      });
+    } else when(function () { return has('IMP') && has('DB') && !busy(); }, open);
     return;
   }
   if ((m = /^#tr=([A-Za-z0-9_-]+)$/.exec(h))) {

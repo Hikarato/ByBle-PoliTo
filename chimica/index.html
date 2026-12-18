@@ -1137,6 +1137,8 @@ p, li, .lead, small { text-wrap: pretty; }
 .tool:hover { background: var(--hover) !important; }
 .tool .ti { background: transparent !important; border: 1px solid var(--line) !important; border-radius: var(--r-m) !important; }
 .tool.wide .ti { color: var(--s-informatica); border-color: color-mix(in srgb, var(--s-informatica) 40%, var(--line)) !important; }
+.tool.wide[data-s="analisi"] .ti { color: var(--s-analisi); border-color: color-mix(in srgb, var(--s-analisi) 40%, var(--line)) !important; }
+.tool.wide[data-s="chimica"] .ti { color: var(--s-chimica); border-color: color-mix(in srgb, var(--s-chimica) 40%, var(--line)) !important; }
 .sec-h h2 { font-size: 1.3rem !important; }
 .ex-list { gap: 0 !important; border-top: 1px solid var(--line); }
 .ex { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; padding: 14px 2px 16px !important; }
@@ -1174,8 +1176,8 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
   --lv-paper: #16181d; --lv-grid: rgba(150, 175, 230, .075); --lv-ink: #ebe8df; --lv-dim: #8d93a1; --lv-acc: #7fb0ff; --lv-red: #ff8a73; --lv-ok: #5fd39a;
   --lv-mark: rgba(255, 205, 40, .2); --lv-markb: rgba(127, 176, 255, .16); --lv-ctl: #ebe8df; --lv-line: rgba(235, 232, 223, .12);
 }
-:root[data-subj="analisi"] { --lv-acc: #0f7a5c; } :root[data-subj="analisi"][data-theme="dark"] { --lv-acc: #4fd1a5; }
-:root[data-subj="chimica"] { --lv-acc: #b4531a; } :root[data-subj="chimica"][data-theme="dark"] { --lv-acc: #f0a35e; }
+:root[data-subj="analisi"] { --lv-acc: #0a6b4f; } :root[data-subj="analisi"][data-theme="dark"] { --lv-acc: #4fd1a5; }
+:root[data-subj="chimica"] { --lv-acc: #9a4310; } :root[data-subj="chimica"][data-theme="dark"] { --lv-acc: #f0a35e; }
 .lav { display: grid; gap: 0; border: 1px solid var(--lv-line); border-radius: 12px; overflow: hidden; background: var(--lv-paper); outline: none; }
 .lav:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--lv-acc) 45%, transparent); }
 .lav-stage { background: var(--lv-paper); }
@@ -1250,6 +1252,152 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .lav rect.lv-orb { fill: none; stroke: var(--lv-ink); stroke-width: 1.2; opacity: .75; }
 .lav .lv-el .lv-stroke, .lav .lv-el .lv-head { stroke-width: 1.8; }
 
+/* ===== Impara (Analisi, Chimica): elenco, lezione, esempio svolto sul quaderno, «Prova tu» ===== */
+.imp.narrow { max-width: 760px; margin: 0 auto; padding: 4px 2px 24px; }
+.imp .lnk { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; padding: 8px 2px; min-height: 40px; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px; }
+.imp .lnk:hover { text-decoration-color: currentColor; }
+.imp .lnk:disabled { color: var(--faint); cursor: default; text-decoration: none; }
+.imp .sechead h1 { margin: 6px 0 8px; }
+.imp .sechead p { color: var(--muted); margin: 0 0 14px; max-width: 62ch; line-height: 1.55; }
+.imp .summary { display: flex; gap: 28px; margin: 6px 0 18px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.imp .summary .stat { display: grid; gap: 2px; }
+.imp .summary .stat b { font-size: 1.55rem; line-height: 1; }
+.imp .summary .stat span { color: var(--muted); font-size: .82rem; }
+.imp .imp-it { display: inline-flex; margin: 0 0 14px; }
+.imp .imp-it button { min-height: 40px; }
+.imp .lnext { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: center; width: 100%; text-align: left; color: var(--ink); font: inherit; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); border-radius: var(--r-l); padding: 14px 16px; cursor: pointer; transition-property: transform, border-color; transition-duration: var(--d1); }
+.imp .lnext:hover { border-color: var(--accent); }
+.imp .lnext:active { transform: scale(.985); }
+.imp .lnn { width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; background: var(--accent); color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.imp .lnt { display: grid; gap: 3px; min-width: 0; }
+.imp .lnt small { color: var(--accent); font-weight: 700; font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; }
+.imp .lnt b { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.22; }
+.imp .lnt > span { color: var(--muted); font-size: .9rem; }
+.imp .lgo { font-size: 1.4rem; color: var(--accent); }
+.imp .lblk { font-size: 1.12rem; margin: 26px 2px 6px; color: var(--ink); }
+.imp .trlist { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.imp .trow2 { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; text-align: left; color: var(--ink); font: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 12px 4px; cursor: pointer; transition-property: background-color; transition-duration: var(--d1); }
+.imp .trow2:hover { background: var(--hover); }
+.imp .trow2 .tid { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 600; font-size: 1rem; border: 1px solid var(--line2); color: var(--muted); font-variant-numeric: tabular-nums; }
+.imp .trow2.part .tid { border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent); }
+.imp .trow2.ok .tid { background: var(--ok); border-color: var(--ok); color: var(--ok-ink); }
+.imp .trow2 .tt b { display: block; font-weight: 600; font-size: 1rem; line-height: 1.3; }
+.imp .trow2 .tt small { display: block; color: var(--muted); font-size: .84rem; margin-top: 2px; line-height: 1.4; }
+.imp .lprog { display: inline-flex; gap: 4px; align-items: center; }
+.imp .lprog i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--line2); display: inline-block; }
+.imp .lprog i.on { background: var(--ok); border-color: var(--ok); }
+.imp .lnt .lprog { margin-top: 4px; }
+.imp .vfoot { margin-top: 22px; }
+
+/* ---------------------------------------------- lezione */
+.imp.lesson { line-height: 1.62; }
+.imp.lesson > p, .imp.lesson .box p, .imp.lesson li { font-size: 1.01rem; }
+.imp .imp-back { margin: 0 0 4px -2px; text-decoration: none; }
+.imp .lkick { margin: 6px 0 0; color: var(--accent); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+.imp.lesson h1 { margin: 4px 0 12px; }
+.imp .lgoal { margin: 0 0 18px; padding: 0 0 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.imp .lgoal b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.imp .box { margin: 16px 0; padding: 2px 0 2px 16px; border-left: 3px solid var(--line2); border-radius: 0; background: none; }
+.imp .box .bt { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; margin: 4px 0 2px; }
+.imp .box p { margin: 4px 0 6px; }
+.imp .box.idea { border-left-color: var(--ok); } .imp .box.idea .bt { color: var(--ok); }
+.imp .box.trappola { border-left-color: var(--bad); } .imp .box.trappola .bt { color: var(--bad); }
+.imp .box.segnali { border-left-color: var(--accent); } .imp .box.segnali .bt { color: var(--accent); }
+.imp .box.casi { border-left-color: var(--xp); } .imp .box.casi .bt { color: var(--xp); }
+.imp .box.nota .bt { color: var(--muted); }
+.imp .imp-math { margin: 14px 0; padding: 10px 0; text-align: center; overflow-x: auto; overflow-y: hidden; font-size: 1.06rem; }
+.imp .imp-met { margin: 18px 0; padding: 14px 16px 6px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface); }
+.imp .imp-met .bt { font-family: var(--font-display); font-weight: 600; font-size: 1.06rem; margin-bottom: 6px; }
+.imp .imp-met ol { list-style: none; counter-reset: st; margin: 0; padding: 0; }
+.imp .imp-met li { counter-increment: st; position: relative; padding: 0 0 10px 38px; }
+.imp .imp-met li::before { content: counter(st); position: absolute; left: 0; top: .1em; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 .82rem/1 var(--font-body); background: var(--accent); color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.imp .imp-tabw { overflow-x: auto; margin: 14px 0; }
+.imp .imp-tab { border-collapse: collapse; width: 100%; font-size: .95rem; }
+.imp .imp-tab th { text-align: left; font-weight: 600; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; padding: 6px 10px; border-bottom: 1px solid var(--line2); }
+.imp .imp-tab td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.imp .imp-h3 { font-size: 1.18rem !important; margin: 26px 0 8px; }
+.imp .imp-h4 { font-family: var(--font-display); font-weight: 600; font-size: 1.04rem; margin: 16px 0 8px; }
+.imp-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 30px 0 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+.imp-nav .lnk { text-align: left; max-width: 45%; }
+
+/* ---------------------------------------------- esempio svolto: righe sul foglio a quadretti */
+.dv { display: grid; border: 1px solid var(--lv-line); border-radius: 12px; overflow: hidden; background: var(--lv-paper); color: var(--lv-ink); outline: none; }
+.dv:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--lv-acc) 45%, transparent); }
+.dv-q { padding: 12px 16px; border-bottom: 1px solid var(--lv-line); font-size: .98rem; line-height: 1.55; }
+.dv-paper { padding: 10px 14px 12px; background-image: linear-gradient(var(--lv-grid) 1px, transparent 1px), linear-gradient(90deg, var(--lv-grid) 1px, transparent 1px); background-size: 20px 20px; background-position: -1px -1px; }
+.dv-r { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, .85fr); gap: 4px 12px; align-items: center; padding: 6px 4px; border-radius: 8px; transition-property: opacity, background-color; transition-duration: 200ms; }
+.dv-r.off { display: none; }
+.dv-r.cur { background: var(--lv-markb); }
+.dv-r .dv-i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 .72rem/1 var(--font-body); border: 1.5px solid var(--lv-acc); color: var(--lv-acc); font-variant-numeric: tabular-nums; }
+.dv-r.fin .dv-i { background: var(--lv-ok); border-color: var(--lv-ok); color: var(--lv-paper); }
+.dv-m { overflow-x: auto; overflow-y: hidden; padding: 4px 0; font-size: 1.04rem; }
+.dv-m .katex { color: var(--lv-ink); }
+.dv-n { font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-size: 1.22rem; line-height: 1.25; color: var(--lv-acc); }
+.dv-n .katex { font-size: .78em; color: var(--lv-acc); }
+.dv-r:not(:has(.dv-m)) .dv-n, .dv-r.fin .dv-n { grid-column: 2 / -1; }
+.dv-r.fin .dv-n { color: var(--lv-ok); font-weight: 600; }
+.dv .lav-bar { border-top: 1px solid var(--lv-line); }
+.dv .dv-all { color: var(--lv-acc); font-weight: 600; font-size: .86rem; background: none; border: 0; min-height: 40px; padding: 0 6px; cursor: pointer; }
+.dv.playing .lav-play .i-play { display: none; } .dv.playing .lav-play .i-pause { display: block; }
+@media (max-width: 600px) {
+  .dv-r { grid-template-columns: 24px minmax(0, 1fr); }
+  .dv-r .dv-n { grid-column: 2; }
+  .dv-paper { padding: 8px 8px 10px; }
+}
+
+/* ---------------------------------------------- Prova tu */
+.imp-try { margin: 26px 0 8px; }
+.try { border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: var(--r-xl); padding: 14px 16px 10px; background: var(--surface); }
+.try-h { display: flex; align-items: center; gap: 12px; }
+.try-h .sp { flex: 1; }
+.try-k { font-family: var(--font-display); font-weight: 600; font-size: 1.14rem; }
+.try-h .lnk { padding: 6px 2px; text-decoration: none; white-space: nowrap; }
+.try-h { flex-wrap: wrap; row-gap: 0; }
+.try-q { margin: 10px 0 12px; font-size: 1.04rem; line-height: 1.6; }
+.try-q .katex-display, .try-q .katex { font-size: 1.06em; }
+.try-a { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.try-in { flex: 1 1 180px; min-width: 0; height: 44px; padding: 0 12px; border-radius: var(--r-m); border: 1px solid var(--line2); background: var(--bg); color: var(--ink); font: 500 1.05rem/1 var(--font-body); font-variant-numeric: tabular-nums; transition-property: border-color, box-shadow; transition-duration: var(--d1); }
+.try-in:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.try-in.ok { border-color: var(--ok); background: var(--ok-soft); }
+.try-in.bad { border-color: var(--bad); background: var(--bad-soft); }
+.try-u { color: var(--muted); font-size: .95rem; }
+.try-a .btn { height: 44px; }
+.try-how { margin: 6px 0 0; }
+.try-opts { display: grid; gap: 8px; }
+.try .opt { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; width: 100%; min-height: 46px; padding: 8px 12px; border-radius: var(--r-m); border: 1px solid var(--line2); background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; transition-property: border-color, background-color, transform; transition-duration: var(--d1); }
+.try .opt:hover:not(:disabled) { border-color: var(--accent); }
+.try .opt:active:not(:disabled) { transform: scale(.99); }
+.try .opt .ol { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; font-weight: 700; font-size: .8rem; border: 1px solid var(--line2); color: var(--muted); }
+.try .opt.ok { border-color: var(--ok); background: var(--ok-soft); } .try .opt.ok .ol { background: var(--ok); color: var(--ok-ink); border-color: var(--ok); }
+.try .opt.bad { border-color: var(--bad); background: var(--bad-soft); opacity: .8; }
+.try .opt:disabled { cursor: default; }
+.try-fb { margin-top: 10px; }
+.try-fb:empty { display: none; }
+.try-fb > p { margin: 0; padding: 10px 12px; border-radius: var(--r-m); line-height: 1.5; }
+.try-fb.bad > p { background: var(--bad-soft); }
+.try-fb.warn > p { background: var(--xp-soft); }
+.try-fb.seen > p { background: var(--accent-soft); }
+.try-fb.ok .fbh { margin: 0; }
+.try-next { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.try-hl { display: grid; gap: 6px; }
+.try-hl:empty { display: none; }
+.try-hl { margin-top: 10px; }
+.try-hint-r { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 10px; border-radius: var(--r-m); background: var(--lv-paper); border: 1px solid var(--lv-line); color: var(--lv-ink); }
+.try-hint-r .dv-i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 600 .72rem/1 var(--font-body); border: 1.5px solid var(--lv-acc); color: var(--lv-acc); margin-top: 3px; }
+.try-hint-r .dv-m { padding: 2px 0 0; }
+.try-tools { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 4px; }
+.try-solbox:empty { display: none; }
+.try-solbox .lav-cta { margin-top: 10px; }
+@media (max-width: 520px) {
+  .imp .lnext { grid-template-columns: 44px minmax(0, 1fr); }
+  .imp .lnn { width: 44px; height: 44px; font-size: 1.15rem; }
+  .imp .lgo { display: none; }
+  .imp .summary { gap: 20px; }
+  .try { padding: 12px 12px 8px; }
+  .imp-nav .lnk { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .imp .lnext, .imp .trow2, .try .opt { transition: none; } }
+
 </style>
 </head>
 <body>
@@ -1264,6 +1412,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
       <button id="lvl-adv" role="tab" aria-selected="false">Avanzato</button>
     </div>
     <div class="tabs main-tabs" role="tablist" aria-label="Sezioni">
+      <button id="tab-imp" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.6c3.2 2.2 7.8 2.2 11 0v-4.6"/><path d="M21.5 9.5v5"/></svg>Impara</button>
       <button id="tab-topics" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.6L14 9.2V3"/><path d="M6.8 15h10.4"/></svg>Mappa</button>
       <button id="tab-sims" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 2.2M9.5 2.5h5M12 2.5V6M18.5 6.5l1.3-1.3"/></svg>Simulazioni</button>
       <button id="tab-stats" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M10.5 20V5M16 20v-6M20.5 20h-18"/></svg>Progressi</button>
@@ -1277,6 +1426,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 </header>
 <main id="main"><p class="muted">Caricamento degli esercizi…</p></main>
 <nav class="dock" id="dock" aria-label="Sezioni">
+  <button data-dock="imp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6v4.6c3.2 2.2 7.8 2.2 11 0v-4.6"/><path d="M21.5 9.5v5"/></svg><span>Impara</span></button>
   <button data-dock="topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.6L14 9.2V3"/><path d="M6.8 15h10.4"/></svg><span>Mappa</span></button>
   <button data-dock="sims"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 2.2M9.5 2.5h5M12 2.5V6M18.5 6.5l1.3-1.3"/></svg><span>Simulazioni</span></button>
   <button data-dock="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M10.5 20V5M16 20v-6M20.5 20h-18"/></svg><span>Progressi</span></button>
@@ -3175,7 +3325,7 @@ const LAV = (() => {
     } else return null;
     return scene(Z, name, cf, final);
   });
-  LAV.chTools = { config, unpaired, cfgText };
+  LAV.chTools = { config, unpaired, cfgText, scene, condensed, SYM: SYM.slice(1) };
 })();
 
 /* Collega la Lavagna alla soluzione degli esercizi della materia: quando la soluzione è visibile e per
@@ -3209,11 +3359,1039 @@ const LAV = (() => {
 
 </script>
 <script>
+/* ===== Impara: lezioni passo passo per Analisi e Chimica =====
+   Ogni lezione spiega un metodo con parole semplici, lo mostra su un esempio svolto riga per riga
+   (su un foglio a quadretti) e poi fa provare con esercizi generati al momento, controllati subito,
+   con aiuti progressivi e lo svolgimento completo. Le lezioni si registrano con IMP.add({...}). */
+const IMP = (() => {
+  const SID = 'chimica';
+  const KEY = 'byble-impara-' + SID;
+  const NEED = 3;                                   /* esercizi giusti per completare una lezione */
+  const LS = [];
+  const add = l => { l.n = LS.length + 1; LS.push(l); };
+  const byId = id => LS.find(l => l.id === id);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const Rx = s => (typeof R === 'function' ? R(s) : String(s));
+  const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+
+  /* ---------------------------------------------------------------- utilità per i contenuti */
+  const U = {
+    gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; },
+    fr(p, q) { if (q < 0) { p = -p; q = -q; } const g = U.gcd(p, q); return [p / g, q / g]; },
+    tfr(p, q) { [p, q] = U.fr(p, q); if (q === 1) return String(p); return (p < 0 ? '-' : '') + '\\frac{' + Math.abs(p) + '}{' + q + '}'; },
+    /* numero all'italiana con al più d decimali */
+    it(x, d) { if (!isFinite(x)) return x > 0 ? '+\\infty' : '-\\infty'; d = d == null ? 3 : d; let s = (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, ''); if (s === '-0') s = '0'; return s.replace('.', '{,}'); },
+    /* cifre significative; notazione scientifica fuori da [0,001; 100000) */
+    sig(x, n) {
+      n = n || 3; if (x === 0) return '0';
+      const e = Math.floor(Math.log10(Math.abs(x)));
+      if (e < -3 || e >= 5) { const m = x / Math.pow(10, e); let ms = m.toFixed(n - 1).replace('.', '{,}'); if (ms.startsWith('10{,}') || ms === '10') return U.sig(x * 1.0000001, n); return ms + ' \\cdot 10^{' + e + '}'; }
+      const d = Math.max(0, n - 1 - e); let s = x.toFixed(d); return s.replace('.', '{,}');
+    },
+    /* formula chimica: H2SO4 → \mathrm{H_2SO_4}; SO4^2- → \mathrm{SO_4^{2-}} */
+    ch(f) {
+      const m = /^(.*?)(\^?\(?(\d*[+-])\)?)?$/.exec(f); let core = m[1], q = m[3] || '';
+      if (!/\^/.test(f) && !/[+-]$/.test(f)) { core = f; q = ''; }
+      core = core.replace(/\^$/, '').replace(/(\d+)/g, '_{$1}').replace(/·/g, '\\cdot ');
+      return '\\mathrm{' + core + (q ? '^{' + q + '}' : '') + '}';
+    },
+    pick(a, r) { return a[Math.floor((r ? r() : Math.random()) * a.length)]; },
+    shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+    /* opzioni mescolate: la prima è quella giusta */
+    opts(right, wrong) { const all = [right].concat(wrong.filter((w, i, a) => w !== right && a.indexOf(w) === i)).slice(0, 5); const sh = U.shuffle(all); return { opts: sh, c: sh.indexOf(right) }; }
+  };
+  /* generatore casuale con seme (per gli esempi svolti sempre uguali) */
+  function rng(seed) {
+    let s = seed == null ? Math.floor(Math.random() * 2147483646) + 1 : seed;
+    const f = () => (s = s * 16807 % 2147483647) / 2147483647;
+    for (let i = 0; i < 4; i++) f();
+    f.int = (a, b) => a + Math.floor(f() * (b - a + 1));
+    f.nz = (a, b) => { let v = 0; while (!v) v = f.int(a, b); return v; };
+    f.pick = a => a[Math.floor(f() * a.length)];
+    f.sign = () => (f() < 0.5 ? -1 : 1);
+    return f;
+  }
+
+  /* ---------------------------------------------------------------- lettura delle risposte */
+  function parseNum(src) {
+    let s = String(src).trim().toLowerCase().replace(/\s+/g, '').replace(/[{}]/g, '').replace(/[−–]/g, '-').replace(/,/g, '.').replace(/×|·/g, '*');
+    if (!s) return NaN;
+    if (/^\+?(inf|infinity|infinito|∞|\+∞|\+inf)$/.test(s)) return Infinity;
+    if (/^-(inf|infinity|infinito|∞)$/.test(s)) return -Infinity;
+    let m;
+    if ((m = /^([+-]?\d*\.?\d+)\*?(?:x)?10\^\(?([+-]?\d+)\)?$/.exec(s))) return +m[1] * Math.pow(10, +m[2]);
+    if ((m = /^([+-]?)e\^\(?(.+?)\)?$/.exec(s))) { const v = parseNum(m[2]); return (m[1] === '-' ? -1 : 1) * Math.exp(v); }
+    if ((m = /^([+-]?)\(?(\d*\.?\d+)\)?\/\(?(\d*\.?\d+)\)?$/.exec(s))) return (m[1] === '-' ? -1 : 1) * (+m[2]) / (+m[3]);
+    if (/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/.test(s)) return +s;
+    return NaN;
+  }
+  function checkAns(c, raw) {
+    const a = c.a;
+    if (a && a.check) return a.check(raw);
+    const v = parseNum(raw); if (isNaN(v)) return null;
+    if (!isFinite(a)) return v === a;
+    if (!isFinite(v)) return false;
+    const tol = c.tol == null ? 0.005 : c.tol, abs = c.abs == null ? 1e-9 : c.abs;
+    return Math.abs(v - a) <= Math.max(abs, tol * Math.abs(a));
+  }
+
+  /* ---------------------------------------------------------------- progressi */
+  function st() { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.read = s.read || {}; s.ok = s.ok || {}; return s; } catch (e) { return { read: {}, ok: {} }; } }
+  function sv(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  const okOf = (s, l) => Math.min(NEED, s.ok[l.id] || 0);
+  const doneL = (s, l) => okOf(s, l) >= NEED;
+  function visible() { return LS.filter(l => SID !== 'chimica' || !l.it || l.it === curIt()); }
+  function curIt() { try { return (0, eval)('IT') === 2 ? 2 : 1; } catch (e) { return 1; } }
+  function resume(s, list) {
+    const i = list.findIndex(l => l.id === s.last);
+    if (i >= 0) { if (!doneL(s, list[i])) return list[i]; for (let k = i + 1; k < list.length; k++) if (!doneL(s, list[k])) return list[k]; }
+    return list.find(l => !doneL(s, l)) || list[list.length - 1];
+  }
+  const dots = (s, l) => '<span class="lprog" role="img" aria-label="' + okOf(s, l) + ' esercizi giusti su ' + NEED + '">' + Array.from({ length: NEED }, (_, j) => '<i class="' + (j < okOf(s, l) ? 'on' : '') + '"></i>').join('') + '</span>';
+
+  /* ---------------------------------------------------------------- navigazione dentro l'app della materia */
+  let mainEl = null;
+  function show(v) {
+    mainEl = mainEl || document.getElementById('main');
+    const old = view;
+    if (old.v !== 'imp' || old.l !== v.l) { mainEl.classList.remove('enter'); void mainEl.offsetWidth; mainEl.classList.add('enter'); }
+    view = v;
+    document.body.classList.toggle('at-home', !v.l);
+    const hh = document.getElementById('hdr-home'), hr = document.getElementById('hdr-run');
+    if (hh) { hh.hidden = false; hh.classList.remove('choosing'); } if (hr) hr.hidden = true;
+    try { if (typeof setLvlUI === 'function') setLvlUI(); } catch (e) {}
+    setTab('imp');
+    if (v.l && byId(v.l)) renderLesson(byId(v.l)); else renderHome();
+    if (!v.keep) window.scrollTo(0, 0);
+  }
+  function hook() {
+    const go0 = go, set0 = setTab;
+    go = function (v) { if (v && (v.v === 'imp' || (v.v === 'home' && v.tab === 'imp'))) { show(v.v === 'imp' ? v : { v: 'imp' }); return; } return go0.apply(this, arguments); };
+    setTab = function (tab) { set0(tab); const b = document.getElementById('tab-imp'); if (b) b.setAttribute('aria-selected', tab === 'imp'); };
+    const tb = document.getElementById('tab-imp'); if (tb) tb.onclick = () => go({ v: 'imp' });
+    document.querySelectorAll('#dock [data-dock="imp"]').forEach(b => b.onclick = () => go({ v: 'imp' }));
+    window.addEventListener('gtheme', () => { if (view.v === 'imp') show(Object.assign({}, view, { keep: true })); });
+  }
+
+  /* ---------------------------------------------------------------- elenco delle lezioni */
+  const META = {
+    analisi: { h: 'Impara Analisi passo passo', p: 'Dai limiti agli sviluppi di Taylor, con le parole più semplici possibili. Ogni lezione ha un esempio svolto riga per riga e esercizi sempre nuovi, controllati subito: ' + NEED + ' giusti e la lezione è fatta.' },
+    chimica: { h: 'Impara Chimica passo passo', p: 'I calcoli e i ragionamenti che escono nel test, uno per volta: il metodo, un esempio svolto riga per riga ed esercizi sempre nuovi controllati subito. ' + NEED + ' giusti e la lezione è fatta.' }
+  }[SID];
+  function renderHome() {
+    const s = st(), list = visible(), next = resume(s, list);
+    const nDone = list.filter(l => doneL(s, l)).length, nOk = list.reduce((a, l) => a + okOf(s, l), 0);
+    const started = list.some(l => s.read[l.id]);
+    let h = '<div class="narrow impara imp"><div class="sechead"><h1>' + META.h + '</h1><p>' + META.p + '</p></div>';
+    if (SID === 'chimica') { const it = curIt(); h += '<div class="tabs imp-it" role="group" aria-label="Itinere"><button data-it="1" aria-pressed="' + (it === 1) + '">1° itinere</button><button data-it="2" aria-pressed="' + (it === 2) + '">2° itinere</button></div>'; }
+    h += '<div class="summary"><div class="stat"><b class="num">' + nDone + '/' + list.length + '</b><span>lezioni completate</span></div><div class="stat"><b class="num">' + nOk + '/' + list.length * NEED + '</b><span>esercizi per completarle</span></div></div>';
+    h += '<button class="lnext" data-l="' + next.id + '"><span class="lnn">' + next.n0 + '</span><span class="lnt"><small>' + (started ? 'Riprendi da qui' : 'Comincia da qui') + '</small><b>' + Rx(next.title) + '</b><span>' + Rx(next.goal) + '</span>' + dots(s, next) + '</span><span class="lgo" aria-hidden="true">→</span></button>';
+    let blk = null;
+    list.forEach(l => {
+      if (l.blk !== blk) { if (blk) h += '</div>'; blk = l.blk; h += '<h2 class="lblk">' + esc(blk) + '</h2><div class="trlist">'; }
+      const ok = okOf(s, l), cls = ok >= NEED ? ' ok' : ok || s.read[l.id] ? ' part' : '';
+      h += '<button class="trow2 lrow' + cls + '" data-l="' + l.id + '"><span class="tid">' + l.n0 + '</span><span class="tt"><b>' + Rx(l.title) + '</b><small>' + Rx(l.goal) + '</small></span><span class="trs">' + dots(s, l) + '</span></button>';
+    });
+    if (blk) h += '</div>';
+    h += '<p class="muted small vfoot">Gli esercizi sono generati al momento: puoi rifarli quante volte vuoi, i numeri cambiano ogni volta.</p></div>';
+    mainEl.innerHTML = h;
+    mainEl.querySelectorAll('[data-l]').forEach(b => b.onclick = () => go({ v: 'imp', l: b.dataset.l }));
+    mainEl.querySelectorAll('[data-it]').forEach(b => b.onclick = async () => {
+      const want = +b.dataset.it; if (want === curIt()) return;
+      try { await selectIt(want); } catch (e) {}
+      go({ v: 'imp' });
+    });
+  }
+
+  /* ---------------------------------------------------------------- lezione */
+  function renderLesson(l) {
+    const s = st(), list = visible(), i = list.indexOf(l);
+    const first = !s.read[l.id];
+    s.read[l.id] = 1; s.last = l.id; sv(s);
+    if (first) { try { G.bump(5, 0); const p = document.querySelector('.xpill'); if (p) p.outerHTML = G.xpill(); } catch (e) {} }
+    let h = '<div class="narrow imp lesson"><button class="lnk imp-back" data-back>← Tutte le lezioni</button>' +
+      '<p class="lkick">Lezione ' + l.n0 + ' di ' + list.length + ' · ' + esc(l.blk) + '</p><h1>' + Rx(l.title) + '</h1>' +
+      '<p class="lgoal"><b>Alla fine saprai</b> ' + Rx(l.goal) + '</p>';
+    l.body.forEach((b, j) => { h += blockHTML(b, j); });
+    h += '<nav class="imp-nav">' + (i > 0 ? '<button class="lnk" data-l="' + list[i - 1].id + '">← ' + Rx(list[i - 1].title) + '</button>' : '<span></span>') +
+      (i < list.length - 1 ? '<button class="btn" data-l="' + list[i + 1].id + '">Lezione dopo: ' + Rx(list[i + 1].title) + ' →</button>' : '<button class="btn" data-back>Tutte le lezioni</button>') + '</nav>';
+    if (l.topic) h += '<p class="muted small vfoot">Quando ti senti pronto, allenati sugli esercizi del corso: <button class="lnk" data-topic="' + l.topic + '">' + esc(l.topicName || 'argomento ' + l.topic) + ' →</button></p>';
+    mainEl.innerHTML = h + '</div>';
+    mainEl.querySelectorAll('[data-back]').forEach(b => b.onclick = () => go({ v: 'imp' }));
+    mainEl.querySelectorAll('.imp-nav [data-l]').forEach(b => b.onclick = () => go({ v: 'imp', l: b.dataset.l }));
+    mainEl.querySelectorAll('[data-topic]').forEach(b => b.onclick = () => openTopicK(+b.dataset.topic));
+    l.body.forEach((b, j) => bindBlock(b, j, l));
+  }
+  function openTopicK(k) { try { if (typeof openTopic === 'function') openTopic(k); } catch (e) {} }
+  function blockHTML(b, j) {
+    switch (b.k) {
+      case 'p': return '<p>' + Rx(b.h) + '</p>';
+      case 'math': return '<div class="imp-math">' + Rx('$\\displaystyle ' + b.m + '$') + '</div>';
+      case 'idea': case 'trappola': case 'regola': case 'nota': case 'casi':
+        return '<div class="box ' + ({ regola: 'segnali' }[b.k] || b.k) + '"><div class="bt">' + Rx(b.t || { idea: 'L’idea', trappola: 'Attenzione', regola: 'La regola', nota: 'Nota', casi: 'I casi' }[b.k]) + '</div>' + [].concat(b.h).map(x => '<p>' + Rx(x) + '</p>').join('') + '</div>';
+      case 'metodo': return '<div class="imp-met"><div class="bt">' + Rx(b.t || 'Il metodo') + '</div><ol>' + b.s.map(x => '<li>' + Rx(x) + '</li>').join('') + '</ol></div>';
+      case 'tab': return '<div class="imp-tabw"><table class="imp-tab">' + (b.head ? '<thead><tr>' + b.head.map(x => '<th>' + Rx(x) + '</th>').join('') + '</tr></thead>' : '') + '<tbody>' + b.rows.map(r => '<tr>' + r.map(x => '<td>' + Rx(x) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+      case 'es': return '<section class="imp-es"><h3 class="imp-h3">' + Rx(b.t || 'Esempio svolto') + '</h3><div class="dvw" data-j="' + j + '"></div></section>';
+      case 'lav': return '<section class="imp-lav"><h3 class="imp-h3">' + Rx(b.t) + '</h3>' + (b.h ? '<p>' + Rx(b.h) + '</p>' : '') + '<div class="lav-cta" data-j="' + j + '">' + LAV.buttonHTML(b.btn || 'Guarda l’animazione') + '</div></section>';
+      case 'try': return '<section class="imp-try"><div class="try" data-j="' + j + '"></div></section>';
+    }
+    return '';
+  }
+  function bindBlock(b, j, l) {
+    if (b.k === 'es') {
+      const box = mainEl.querySelector('.dvw[data-j="' + j + '"]');
+      let ex = b; if (b.gen) { ex = null; for (let t = 0; t < 40 && !ex; t++) { try { ex = b.gen(rng((b.seed || 7) + t * 101)); } catch (e) { if (window.LAV_DEBUG) console.error(e); } } }
+      if (!ex) { box.remove(); return; }
+      stepper(box, { q: ex.q, steps: ex.steps, fin: ex.fin });
+    } else if (b.k === 'lav') {
+      const w = mainEl.querySelector('.lav-cta[data-j="' + j + '"]');
+      w.querySelector('button').onclick = () => {
+        let sc = null; try { sc = b.scene(); } catch (e) { if (window.LAV_DEBUG) console.error(e); }
+        if (!sc) { w.innerHTML = '<p class="muted small">Animazione non disponibile.</p>'; return; }
+        const box = document.createElement('div'); box.className = 'lav-inline'; w.replaceWith(box);
+        LAV.mount(box, sc, { render: Rx });
+      };
+    } else if (b.k === 'try') tryBox(mainEl.querySelector('.try[data-j="' + j + '"]'), l, b);
+  }
+
+  /* ---------------------------------------------------------------- esempio svolto: righe che si scrivono una alla volta */
+  const IC = {
+    prev: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', next: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+    play: '<svg viewBox="0 0 24 24" class="i-play"><path d="M8 5.5v13l11-6.5z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M8 5v14M16 5v14"/></svg>'
+  };
+  function stepper(box, ex, opt) {
+    opt = opt || {};
+    const S = ex.steps.map(s => Array.isArray(s) ? { m: s[0], n: s[1] } : s);
+    if (ex.fin && !opt.noFin) S.push({ m: ex.fin.m || null, n: ex.fin.n || ex.fin, fin: true });
+    box.classList.add('dv');
+    box.innerHTML = (ex.q ? '<div class="dv-q">' + Rx(ex.q) + '</div>' : '') + '<div class="dv-paper">' +
+      S.map((s, i) => '<div class="dv-r off' + (s.fin ? ' fin' : '') + '" data-k="' + i + '"><span class="dv-i num">' + (s.fin ? '✓' : i + 1) + '</span>' +
+        (s.m ? '<div class="dv-m">' + Rx('$\\displaystyle ' + s.m + '$') + '</div>' : '') + (s.n ? '<div class="dv-n">' + Rx(s.n) + '</div>' : '') + '</div>').join('') + '</div>' +
+      '<div class="lav-bar"><button class="lav-b" data-a="prev" aria-label="Riga precedente">' + IC.prev + '</button>' +
+      '<button class="lav-b lav-play" data-a="play" aria-label="Scrivi da solo">' + IC.play + '</button>' +
+      '<button class="lav-b" data-a="next" aria-label="Riga successiva">' + IC.next + '</button>' +
+      '<div class="lav-track" aria-hidden="true">' + S.map((s, i) => '<i data-k="' + i + '"></i>').join('') + '</div>' +
+      '<button class="lnk dv-all">Tutto</button><span class="lav-n num"></span></div>';
+    const rows = [...box.querySelectorAll('.dv-r')], nEl = box.querySelector('.lav-n');
+    let k = -1, timer = 0, playing = false;
+    function set(to, anim) {
+      to = Math.max(0, Math.min(S.length - 1, to));
+      rows.forEach((r, i) => { r.classList.toggle('off', i > to); r.classList.toggle('cur', i === to); });
+      if (anim && to === k + 1 && !reduced()) {
+        const r = rows[to], m = r.querySelector('.dv-m'), n = r.querySelector('.dv-n');
+        if (m) m.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
+        if (n) n.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: m ? 420 : 0, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+        r.querySelector('.dv-i').animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' });
+      }
+      k = to;
+      nEl.textContent = (k + 1) + '/' + S.length;
+      box.querySelectorAll('.lav-track i').forEach((t, j) => t.className = j < k ? 'done' : j === k ? 'on' : '');
+      box.querySelector('[data-a="prev"]').disabled = k === 0;
+      box.querySelector('[data-a="next"]').disabled = k === S.length - 1;
+      box.querySelector('.dv-all').hidden = k === S.length - 1;
+    }
+    function pause() { playing = false; clearTimeout(timer); box.classList.remove('playing'); }
+    function play() {
+      if (k >= S.length - 1) set(0, false);
+      playing = true; box.classList.add('playing');
+      const loop = () => { if (!playing) return; if (k >= S.length - 1) { pause(); return; } timer = setTimeout(() => { set(k + 1, true); loop(); }, 1500 + String(S[k].n || '').replace(/<[^>]+>|\$[^$]*\$/g, 'xx').length * 28); };
+      loop();
+    }
+    box.querySelector('[data-a="prev"]').onclick = () => { pause(); set(k - 1, false); };
+    box.querySelector('[data-a="next"]').onclick = () => { pause(); set(k + 1, true); };
+    box.querySelector('[data-a="play"]').onclick = () => playing ? pause() : play();
+    box.querySelector('.dv-all').onclick = () => { pause(); set(S.length - 1, false); };
+    box.querySelectorAll('.lav-track i').forEach(t => t.onclick = () => { pause(); set(+t.dataset.k, false); });
+    box.tabIndex = 0;
+    box.onkeydown = e => { if (e.target.closest('input,button')) return; if (e.key === 'ArrowRight') { e.preventDefault(); pause(); set(k + 1, true); } else if (e.key === 'ArrowLeft') { e.preventDefault(); pause(); set(k - 1, false); } };
+    set(opt.all ? S.length - 1 : 0, !opt.all);
+    return { set, pause };
+  }
+
+  /* ---------------------------------------------------------------- «Prova tu»: esercizi generati */
+  function tryBox(box, l, b) {
+    let c, wrong, hints, solSeen, solved, rewarded;
+    function fresh() {
+      for (let t = 0; t < 30; t++) { try { c = b.gen(rng()); if (c) break; } catch (e) { if (window.LAV_DEBUG) console.error(e); } }
+      box.__c = c; wrong = 0; hints = 0; solSeen = false; solved = false; rewarded = false; draw();
+    }
+    const steps = () => c.steps.map(s => Array.isArray(s) ? { m: s[0], n: s[1] } : s);
+    const finTex = () => c.fin ? (c.fin.n || c.fin) : (c.a && c.a.show) ? c.a.show : c.a && c.a.opts ? c.a.opts[c.a.c] : '$' + U.it(c.a, 4) + '$' + (c.unit ? ' ' + c.unit : '');
+    function draw() {
+      const s = st(), isOpt = c.a && c.a.opts;
+      let h = '<div class="try-h"><span class="try-k">' + Rx(b.t || 'Prova tu') + '</span>' + dots(s, l) + '<span class="sp"></span><button class="lnk try-new">↻ Un altro</button></div>' +
+        '<div class="try-q">' + Rx(c.q) + '</div>';
+      if (isOpt) h += '<div class="try-opts">' + c.a.opts.map((o, i) => '<button class="opt" data-o="' + i + '"><span class="ol">' + 'ABCDE'[i] + '</span><span class="ot">' + Rx(o) + '</span></button>').join('') + '</div>';
+      else h += '<div class="try-a"><input class="try-in" type="text" inputmode="' + (c.a && c.a.check ? 'text' : 'text') + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="La tua risposta" placeholder="' + esc(c.ph || (c.a && c.a.ph) || 'La tua risposta') + '">' +
+        (c.unit ? '<span class="try-u">' + Rx(c.unit) + '</span>' : '') + '<button class="btn primary try-go">Verifica</button></div>' + (c.how ? '<p class="try-how muted small">' + Rx(c.how) + '</p>' : '');
+      h += '<div class="try-fb" aria-live="polite"></div><div class="try-hl"></div>' +
+        '<div class="try-tools"><button class="lnk try-hint">Un aiuto</button><button class="lnk try-sol">Mostra la soluzione</button></div><div class="try-solbox"></div>';
+      box.innerHTML = h;
+      box.querySelector('.try-new').onclick = () => { fresh(); const q = box.querySelector('.try-in'); if (q) q.focus({ preventScroll: true }); };
+      box.querySelector('.try-hint').onclick = hint;
+      box.querySelector('.try-sol').onclick = () => solution(true);
+      if (isOpt) box.querySelectorAll('.opt').forEach(o => o.onclick = () => verify(+o.dataset.o, o));
+      else {
+        const inp = box.querySelector('.try-in');
+        box.querySelector('.try-go').onclick = () => verify(inp.value, inp);
+        inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); verify(inp.value, inp); } };
+      }
+      hintLabel();
+    }
+    function hintLabel() {
+      const n = steps().length, bt = box.querySelector('.try-hint');
+      bt.textContent = hints >= n - 1 ? 'Nessun altro aiuto' : 'Un aiuto' + (hints ? ' (' + (hints + 1) + ' di ' + (n - 1) + ')' : '');
+      bt.disabled = hints >= n - 1 || solSeen || solved;
+    }
+    function hint() {
+      const S = steps(); if (hints >= S.length - 1) return;
+      const s = S[hints++];
+      const d = document.createElement('div'); d.className = 'try-hint-r';
+      d.innerHTML = '<span class="dv-i num">' + hints + '</span><div>' + (s.n ? '<div class="dv-n">' + Rx(s.n) + '</div>' : '') + (s.m ? '<div class="dv-m">' + Rx('$\\displaystyle ' + s.m + '$') + '</div>' : '') + '</div>';
+      box.querySelector('.try-hl').appendChild(d);
+      if (!reduced()) d.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' });
+      hintLabel();
+    }
+    function solution(byUser) {
+      const sb = box.querySelector('.try-solbox'); if (sb.dataset.on) { sb.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); return; }
+      if (byUser && !solved) solSeen = true;
+      sb.dataset.on = 1;
+      sb.innerHTML = '<h4 class="imp-h4">Lo svolgimento</h4><div class="dvw"></div>' + (c.lav ? '<div class="lav-cta">' + LAV.buttonHTML() + '</div>' : '');
+      stepper(sb.querySelector('.dvw'), { steps: c.steps, fin: c.fin || { n: 'Risultato: ' + finTex() } }, { all: !byUser && solved });
+      if (c.lav) sb.querySelector('.lav-cta button').onclick = () => {
+        let sc = null; try { sc = c.lav(); } catch (e) {}
+        const w = sb.querySelector('.lav-cta'); if (!sc) { w.remove(); return; }
+        const bx = document.createElement('div'); bx.className = 'lav-inline'; w.replaceWith(bx); LAV.mount(bx, sc, { render: Rx });
+      };
+      box.querySelector('.try-sol').hidden = true; hintLabel();
+      if (byUser) { const fb = box.querySelector('.try-fb'); if (!solved) { fb.className = 'try-fb seen'; fb.innerHTML = '<p>Risposta: <b>' + Rx(finTex()) + '</b>. Segui lo svolgimento riga per riga, poi prova con «Un altro»: questo non conta per la lezione.</p>'; } }
+    }
+    function verify(raw, el) {
+      if (solved) return;
+      const isOpt = c.a && c.a.opts;
+      const res = isOpt ? raw === c.a.c : checkAns(c, raw);
+      const fb = box.querySelector('.try-fb');
+      if (res === null) { fb.className = 'try-fb warn'; fb.innerHTML = '<p>Non riesco a leggere la risposta. ' + Rx(c.how || 'Scrivi un numero (con la virgola o il punto), una frazione come 3/4, oppure +inf o -inf.') + '</p>'; return; }
+      if (res) {
+        solved = true;
+        let r = null;
+        if (!solSeen) {
+          const s = st(), before = okOf(s, l); s.ok[l.id] = (s.ok[l.id] || 0) + 1; sv(s);
+          try { r = G.answer(wrong || hints ? 'self' : 'ok'); } catch (e) {}
+          if (before < NEED && okOf(s, l) >= NEED) setTimeout(() => { try { G.gtoast('<span><b>Lezione completata</b> · ' + esc(String(l.title).replace(/\$[^$]*\$/g, '…')) + '</span>', 'star'); } catch (e) {} }, 900);
+          const dd = box.querySelector('.try-h .lprog'); if (dd) dd.outerHTML = dots(s, l);
+        }
+        if (isOpt) { box.querySelectorAll('.opt').forEach((o, i) => { o.disabled = true; if (i === c.a.c) o.classList.add('ok'); }); }
+        else { el.classList.add('ok'); el.readOnly = true; box.querySelector('.try-go').disabled = true; }
+        fb.className = 'try-fb ok';
+        fb.innerHTML = (r ? G.fbHead(r, wrong ? 'Giusto al ' + (wrong + 1) + '° tentativo' : hints ? 'Con ' + hints + (hints === 1 ? ' aiuto' : ' aiuti') : 'Al primo colpo') : '<p><b>Giusto.</b></p>') +
+          '<div class="try-next"><button class="btn primary try-more">Un altro esercizio</button><button class="lnk try-see">Rivedi lo svolgimento</button></div>';
+        fb.querySelector('.try-more').onclick = () => { fresh(); box.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); const q = box.querySelector('.try-in'); if (q) q.focus({ preventScroll: true }); };
+        fb.querySelector('.try-see').onclick = () => { solution(false); fb.querySelector('.try-see').remove(); };
+        box.querySelector('.try-hint').disabled = true; box.querySelector('.try-sol').hidden = true;
+        if (r) try { G.react(r, { anchor: el, verdict: fb }); } catch (e) {}
+      } else {
+        wrong++;
+        let r = null;
+        if (wrong === 1 && !solSeen) { try { r = G.answer('bad'); } catch (e) {} }
+        if (isOpt) { el.classList.add('bad'); el.disabled = true; }
+        else el.classList.add('bad');
+        let why = '';
+        if (c.why) { try { why = c.why(isOpt ? raw : parseNum(raw), raw) || ''; } catch (e) {} }
+        fb.className = 'try-fb bad';
+        fb.innerHTML = '<p><b>Non ancora.</b> ' + (why ? Rx(why) + ' ' : '') + (wrong >= 2 ? 'Prova con un aiuto: ti mostra il primo passo che manca.' : 'Ricontrolla i conti e riprova.') + '</p>';
+        if (!isOpt) { el.addEventListener('input', () => el.classList.remove('bad'), { once: true }); el.select(); }
+        if (r) try { G.react(r, { wrong: el, verdict: fb }); } catch (e) {}
+      }
+    }
+    fresh();
+  }
+
+  /* ---------------------------------------------------------------- avvio */
+  function start() {
+    let blk = null, n = 0;
+    LS.forEach(l => { l.n0 = ++n; });
+    if (SID === 'chimica') { const c = { 1: 0, 2: 0 }; LS.forEach(l => { l.n0 = ++c[l.it || 1]; }); }
+    hook();
+  }
+  return { add, start, U, rng, stepper, parseNum, checkAns, list: () => LS, SID, KEY, NEED };
+})();
+
+/* ===== Impara · Chimica: i calcoli e i ragionamenti del primo e del secondo itinere =====
+   Masse atomiche con due decimali (come nelle tavole del corso); le risposte accettano un piccolo scarto di arrotondamento. */
+(() => {
+  const { U } = IMP, T = s => '$' + s + '$', L = IMP.add;
+  const EL = {}; /* simbolo → [Z, nome, massa, A più comune] */
+  ('H 1 Idrogeno 1.008 1|He 2 Elio 4.003 4|Li 3 Litio 6.94 7|Be 4 Berillio 9.01 9|B 5 Boro 10.81 11|C 6 Carbonio 12.01 12|N 7 Azoto 14.01 14|O 8 Ossigeno 16.00 16|F 9 Fluoro 19.00 19|Ne 10 Neon 20.18 20|' +
+   'Na 11 Sodio 22.99 23|Mg 12 Magnesio 24.31 24|Al 13 Alluminio 26.98 27|Si 14 Silicio 28.09 28|P 15 Fosforo 30.97 31|S 16 Zolfo 32.06 32|Cl 17 Cloro 35.45 35|Ar 18 Argon 39.95 40|K 19 Potassio 39.10 39|Ca 20 Calcio 40.08 40|' +
+   'Sc 21 Scandio 44.96 45|Ti 22 Titanio 47.87 48|V 23 Vanadio 50.94 51|Cr 24 Cromo 52.00 52|Mn 25 Manganese 54.94 55|Fe 26 Ferro 55.85 56|Co 27 Cobalto 58.93 59|Ni 28 Nichel 58.69 58|Cu 29 Rame 63.55 63|Zn 30 Zinco 65.38 64|' +
+   'Ga 31 Gallio 69.72 69|Ge 32 Germanio 72.63 74|As 33 Arsenico 74.92 75|Se 34 Selenio 78.97 80|Br 35 Bromo 79.90 79|Kr 36 Kripton 83.80 84|Rb 37 Rubidio 85.47 85|Sr 38 Stronzio 87.62 88|Ag 47 Argento 107.87 107|' +
+   'Sn 50 Stagno 118.71 120|I 53 Iodio 126.90 127|Xe 54 Xeno 131.29 132|Ba 56 Bario 137.33 138|Pb 82 Piombo 207.20 208').split('|').forEach(x => { const [s, z, n, m, a] = x.split(' '); EL[s] = [+z, n, +m, +a]; });
+  const NA = 6.022e23, Rg = 0.08206;
+  const it = (x, d) => U.it(x, d == null ? 2 : d), sg = (x, n) => U.sig(x, n || 3);
+  const HOWN = 'Scrivi il numero con la virgola o il punto. Per numeri molto piccoli o grandi puoi scrivere 1,5e-3 oppure 1,5*10^-3.';
+  /* formule: «Ca(OH)2», «SO4^2-», «NH4^+» */
+  function parseF(f) {
+    f = String(f).split('^')[0];
+    const st = [{}]; let i = 0;
+    while (i < f.length) {
+      const c = f[i];
+      if (c === '(') { st.push({}); i++; }
+      else if (c === ')') { i++; const m = /^\d+/.exec(f.slice(i)); const k = m ? +m[0] : 1; if (m) i += m[0].length; const top = st.pop(), d = st[st.length - 1]; for (const e in top) d[e] = (d[e] || 0) + top[e] * k; }
+      else { const m = /^([A-Z][a-z]?)(\d*)/.exec(f.slice(i)); if (!m) throw new Error('formula ' + f); const d = st[st.length - 1]; d[m[1]] = (d[m[1]] || 0) + (m[2] ? +m[2] : 1); i += m[0].length; }
+    }
+    return st[0];
+  }
+  const chargeOf = f => { const m = /\^(\d*)([+-])$/.exec(f); return m ? (m[2] === '-' ? -1 : 1) * (m[1] ? +m[1] : 1) : 0; };
+  const ch = f => { const [core, q] = String(f).split('^'); return '\\mathrm{' + core.replace(/(\d+)/g, '_{$1}') + '}' + (q ? '^{' + q + '}' : ''); };
+  const molar = f => Object.entries(parseF(f)).reduce((s, [e, k]) => s + k * EL[e][2], 0);
+  const molarTex = f => { const p = Object.entries(parseF(f)); return 'M(' + ch(f) + ') = ' + p.map(([e, k]) => (k > 1 ? k + '\\cdot ' : '') + it(EL[e][2])).join(' + ') + ' = ' + it(molar(f)) + '\\ \\mathrm{g/mol}'; };
+  const u = s => '\\ \\mathrm{' + s + '}';
+  const tolC = 0.02;
+
+  /* ================================================================ ATOMI */
+  const IONS = [['Na', 1], ['K', 1], ['Li', 1], ['Mg', 2], ['Ca', 2], ['Ba', 2], ['Al', 3], ['Fe', 2], ['Fe', 3], ['Cu', 2], ['Cu', 1], ['Zn', 2], ['Ag', 1], ['Cl', -1], ['Br', -1], ['I', -1], ['F', -1], ['O', -2], ['S', -2], ['N', -3], ['P', -3], ['Se', -2], ['Sr', 2], ['Pb', 2], ['Sn', 2], ['Mn', 2], ['Cr', 3], ['Co', 2], ['Ni', 2]];
+  function genAtom(r) {
+    const neutral = r() < 0.25; let s, q;
+    if (neutral) { s = r.pick(Object.keys(EL).filter(x => EL[x][0] > 2)); q = 0; } else [s, q] = r.pick(IONS);
+    const [Z, nome, , A0] = EL[s], A = A0 + r.pick([0, 0, 0, 1, 2, -1]);
+    const what = r.pick(['p', 'n', 'e', 'e', 'n']), qs = q ? (Math.abs(q) > 1 ? Math.abs(q) : '') + (q > 0 ? '+' : '-') : '';
+    const sym = '{}^{' + A + '}_{' + Z + '}\\mathrm{' + s + '}' + (qs ? '^{' + qs + '}' : '');
+    const p = Z, n = A - Z, e = Z - q, ans = { p, n, e }[what];
+    const W = { p: 'protoni', n: 'neutroni', e: 'elettroni' }[what];
+    return {
+      q: 'Quanti <b>' + W + '</b> ha ' + T(sym) + ' (' + nome.toLowerCase() + ')?', a: ans, tol: 0, abs: 0.01, how: 'Scrivi un numero intero.',
+      steps: [
+        ['Z = ' + Z + ',\\quad A = ' + A, 'In basso a sinistra c’è Z (numero atomico), in alto a sinistra A (numero di massa = protoni + neutroni)'],
+        ['\\text{protoni} = Z = ' + p, 'Il numero di protoni è sempre Z: è quello che dice che elemento è'],
+        ['\\text{neutroni} = A - Z = ' + A + ' - ' + Z + ' = ' + n, 'I neutroni sono quello che manca per arrivare ad A'],
+        ['\\text{elettroni} = Z ' + (q > 0 ? '- ' + q : q < 0 ? '+ ' + -q : '') + ' = ' + e, q > 0 ? 'Carica ' + qs + ': ha perso ' + q + (q === 1 ? ' elettrone' : ' elettroni') : q < 0 ? 'Carica ' + qs + ': ha preso ' + -q + (q === -1 ? ' elettrone in più' : ' elettroni in più') : 'Atomo neutro: tanti elettroni quanti protoni']
+      ], fin: { n: W.charAt(0).toUpperCase() + W.slice(1) + ': ' + T(String(ans)) },
+      why(v) { if (what === 'e' && v === Z + q && q) return 'Attento al segno della carica: un catione (+) ha <b>perso</b> elettroni, un anione (−) ne ha presi.'; if (what === 'n' && v === A) return 'A conta protoni e neutroni insieme: togli Z.'; if (what === 'e' && v === Z && q) return 'Lo ione ha una carica: gli elettroni non sono più uguali ai protoni.'; }
+    };
+  }
+  const ISO = [['Cl', 'cloro', 34.969, 75.78, 36.966], ['B', 'boro', 10.013, 19.9, 11.009], ['Cu', 'rame', 62.930, 69.15, 64.928], ['Ga', 'gallio', 68.926, 60.11, 70.925], ['Br', 'bromo', 78.918, 50.69, 80.916], ['Li', 'litio', 6.015, 7.59, 7.016], ['Ag', 'argento', 106.905, 51.84, 108.905], ['Rb', 'rubidio', 84.912, 72.17, 86.909]];
+  function genIso(r) {
+    if (r() < 0.55) {
+      const [s, nome, m1, p1, m2] = r.pick(ISO), p2 = +(100 - p1).toFixed(2), M = (m1 * p1 + m2 * p2) / 100;
+      return {
+        q: 'Il ' + nome + ' in natura è formato da due isotopi: massa ' + T(it(m1, 3) + u('u')) + ' (abbondanza ' + T(it(p1) + '\\%') + ') e massa ' + T(it(m2, 3) + u('u')) + ' (' + T(it(p2) + '\\%') + '). Calcola la massa atomica media.', a: M, tol: 0.002, unit: 'u', how: 'Scrivi il numero con la virgola.',
+        steps: [
+          ['\\bar{M} = m_1 \\cdot x_1 + m_2 \\cdot x_2', 'La massa media è una media «pesata»: ogni isotopo conta in proporzione a quanto è abbondante'],
+          ['x_1 = ' + it(p1 / 100, 4) + ',\\quad x_2 = ' + it(p2 / 100, 4), 'Trasformo le percentuali in frazioni dividendo per 100'],
+          ['\\bar{M} = ' + it(m1, 3) + '\\cdot ' + it(p1 / 100, 4) + ' + ' + it(m2, 3) + '\\cdot ' + it(p2 / 100, 4) + ' = ' + it(M, 3) + u('u'), 'Moltiplico e sommo']
+        ], fin: { n: 'Massa media: ' + T(it(M, 3) + u('u')) },
+        why(v) { if (Math.abs(v - (m1 + m2) / 2) < 0.01) return 'Non è la media semplice: ogni isotopo va pesato con la sua abbondanza.'; }
+      };
+    }
+    const m1 = r.int(20, 80) + r.int(0, 999) / 1000, m2 = +(m1 + r.pick([1, 2])).toFixed(3), x = r.int(15, 85) / 100, M = +(m1 * x + m2 * (1 - x)).toFixed(3);
+    const xs = (m2 - M) / (m2 - m1);
+    return {
+      q: 'Un elemento ha due isotopi di massa ' + T(it(m1, 3) + u('u')) + ' e ' + T(it(m2, 3) + u('u')) + '. La sua massa atomica media è ' + T(it(M, 3) + u('u')) + '. Qual è l’abbondanza percentuale dell’isotopo più leggero?', a: xs * 100, tol: 0.02, unit: '\\%', how: 'Scrivi la percentuale (solo il numero).',
+      steps: [
+        ['\\bar{M} = m_1\\,x + m_2\\,(1 - x)', 'Chiamo x la frazione dell’isotopo leggero: l’altro è il resto, 1 − x'],
+        [it(M, 3) + ' = ' + it(m1, 3) + '\\,x + ' + it(m2, 3) + '\\,(1 - x)', 'Metto i numeri'],
+        ['x = \\frac{m_2 - \\bar{M}}{m_2 - m_1} = \\frac{' + it(m2 - M, 3) + '}{' + it(m2 - m1, 3) + '} = ' + it(xs, 4), 'Risolvo l’equazione per x'],
+        ['x = ' + it(xs * 100, 1) + '\\%', 'Moltiplico per 100']
+      ], fin: { n: 'Abbondanza: ' + T(it(xs * 100, 1) + '\\%') },
+      why(v) { if (Math.abs(v - (100 - xs * 100)) < 1) return 'Questa è l’abbondanza dell’isotopo pesante: la domanda chiede quello leggero.'; }
+    };
+  }
+  /* configurazione elettronica */
+  const SUP = { '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9 };
+  const CORE = { He: 2, Ne: 10, Ar: 18, Kr: 36, Xe: 54 };
+  const CAPL = { s: 2, p: 6, d: 10, f: 14 };
+  function readCfg(src) {
+    let s = String(src).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, d => SUP[d]).replace(/[\^{}]/g, '').replace(/,/g, ' ');
+    const out = {}; let m;
+    const core = /\[\s*([A-Z][a-z])\s*\]/.exec(s);
+    if (core && CORE[core[1]]) { LAV.chTools.config(CORE[core[1]]).forEach(([n, l, k]) => { out[n + 'spdf'[l]] = k; }); s = s.replace(core[0], ' '); }
+    const re = /([1-7])\s*([spdf])\s*(\d{1,2})/g;
+    while ((m = re.exec(s))) {
+      let k = m[3]; if (k.length === 2 && +k > CAPL[m[2]]) { k = k[0]; re.lastIndex -= 1; }
+      out[m[1] + m[2]] = (out[m[1] + m[2]] || 0) + +k;
+    }
+    return out;
+  }
+  const cfgTex = cf => cf.map(([n, l, k]) => n + '\\mathrm{' + 'spdf'[l] + '}^{' + k + '}').join('\\,');
+  function naive(Z) { const o = []; let e = Z; for (let sN = 1; sN <= 8 && e > 0; sN++) for (let n = Math.ceil(sN / 2); n <= sN && e > 0; n++) { const l = sN - n; if (l < n && l <= 3) { const k = Math.min(CAPL['spdf'[l]], e); o.push([n, l, k]); e -= k; } } return o; }
+  const asMap = cf => { const o = {}; cf.forEach(([n, l, k]) => { o[n + 'spdf'[l]] = k; }); return o; };
+  const sameMap = (a, b) => { const ka = Object.keys(a).filter(k => a[k]), kb = Object.keys(b).filter(k => b[k]); return ka.length === kb.length && ka.every(k => a[k] === b[k]); };
+  const ZPOOL = [3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 37, 38];
+  const nameOfZ = Z => { const s = Object.keys(EL).find(k => EL[k][0] === Z); return s ? [s, EL[s][1]] : [LAV.chTools.SYM[Z - 1], 'Z = ' + Z]; };
+  function cfgSteps(Z, cf) {
+    const order = cf.map(([n, l, k]) => n + 'spdf'[l] + '^{' + k + '}');
+    const steps = [['1s \\to 2s \\to 2p \\to 3s \\to 3p \\to 4s \\to 3d \\to 4p \\to 5s \\to \\dots', 'Riempio i sottolivelli nell’ordine della regola della diagonale (n + l crescente): 4s viene prima di 3d']];
+    let e = 0; const rows = [];
+    cf.forEach(([n, l, k]) => { e += k; rows.push(n + '\\mathrm{' + 'spdf'[l] + '}^{' + k + '}'); });
+    steps.push([rows.join('\\,'), 'Metto 2 elettroni negli s, 6 nei p, 10 nei d, finché ne ho messi ' + Z + ' in tutto']);
+    if (LAV.chTools.config && JSON.stringify(naive(Z)) !== JSON.stringify(cf)) steps.push(['\\text{eccezione}', 'Questo elemento è un’eccezione: un elettrone passa dal 4s (o 5s) al d, perché un sottolivello d semipieno o pieno è più stabile']);
+    steps.push(['\\text{totale: } ' + cf.map(x => x[2]).join(' + ') + ' = ' + Z, 'Controllo: la somma degli esponenti deve fare Z']);
+    return steps;
+  }
+  function genCfg(r) {
+    const Z = r.pick(ZPOOL), [s, nome] = nameOfZ(Z), cf = LAV.chTools.config(Z), want = asMap(cf);
+    return {
+      q: 'Scrivi la configurazione elettronica completa di ' + nome.toLowerCase() + ' (' + T('\\mathrm{' + s + '},\\ Z = ' + Z) + ').', ph: 'es. 1s2 2s2 2p6 3s1',
+      how: 'Scrivi i sottolivelli separati da spazi, per esempio 1s2 2s2 2p3. Va bene anche la forma con il gas nobile, come [Ne] 3s1.',
+      a: { check: v => { const m = readCfg(v); if (!Object.keys(m).length) return null; return sameMap(m, want); }, show: T(cfgTex(cf)) },
+      steps: cfgSteps(Z, cf), fin: { n: T(cfgTex(cf)) },
+      why(v, raw) { const m = readCfg(raw); const tot = Object.values(m).reduce((a, b) => a + b, 0); if (tot !== Z) return 'Hai scritto ' + tot + ' elettroni: devono essere ' + Z + '.'; if (sameMap(m, asMap(naive(Z)))) return 'È una delle eccezioni (cromo, rame e simili): un sottolivello d semipieno o pieno è più stabile.'; if (m['3d'] && !m['4s']) return 'Ricorda che 4s si riempie prima di 3d.'; },
+      lav: () => LAV.chTools.scene(Z, nome.toLowerCase(), cf, () => ({ say: 'Configurazione: <b>' + LAV.chTools.cfgText(cf) + '</b>', ops: [] }))
+    };
+  }
+  function genUnp(r) {
+    const Z = r.pick(ZPOOL), [s, nome] = nameOfZ(Z), cf = LAV.chTools.config(Z), un = LAV.chTools.unpaired(cf);
+    const last = cf.filter(([, l, k]) => k < 2 * (2 * l + 1));
+    const boxes = ([n, l, k]) => { const o = 2 * l + 1, b = []; for (let j = 0; j < o; j++) b.push(j < k ? (j + o < k ? '\\uparrow\\downarrow' : '\\uparrow') : '\\phantom{\\uparrow}'); return n + '\\mathrm{' + 'spdf'[l] + '}:\\ ' + b.map(x => '\\boxed{' + x + '}').join(''); };
+    return {
+      q: 'Quanti elettroni spaiati ha un atomo di ' + nome.toLowerCase() + ' (' + T('Z = ' + Z) + ') nello stato fondamentale?', a: un, tol: 0, abs: 0.01, how: 'Scrivi un numero intero.',
+      steps: [
+        [cfgTex(cf), 'Scrivo la configurazione elettronica'],
+        [last.length ? last.map(boxes).join('\\qquad ') : '\\text{tutti i sottolivelli sono pieni}', last.length ? 'Solo i sottolivelli non pieni possono avere elettroni spaiati. Regola di Hund: prima un elettrone in ogni casella, poi si accoppiano' : 'Sottolivelli tutti pieni: nessun elettrone spaiato'],
+        ['\\text{spaiati} = ' + un, 'Conto le frecce da sole']
+      ], fin: { n: 'Elettroni spaiati: ' + T(String(un)) },
+      lav: () => LAV.chTools.scene(Z, nome.toLowerCase(), cf, () => ({ say: 'Elettroni spaiati: <b>' + un + '</b>', ops: [] }))
+    };
+  }
+  /* numero di ossidazione */
+  const NOX = [ /* formula, elemento richiesto, numeri noti speciali */
+    ['H2SO4', 'S'], ['KMnO4', 'Mn'], ['K2Cr2O7', 'Cr'], ['HNO3', 'N'], ['HNO2', 'N'], ['NH3', 'N'], ['NH4^+', 'N'], ['NO2', 'N'], ['N2O', 'N'], ['NO3^-', 'N'],
+    ['H3PO4', 'P'], ['PO4^3-', 'P'], ['H2SO3', 'S'], ['SO4^2-', 'S'], ['S2O3^2-', 'S'], ['H2S', 'S'], ['ClO^-', 'Cl'], ['ClO2^-', 'Cl'], ['ClO3^-', 'Cl'], ['ClO4^-', 'Cl'],
+    ['HClO4', 'Cl'], ['Fe2O3', 'Fe'], ['FeO', 'Fe'], ['MnO2', 'Mn'], ['CrO4^2-', 'Cr'], ['Cr2O7^2-', 'Cr'], ['CO2', 'C'], ['CO', 'C'], ['CH4', 'C'], ['H2CO3', 'C'], ['CO3^2-', 'C'],
+    ['C2O4^2-', 'C'], ['Na2SO4', 'S'], ['Al2(SO4)3', 'S'], ['Ca3(PO4)2', 'P'], ['KClO3', 'Cl'], ['NaClO', 'Cl'], ['MnO4^-', 'Mn'], ['SO3', 'S'], ['P2O5', 'P'], ['Cu2O', 'Cu'], ['CuSO4', 'Cu'],
+    ['H2O2', 'O', 'Nei perossidi l’ossigeno vale −1: è un’eccezione da ricordare'], ['NaH', 'H', 'Negli idruri dei metalli l’idrogeno vale −1'], ['OF2', 'O', 'Con il fluoro (che vale sempre −1) l’ossigeno diventa positivo'], ['Na2O2', 'O', 'Nei perossidi l’ossigeno vale −1: è un’eccezione da ricordare'], ['IO3^-', 'I'], ['BrO3^-', 'Br'], ['NaNO2', 'N'], ['K2MnO4', 'Mn']
+  ];
+  const RULE = { F: -1, Li: 1, Na: 1, K: 1, Mg: 2, Ca: 2, Ba: 2, Al: 3, H: 1, O: -2 };
+  const RTXT = { F: 'F è sempre −1', Li: 'metalli del 1° gruppo: +1', Na: 'metalli del 1° gruppo: +1', K: 'metalli del 1° gruppo: +1', Mg: '2° gruppo: +2', Ca: '2° gruppo: +2', Ba: '2° gruppo: +2', Al: 'alluminio: +3', H: 'H vale +1 (con i non metalli)', O: 'O vale −2 (quasi sempre)' };
+  const PRIO = ['F', 'Li', 'Na', 'K', 'Mg', 'Ca', 'Ba', 'Al', 'H', 'O'];
+  function noxOf(f, target, special) {
+    const p = parseF(f), q = chargeOf(f), known = {};
+    Object.keys(p).forEach(e => { if (e === target) return; if (special && special[e] != null) known[e] = special[e]; else if (RULE[e] != null) known[e] = RULE[e]; });
+    const others = Object.keys(p).filter(e => e !== target && known[e] == null);
+    if (others.length) return null;
+    const s = Object.entries(known).reduce((a, [e, v]) => a + v * p[e], 0), x = (q - s) / p[target];
+    return { p, q, known, x, s };
+  }
+  function genNox(r) {
+    let it0, res; for (let t = 0; t < 30; t++) { it0 = r.pick(NOX); res = noxOf(it0[0], it0[1]); if (res && Number.isInteger(res.x)) break; }
+    const [f, tg, sp] = it0, { p, q, known, x } = res;
+    const sgn = v => (v > 0 ? '+' + v : String(v));
+    const terms = Object.keys(p).map(e => (p[e] > 1 ? p[e] + '\\cdot' : '') + (e === tg ? 'x' : '(' + sgn(known[e]) + ')'));
+    const notes = Object.keys(known).map(e => T('\\mathrm{' + e + '}') + ' = ' + T(sgn(known[e])) + ' (' + RTXT[e] + ')');
+    return {
+      q: 'Qual è il numero di ossidazione di ' + T('\\mathrm{' + tg + '}') + ' in ' + T(ch(f)) + '?', a: x, tol: 0, abs: 0.01, how: 'Scrivi un numero intero con il segno, per esempio -3 o +5.',
+      steps: [
+        [null, 'I numeri che conosco: ' + notes.join('; ')],
+        [terms.join(' + ').replace(/\+ \(-/g, '+ (-') + ' = ' + q, 'La somma dei numeri di ossidazione (ognuno per quante volte compare) è uguale alla carica: ' + (q ? T(String(q)) + ' perché è uno ione' : '0 perché è una molecola neutra')],
+        ['x = ' + sgn(x), 'Risolvo per x' + (sp ? '. ' + sp : '')]
+      ], fin: { n: 'Numero di ossidazione di ' + T('\\mathrm{' + tg + '}') + ': ' + T(sgn(x)) },
+      why(v) { if (v === -x) return 'Il segno è sbagliato: ricontrolla l’equazione.'; if (q && v === x + q / p[tg]) return 'Ricordati la carica dello ione: la somma deve fare ' + q + ', non 0.'; if (p[tg] > 1 && v === x * p[tg]) return 'Ci sono ' + p[tg] + ' atomi di ' + tg + ': dividi per ' + p[tg] + '.'; }
+    };
+  }
+  /* VSEPR */
+  const VAL = { H: 1, Be: 2, B: 3, C: 4, Si: 4, N: 5, P: 5, As: 5, O: 6, S: 6, Se: 6, F: 7, Cl: 7, Br: 7, I: 7, Xe: 8 };
+  const NEED = { H: 1, F: 1, Cl: 1, Br: 1, I: 1, O: 2, S: 2, N: 3 };
+  const VS = [['CH4', 'C', 'HHHH'], ['NH3', 'N', 'HHH'], ['H2O', 'O', 'HH'], ['CO2', 'C', 'OO'], ['BF3', 'B', 'F F F'], ['BeCl2', 'Be', 'Cl Cl'], ['SO2', 'S', 'OO'], ['SO3', 'S', 'OOO'], ['PCl3', 'P', 'Cl Cl Cl'], ['PCl5', 'P', 'Cl Cl Cl Cl Cl'],
+    ['SF4', 'S', 'F F F F'], ['ClF3', 'Cl', 'F F F'], ['XeF2', 'Xe', 'F F'], ['SF6', 'S', 'F F F F F F'], ['BrF5', 'Br', 'F F F F F'], ['XeF4', 'Xe', 'F F F F'], ['NH4^+', 'N', 'HHHH'], ['H3O^+', 'O', 'HHH'], ['NO3^-', 'N', 'OOO'], ['CO3^2-', 'C', 'OOO'],
+    ['SO4^2-', 'S', 'OOOO'], ['ClO3^-', 'Cl', 'OOO'], ['I3^-', 'I', 'I I'], ['CCl4', 'C', 'Cl Cl Cl Cl'], ['H2S', 'S', 'HH'], ['PH3', 'P', 'HHH'], ['HCN', 'C', 'H N'], ['H2CO', 'C', 'H H O'], ['NO2^-', 'N', 'OO'], ['ClO2^-', 'Cl', 'OO'], ['ICl4^-', 'I', 'Cl Cl Cl Cl'], ['SiH4', 'Si', 'HHHH'], ['SeF4', 'Se', 'F F F F'], ['XeF6', 'Xe', 'F F F F F F']];
+  const GEO = { '2,0': 'lineare', '3,0': 'trigonale planare', '2,1': 'piegata (angolare)', '4,0': 'tetraedrica', '3,1': 'piramidale trigonale', '2,2': 'piegata (angolare)', '5,0': 'bipiramidale trigonale', '4,1': 'a sella (altalena)', '3,2': 'a T', '2,3': 'lineare', '6,0': 'ottaedrica', '5,1': 'piramidale quadrata', '4,2': 'planare quadrata' };
+  const DOM = { 2: 'lineare', 3: 'trigonale planare', 4: 'tetraedrica', 5: 'bipiramidale trigonale', 6: 'ottaedrica' };
+  function vsepr(f, c, ligs) {
+    const L0 = ligs.includes(' ') ? ligs.split(' ') : ligs.split(''), q = chargeOf(f);
+    const need = L0.reduce((a, x) => a + NEED[x], 0), free = VAL[c] - q - need, E = free / 2;
+    return { L0, q, need, free, E, X: L0.length };
+  }
+  function genVs(r) {
+    let row, v; for (let t = 0; t < 20; t++) { row = r.pick(VS); v = vsepr(row[0], row[1], row[2]); if (Number.isInteger(v.E) && v.E >= 0 && GEO[v.X + ',' + v.E]) break; }
+    const [f, c] = row, { L0, q, need, free, E, X } = v, right = GEO[X + ',' + E];
+    const pool = ['lineare', 'trigonale planare', 'piegata (angolare)', 'tetraedrica', 'piramidale trigonale', 'a sella (altalena)', 'a T', 'bipiramidale trigonale', 'planare quadrata', 'ottaedrica', 'piramidale quadrata'];
+    const near = pool.filter(g => g !== right && (Object.entries(GEO).some(([k, gg]) => gg === g && +k.split(',')[0] + +k.split(',')[1] === X + E) || Object.entries(GEO).some(([k, gg]) => gg === g && +k.split(',')[0] === X)));
+    const o = U.opts(right, [...new Set(U.shuffle(near).concat(U.shuffle(pool)))].filter(x => x !== right).slice(0, 3));
+    const ligTxt = [...new Set(L0)].map(x => L0.filter(y => y === x).length + ' ' + x + ' (ognuno usa ' + NEED[x] + (NEED[x] === 1 ? ' elettrone' : ' elettroni') + ' dell’atomo centrale)').join(', ');
+    return {
+      q: 'Che geometria molecolare ha ' + T(ch(f)) + '?', a: { opts: o.opts, c: o.c },
+      steps: [
+        ['\\mathrm{' + c + '}:\\ ' + VAL[c] + '\\ e^{-}' + (q ? (q < 0 ? ' + ' + -q : ' - ' + q) + '\\ (\\text{carica})' : ''), 'Atomo centrale ' + c + ': ha ' + VAL[c] + ' elettroni di valenza' + (q ? (q < 0 ? '; la carica negativa aggiunge ' + -q + (q === -1 ? ' elettrone' : ' elettroni') : '; la carica positiva ne toglie ' + q) : '')],
+        [(VAL[c] - q) + ' - ' + need + ' = ' + free, 'Legati: ' + ligTxt + '. Quelli che avanzano restano sull’atomo centrale'],
+        ['E = \\frac{' + free + '}{2} = ' + E, 'Gli elettroni che avanzano formano coppie solitarie (lone pair)'],
+        ['\\mathrm{AX_{' + X + '}' + (E ? 'E_{' + E + '}' : '') + '}:\\ ' + (X + E) + '\\ \\text{domini}', X + ' atomi legati + ' + E + (E === 1 ? ' coppia solitaria' : ' coppie solitarie') + ' = ' + (X + E) + ' domini: si dispongono in modo ' + DOM[X + E]],
+        [null, 'Le coppie solitarie ci sono ma «non si vedono» nella forma: con ' + X + ' atomi e ' + E + (E === 1 ? ' coppia' : ' coppie') + ' la molecola è <b>' + right + '</b>']
+      ], fin: { n: 'Geometria: <b>' + right + '</b>' }
+    };
+  }
+
+  /* ================================================================ MOLI E REAZIONI */
+  const CMP = ['H2O', 'CO2', 'NaCl', 'CaCO3', 'H2SO4', 'NaOH', 'C6H12O6', 'NH3', 'CH4', 'KMnO4', 'Ca(OH)2', 'Al2(SO4)3', 'Fe2O3', 'HCl', 'C2H6O', 'NaHCO3', 'MgCl2', 'KNO3', 'CuSO4', 'Na2CO3', 'H3PO4', 'SO2', 'O2', 'N2'];
+  const NOMEC = { H2O: 'acqua', CO2: 'anidride carbonica', NaCl: 'cloruro di sodio', CaCO3: 'carbonato di calcio', H2SO4: 'acido solforico', NaOH: 'idrossido di sodio', C6H12O6: 'glucosio', NH3: 'ammoniaca', CH4: 'metano', KMnO4: 'permanganato di potassio', 'Ca(OH)2': 'idrossido di calcio', 'Al2(SO4)3': 'solfato di alluminio', Fe2O3: 'ossido di ferro(III)', HCl: 'acido cloridrico', C2H6O: 'etanolo', NaHCO3: 'bicarbonato di sodio', MgCl2: 'cloruro di magnesio', KNO3: 'nitrato di potassio', CuSO4: 'solfato di rame(II)', Na2CO3: 'carbonato di sodio', H3PO4: 'acido fosforico', SO2: 'anidride solforosa', O2: 'ossigeno', N2: 'azoto' };
+  const nameF = f => (NOMEC[f] ? NOMEC[f] + ' (' + T(ch(f)) + ')' : T(ch(f)));
+  function genMole(r) {
+    const f = r.pick(CMP), M = molar(f), mode = r.pick(['n', 'n', 'm', 'N', 'at']);
+    if (mode === 'm') {
+      const n = r.pick([0.05, 0.1, 0.15, 0.2, 0.25, 0.4, 0.5, 0.75, 1.2, 1.5, 2, 2.5, 3]), m = n * M;
+      return { q: 'Quanti grammi pesano ' + T(it(n) + u('mol')) + ' di ' + nameF(f) + '?', a: m, tol: tolC, unit: 'g', how: HOWN,
+        steps: [[molarTex(f), 'Calcolo la massa molare: sommo le masse atomiche, ognuna per quante volte compare'], ['m = n \\cdot M', 'Dalla definizione $n = \\frac{m}{M}$ ricavo la massa'], ['m = ' + it(n) + '\\cdot ' + it(M) + ' = ' + it(m) + u('g'), 'Metto i numeri']], fin: { n: T(it(m) + u('g')) } };
+    }
+    const m = r.pick([2, 5, 8, 10, 12, 15, 18, 20, 25, 32, 36, 40, 50, 64, 75, 90, 100, 120, 150, 200, 250]) * r.pick([1, 1, 1, 0.1]), n = m / M;
+    if (mode === 'n') return { q: 'Quante moli ci sono in ' + T(it(m) + u('g')) + ' di ' + nameF(f) + '?', a: n, tol: tolC, unit: 'mol', how: HOWN,
+      steps: [[molarTex(f), 'Calcolo la massa molare dalla formula'], ['n = \\frac{m}{M}', 'Le moli sono la massa divisa per la massa molare'], ['n = \\frac{' + it(m) + '}{' + it(M) + '} = ' + sg(n) + u('mol'), 'Metto i numeri']], fin: { n: T(sg(n) + u('mol')) },
+      why(v) { if (Math.abs(v - m * M) / (m * M) < 0.03) return 'Hai moltiplicato: le moli sono massa <b>diviso</b> massa molare.'; } };
+    if (mode === 'N') { const N = n * NA; return { q: 'Quante molecole ci sono in ' + T(it(m) + u('g')) + ' di ' + nameF(f) + '?', a: N, tol: tolC, how: HOWN,
+      steps: [[molarTex(f), 'Massa molare'], ['n = \\frac{' + it(m) + '}{' + it(M) + '} = ' + sg(n) + u('mol'), 'Prima le moli'], ['N = n \\cdot N_A = ' + sg(n) + '\\cdot 6{,}022\\cdot 10^{23} = ' + sg(N), 'Ogni mole contiene il numero di Avogadro di molecole']], fin: { n: T(sg(N)) + ' molecole' } }; }
+    const p = parseF(f), els = Object.keys(p).filter(e => p[e] > 1 || Object.keys(p).length > 1), e = r.pick(els.length ? els : Object.keys(p)), k = p[e], A = n * k * NA;
+    return { q: 'Quanti atomi di ' + T('\\mathrm{' + e + '}') + ' ci sono in ' + T(it(m) + u('g')) + ' di ' + nameF(f) + '?', a: A, tol: tolC, how: HOWN,
+      steps: [[molarTex(f), 'Massa molare'], ['n = \\frac{' + it(m) + '}{' + it(M) + '} = ' + sg(n) + u('mol'), 'Moli del composto'], ['n_{\\mathrm{' + e + '}} = ' + k + '\\cdot ' + sg(n) + ' = ' + sg(n * k) + u('mol'), 'In ogni ' + T(ch(f)) + ' ci sono ' + k + ' atomi di ' + e], ['N = ' + sg(n * k) + '\\cdot 6{,}022\\cdot 10^{23} = ' + sg(A), 'Moltiplico per il numero di Avogadro']], fin: { n: T(sg(A)) + ' atomi' },
+      why(v) { if (k > 1 && Math.abs(v - n * NA) / (n * NA) < 0.03) return 'Hai contato le molecole: ogni molecola contiene ' + k + ' atomi di ' + e + '.'; } };
+  }
+  function genPerc(r) {
+    const f = r.pick(CMP.filter(x => Object.keys(parseF(x)).length > 1)), p = parseF(f), e = r.pick(Object.keys(p)), M = molar(f), w = p[e] * EL[e][2] / M * 100;
+    return { q: 'Qual è la percentuale in massa di ' + T('\\mathrm{' + e + '}') + ' in ' + nameF(f) + '?', a: w, tol: 0.01, unit: '\\%', how: 'Scrivi la percentuale (solo il numero).',
+      steps: [[molarTex(f), 'Massa molare del composto'], ['m_{\\mathrm{' + e + '}} = ' + (p[e] > 1 ? p[e] + '\\cdot ' : '') + it(EL[e][2]) + ' = ' + it(p[e] * EL[e][2]) + u('g'), 'In una mole di composto ci sono ' + p[e] + ' moli di ' + e], ['\\%\\,\\mathrm{' + e + '} = \\frac{' + it(p[e] * EL[e][2]) + '}{' + it(M) + '}\\cdot 100 = ' + it(w) + '\\%', 'Parte diviso tutto, per 100']], fin: { n: T(it(w) + '\\%') },
+      why(v) { if (p[e] > 1 && Math.abs(v - w / p[e]) < 0.5) return 'Ci sono ' + p[e] + ' atomi di ' + e + ' nella formula: contali tutti.'; } };
+  }
+  const EMP = ['CH2O', 'CH4', 'C2H6O', 'Fe2O3', 'Al2O3', 'P2O5', 'C3H8', 'Fe3O4', 'Na2SO4', 'K2Cr2O7', 'C2H5', 'NaHCO3', 'KClO3', 'CH', 'N2O5', 'C3H4', 'Cu2O', 'MgCl2', 'C4H5N', 'CaC2'];
+  const fmtF = p => Object.entries(p).map(([e, k]) => e + (k > 1 ? k : '')).join('');
+  function genEmp(r) {
+    const f = r.pick(EMP), p = parseF(f), M = molar(f), els = Object.keys(p);
+    const pc = els.map(e => +(p[e] * EL[e][2] / M * 100).toFixed(2)), mol = els.map((e, i) => pc[i] / EL[e][2]), mn = Math.min(...mol), rat = mol.map(x => x / mn);
+    const mult = [1, 2, 3, 4].find(k => rat.every(x => Math.abs(x * k - Math.round(x * k)) < 0.08)) || 1;
+    const want = {}; els.forEach(e => { want[e] = p[e]; });
+    return {
+      q: 'Un composto contiene ' + els.map((e, i) => T(it(pc[i]) + '\\%') + ' di ' + EL[e][1].toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' e $1') + ' (in massa). Qual è la sua formula minima?', ph: 'es. CH2O',
+      how: 'Scrivi la formula con i numeri normali, per esempio Fe2O3.',
+      a: { check: v => { let m; try { m = parseF(String(v).replace(/\s+/g, '')); } catch (e) { return null; } if (!Object.keys(m).length) return null; const ks = Object.keys(m); return ks.length === els.length && ks.every(e => m[e] === want[e]); }, show: T(ch(f)) },
+      steps: [
+        [null, 'Immagino di avere 100 g di composto: le percentuali diventano grammi (' + els.map((e, i) => T(it(pc[i]) + u('g') + '\\ \\mathrm{' + e + '}')).join(', ') + ')'],
+        [els.map((e, i) => 'n_{\\mathrm{' + e + '}} = \\frac{' + it(pc[i]) + '}{' + it(EL[e][2]) + '} = ' + it(mol[i], 3)).join(',\\quad '), 'Trasformo i grammi in moli dividendo per la massa atomica'],
+        [els.map((e, i) => '\\mathrm{' + e + '}: ' + it(rat[i], 2)).join(',\\quad '), 'Divido tutto per il numero di moli più piccolo (' + it(mn, 3) + ')'],
+        mult > 1 ? [els.map((e, i) => '\\mathrm{' + e + '}: ' + it(rat[i], 2) + '\\cdot ' + mult + ' = ' + Math.round(rat[i] * mult)).join(',\\quad '), 'Non sono tutti interi (c’è un ' + it(rat.find(x => Math.abs(x - Math.round(x)) > 0.08), 2) + '): moltiplico tutto per ' + mult] : [null, 'Sono già (quasi) numeri interi: sono gli indici della formula'],
+        [ch(f), 'Scrivo la formula con questi indici']
+      ], fin: { n: 'Formula minima: ' + T(ch(f)) },
+      why(v, raw) { let m; try { m = parseF(String(raw).replace(/\s+/g, '')); } catch (e) { return ''; } const ks = Object.keys(m); if (ks.length === els.length && ks.every(e => want[e])) { const g = ks.map(e => m[e] / want[e]); if (g.every(x => Math.abs(x - g[0]) < 1e-9) && g[0] > 1) return 'Il rapporto è giusto, ma la formula minima usa gli indici più piccoli possibili: semplifica.'; } }
+    };
+  }
+  /* bilanciamento esatto con eliminazione di Gauss sulle frazioni */
+  const Qf = (p, q) => U.fr(p, q == null ? 1 : q), qa = (a, b) => U.fr(a[0] * b[1] + b[0] * a[1], a[1] * b[1]), qm = (a, b) => U.fr(a[0] * b[0], a[1] * b[1]), qd = (a, b) => U.fr(a[0] * b[1], a[1] * b[0]);
+  function balance(re, pr) {
+    const sp = re.concat(pr), P = sp.map(parseF), els = [...new Set(P.flatMap(Object.keys))];
+    const A = els.map(e => sp.map((f, j) => Qf((P[j][e] || 0) * (j < re.length ? 1 : -1))));
+    const m = A.length, n = sp.length, piv = []; let row = 0;
+    for (let col = 0; col < n && row < m; col++) {
+      let p = row; while (p < m && A[p][col][0] === 0) p++; if (p === m) continue;
+      [A[row], A[p]] = [A[p], A[row]]; const iv = A[row][col]; A[row] = A[row].map(x => qd(x, iv));
+      for (let r2 = 0; r2 < m; r2++) if (r2 !== row && A[r2][col][0]) { const fc = A[r2][col]; A[r2] = A[r2].map((x, j) => qa(x, qm([-fc[0], fc[1]], A[row][j]))); }
+      piv.push(col); row++;
+    }
+    const free = [...Array(n).keys()].filter(j => !piv.includes(j)); if (free.length !== 1) return null;
+    const x = Array(n).fill(Qf(0)); x[free[0]] = Qf(1); piv.forEach((c, r2) => { x[c] = [-A[r2][free[0]][0], A[r2][free[0]][1]]; });
+    const l = x.reduce((a, v) => a * v[1] / U.gcd(a, v[1]), 1); let k = x.map(v => v[0] * l / v[1]); const g = k.reduce((a, b) => U.gcd(a, b)); k = k.map(v => v / g);
+    if (k.every(v => v < 0)) k = k.map(v => -v); return k.every(v => v > 0) ? k : null;
+  }
+  const RX = [['H2 O2', 'H2O'], ['N2 H2', 'NH3'], ['CH4 O2', 'CO2 H2O'], ['C3H8 O2', 'CO2 H2O'], ['C2H6 O2', 'CO2 H2O'], ['C4H10 O2', 'CO2 H2O'], ['C2H6O O2', 'CO2 H2O'], ['C6H12O6 O2', 'CO2 H2O'], ['Fe O2', 'Fe2O3'], ['Al O2', 'Al2O3'],
+    ['Fe2O3 CO', 'Fe CO2'], ['Al HCl', 'AlCl3 H2'], ['Na H2O', 'NaOH H2'], ['KClO3', 'KCl O2'], ['CaCO3 HCl', 'CaCl2 CO2 H2O'], ['Ca(OH)2 H3PO4', 'Ca3(PO4)2 H2O'], ['NH3 O2', 'NO H2O'], ['Fe Cl2', 'FeCl3'], ['H2SO4 NaOH', 'Na2SO4 H2O'],
+    ['Al(OH)3 H2SO4', 'Al2(SO4)3 H2O'], ['P4 O2', 'P4O10'], ['C8H18 O2', 'CO2 H2O'], ['Mg HCl', 'MgCl2 H2'], ['SO2 O2', 'SO3'], ['Na2CO3 HCl', 'NaCl CO2 H2O'], ['Cu HNO3', 'Cu(NO3)2 NO H2O'], ['Zn HCl', 'ZnCl2 H2'], ['C2H2 O2', 'CO2 H2O'], ['Fe3O4 H2', 'Fe H2O'], ['NaN3', 'Na N2']];
+  const sideTex = (fs, k) => fs.map((f, i) => (k && k[i] > 1 ? k[i] + '\\,' : '') + ch(f)).join(' + ');
+  function countTab(re, pr, k) {
+    const sp = re.concat(pr), P = sp.map(parseF), els = [...new Set(P.flatMap(Object.keys))];
+    const cnt = (e, from, to) => { let s = 0; for (let j = from; j < to; j++) s += (P[j][e] || 0) * (k ? k[j] : 1); return s; };
+    return { els, rows: els.map(e => [e, cnt(e, 0, re.length), cnt(e, re.length, sp.length)]) };
+  }
+  const arr = rows => '\\begin{array}{c|c|c} & \\text{sinistra} & \\text{destra} \\\\ \\hline ' + rows.map(([e, a, b]) => '\\mathrm{' + e + '} & ' + a + ' & ' + b + (a === b ? '\\ \\checkmark' : '')).join(' \\\\ ') + ' \\end{array}';
+  function genBal(r) {
+    const [a, b] = r.pick(RX), re = a.split(' '), pr = b.split(' '), k = balance(re, pr), sp = re.concat(pr);
+    const order = countTab(re, pr).els.slice().sort((x, y) => { const w = e => (e === 'O' ? 3 : e === 'H' ? 2 : 0) + sp.filter(f => parseF(f)[e]).length / 10; return w(x) - w(y); });
+    const steps = [[arr(countTab(re, pr).rows), 'Conto gli atomi di ogni elemento a sinistra e a destra, senza coefficienti: non tornano']];
+    const set = new Set();
+    order.forEach(e => {
+      const who = sp.map((f, j) => j).filter(j => parseF(sp[j])[e] && !set.has(j)); if (!who.length) return;
+      who.forEach(j => set.add(j));
+      steps.push([who.map(j => k[j] + '\\,' + ch(sp[j])).join(',\\quad '), 'Sistemo ' + T('\\mathrm{' + e + '}') + (e === 'O' ? ' per ultimo (è dappertutto)' : e === 'H' ? ' (quasi alla fine)' : '') + ': i coefficienti che fanno tornare il conto']);
+    });
+    steps.push([arr(countTab(re, pr, k).rows), 'Controllo finale: ogni elemento torna, e i coefficienti sono i più piccoli interi possibili']);
+    const eq = sideTex(re, k) + ' \\rightarrow ' + sideTex(pr, k.slice(re.length));
+    return {
+      q: 'Bilancia la reazione ' + T(sideTex(re) + ' \\rightarrow ' + sideTex(pr)) + '. Scrivi i coefficienti nell’ordine, separati da spazi (anche gli 1).', ph: 'es. ' + sp.map(() => 1).join(' '),
+      how: 'Scrivi ' + sp.length + ' numeri interi, uno per sostanza, nell’ordine in cui compaiono.',
+      a: { check: v => { const n = String(v).trim().split(/[\s,;]+/).filter(Boolean).map(Number); if (n.length !== sp.length || n.some(x => !Number.isInteger(x) || x <= 0)) return null; return n.every((x, i) => x === k[i]); }, show: T(eq) },
+      steps, fin: { n: T(eq) },
+      why(v, raw) { const n = String(raw).trim().split(/[\s,;]+/).map(Number); const f = n[0] / k[0]; if (n.every((x, i) => Math.abs(x / k[i] - f) < 1e-9) && f > 1) return 'La reazione è bilanciata, ma i coefficienti si possono dividere tutti per ' + f + ': servono i più piccoli.'; const t = countTab(re, pr, n); const no = t.rows.filter(([, x, y]) => x !== y).map(([e]) => e); if (no.length) return 'Con i tuoi coefficienti non tornano: ' + no.join(', ') + '.'; }
+    };
+  }
+  /* reagente limitante */
+  const LIM = [[['N2', 'H2'], ['NH3'], 0], [['H2', 'O2'], ['H2O'], 0], [['CH4', 'O2'], ['CO2', 'H2O'], 0], [['Fe', 'O2'], ['Fe2O3'], 0], [['Al', 'Cl2'], ['AlCl3'], 0], [['Zn', 'HCl'], ['ZnCl2', 'H2'], 0], [['Na', 'Cl2'], ['NaCl'], 0], [['C3H8', 'O2'], ['CO2', 'H2O'], 1], [['Mg', 'O2'], ['MgO'], 0], [['Al', 'Fe2O3'], ['Al2O3', 'Fe'], 1]];
+  function genLim(r) {
+    const [re, pr, pi] = r.pick(LIM), k = balance(re, pr), M = re.concat(pr).map(molar);
+    const m1 = r.pick([2, 4, 5, 8, 10, 12, 15, 20, 25, 30, 40, 50]), m2 = r.pick([3, 5, 8, 10, 14, 16, 20, 28, 32, 40, 60]);
+    const n1 = m1 / M[0], n2 = m2 / M[1], s1 = n1 / k[0], s2 = n2 / k[1], lim = s1 <= s2 ? 0 : 1, ex = 1 - lim;
+    if (Math.abs(s1 - s2) / Math.max(s1, s2) < 0.06) return null;
+    const P = pr[pi], kp = k[re.length + pi], Mp = M[re.length + pi], np = Math.min(s1, s2) * kp, mp = np * Mp;
+    const yieldMode = r() < 0.35, real = +(mp * r.int(55, 92) / 100).toFixed(1);
+    const eq = sideTex(re, k) + ' \\rightarrow ' + sideTex(pr, k.slice(re.length));
+    const steps = [
+      [eq, 'La reazione bilanciata: i coefficienti dicono in che rapporto reagiscono le moli'],
+      ['n_{' + ch(re[0]) + '} = \\frac{' + m1 + '}{' + it(M[0]) + '} = ' + sg(n1) + ',\\quad n_{' + ch(re[1]) + '} = \\frac{' + m2 + '}{' + it(M[1]) + '} = ' + sg(n2), 'Trasformo i grammi dei reagenti in moli'],
+      ['\\frac{' + sg(n1) + '}{' + k[0] + '} = ' + sg(s1) + '\\qquad \\frac{' + sg(n2) + '}{' + k[1] + '} = ' + sg(s2), 'Divido ogni numero di moli per il suo coefficiente: chi ha il valore più piccolo finisce prima'],
+      [null, 'Il reagente limitante è ' + T(ch(re[lim])) + '; ' + T(ch(re[ex])) + ' è in eccesso'],
+      ['n_{' + ch(P) + '} = ' + sg(Math.min(s1, s2)) + '\\cdot ' + kp + ' = ' + sg(np) + u('mol'), 'Le moli di prodotto si calcolano dal limitante, con i coefficienti'],
+      ['m_{' + ch(P) + '} = ' + sg(np) + '\\cdot ' + it(Mp) + ' = ' + sg(mp) + u('g'), 'Trasformo in grammi: è la resa teorica']
+    ];
+    if (yieldMode) steps.push(['\\text{resa} = \\frac{' + it(real, 1) + '}{' + sg(mp) + '}\\cdot 100 = ' + it(real / mp * 100, 1) + '\\%', 'Resa percentuale: quanto ho ottenuto davvero diviso il massimo teorico']);
+    return {
+      q: 'Per la reazione ' + T(sideTex(re) + ' \\rightarrow ' + sideTex(pr)) + ' (da bilanciare) si fanno reagire ' + T(m1 + u('g')) + ' di ' + T(ch(re[0])) + ' e ' + T(m2 + u('g')) + ' di ' + T(ch(re[1])) + '. ' + (yieldMode ? 'Si ottengono ' + T(it(real, 1) + u('g')) + ' di ' + T(ch(P)) + ': qual è la resa percentuale?' : 'Quanti grammi di ' + T(ch(P)) + ' si possono ottenere al massimo?'),
+      a: yieldMode ? real / mp * 100 : mp, tol: tolC, unit: yieldMode ? '\\%' : 'g', how: HOWN, steps, fin: { n: yieldMode ? 'Resa: ' + T(it(real / mp * 100, 1) + '\\%') : 'Massa massima: ' + T(sg(mp) + u('g')) },
+      why(v) { const other = Math.max(s1, s2) * kp * Mp; if (!yieldMode && Math.abs(v - other) / other < 0.03) return 'Hai usato il reagente in eccesso: il prodotto si calcola dal limitante (quello che finisce prima).'; }
+    };
+  }
+  function genSol(r) {
+    const mode = r.pick(['M', 'M', 'g', 'dil', 'dil2']);
+    if (mode === 'M' || mode === 'g') {
+      const f = r.pick(['NaCl', 'NaOH', 'KNO3', 'C6H12O6', 'CuSO4', 'HCl', 'KMnO4', 'Na2CO3', 'MgCl2', 'H2SO4']), M = molar(f), V = r.pick([100, 150, 200, 250, 300, 400, 500, 750, 1000]);
+      if (mode === 'M') { const m = r.pick([1, 2, 2.5, 4, 5, 6, 8, 10, 12, 15, 20, 25]), n = m / M, c = n / (V / 1000);
+        return { q: 'Si sciolgono ' + T(it(m) + u('g')) + ' di ' + nameF(f) + ' in acqua fino a ' + T(V + u('mL')) + ' di soluzione. Qual è la molarità?', a: c, tol: tolC, unit: 'mol/L', how: HOWN,
+          steps: [[molarTex(f), 'Massa molare del soluto'], ['n = \\frac{' + it(m) + '}{' + it(M) + '} = ' + sg(n) + u('mol'), 'Moli di soluto'], ['V = ' + V + u('mL') + ' = ' + it(V / 1000, 3) + u('L'), 'Il volume va in litri'], ['M = \\frac{n}{V} = \\frac{' + sg(n) + '}{' + it(V / 1000, 3) + '} = ' + sg(c) + u('mol/L'), 'Molarità = moli diviso litri di soluzione']], fin: { n: T(sg(c) + u('M')) },
+          why(v) { if (Math.abs(v - n / V) / (n / V) < 0.03) return 'Il volume va espresso in litri, non in millilitri.'; } }; }
+      const c = r.pick([0.05, 0.1, 0.2, 0.25, 0.5, 1, 1.5, 2]), n = c * V / 1000, m = n * M;
+      return { q: 'Quanti grammi di ' + nameF(f) + ' servono per preparare ' + T(V + u('mL')) + ' di soluzione ' + T(it(c) + u('M')) + '?', a: m, tol: tolC, unit: 'g', how: HOWN,
+        steps: [['n = M \\cdot V = ' + it(c) + '\\cdot ' + it(V / 1000, 3) + ' = ' + sg(n) + u('mol'), 'Moli che servono (volume in litri)'], [molarTex(f), 'Massa molare'], ['m = n \\cdot M = ' + sg(n) + '\\cdot ' + it(M) + ' = ' + sg(m) + u('g'), 'Trasformo le moli in grammi']], fin: { n: T(sg(m) + u('g')) } };
+    }
+    let c1, c2, V2, V1; do { c1 = r.pick([0.5, 1, 2, 3, 5, 6, 12]); c2 = r.pick([0.05, 0.1, 0.2, 0.25, 0.5].filter(x => x < c1)); V2 = r.pick([100, 250, 500, 1000]); V1 = c2 * V2 / c1; } while (V1 < 2);
+    if (mode === 'dil') return { q: 'Quanti mL di una soluzione ' + T(it(c1) + u('M')) + ' servono per preparare ' + T(V2 + u('mL')) + ' di soluzione ' + T(it(c2) + u('M')) + '?', a: V1, tol: tolC, unit: 'mL', how: HOWN,
+      steps: [['M_1 V_1 = M_2 V_2', 'Diluendo, le moli di soluto non cambiano: aggiungo solo acqua'], ['V_1 = \\frac{M_2 V_2}{M_1} = \\frac{' + it(c2) + '\\cdot ' + V2 + '}{' + it(c1) + '} = ' + sg(V1) + u('mL'), 'Ricavo il volume da prelevare (i mL restano mL da entrambe le parti)']], fin: { n: T(sg(V1) + u('mL')) },
+      why(v) { if (Math.abs(v - c1 * V2 / c2) / (c1 * V2 / c2) < 0.03) return 'Hai invertito le concentrazioni: la soluzione di partenza è la più concentrata, quindi ne serve poca.'; } };
+    const Va = r.pick([10, 20, 25, 50, 100]), Vw = r.pick([40, 50, 75, 100, 150, 200]), cf = c1 * Va / (Va + Vw);
+    return { q: 'A ' + T(Va + u('mL')) + ' di una soluzione ' + T(it(c1) + u('M')) + ' si aggiungono ' + T(Vw + u('mL')) + ' di acqua. Qual è la nuova concentrazione?', a: cf, tol: tolC, unit: 'mol/L', how: HOWN,
+      steps: [['V_2 = ' + Va + ' + ' + Vw + ' = ' + (Va + Vw) + u('mL'), 'Il volume finale è la somma'], ['M_2 = \\frac{M_1 V_1}{V_2} = \\frac{' + it(c1) + '\\cdot ' + Va + '}{' + (Va + Vw) + '} = ' + sg(cf) + u('M'), 'Le moli restano quelle iniziali']], fin: { n: T(sg(cf) + u('M')) },
+      why(v) { if (Math.abs(v - c1 * Va / Vw) / (c1 * Va / Vw) < 0.03) return 'Il volume finale è soluzione + acqua aggiunta, non solo l’acqua.'; } };
+  }
+  function genGas(r) {
+    const mode = r.pick(['V', 'P', 'n', 'm']), Tc = r.pick([0, 15, 20, 25, 27, 37, 50, 100, 127, 200, -23]), T0 = Tc + 273.15;
+    const Tstep = ['T = ' + Tc + ' + 273{,}15 = ' + it(T0, 2) + u('K'), 'La temperatura va sempre in kelvin'];
+    if (mode === 'V') { const n = r.pick([0.1, 0.2, 0.25, 0.5, 0.75, 1, 1.5, 2, 3]), P = r.pick([0.5, 1, 1.2, 1.5, 2, 2.5, 3]), V = n * Rg * T0 / P;
+      return { q: 'Che volume occupano ' + T(it(n) + u('mol')) + ' di un gas ideale a ' + T(Tc + u('^{\\circ}C')) + ' e ' + T(it(P) + u('atm')) + '?', a: V, tol: tolC, unit: 'L', how: HOWN,
+        steps: [Tstep, ['PV = nRT \\;\\Rightarrow\\; V = \\frac{nRT}{P}', 'Ricavo V dall’equazione di stato'], ['V = \\frac{' + it(n) + '\\cdot 0{,}0821\\cdot ' + it(T0, 2) + '}{' + it(P) + '} = ' + sg(V) + u('L'), 'Con R = 0,0821 L·atm/(mol·K) il volume esce in litri']], fin: { n: T(sg(V) + u('L')) },
+        why(v) { const Vc = n * Rg * Tc / P; if (Tc && Math.abs(v - Vc) / Math.abs(Vc) < 0.03) return 'Hai usato i gradi Celsius: la temperatura va in kelvin.'; } }; }
+    if (mode === 'P') { const g = r.pick(['O2', 'N2', 'CO2', 'CH4', 'He', 'NH3', 'H2']), M = molar(g), m = r.pick([2, 4, 5, 8, 10, 16, 20, 32]), V = r.pick([1, 2, 2.5, 5, 10, 20]), n = m / M, P = n * Rg * T0 / V;
+      return { q: T(m + u('g')) + ' di ' + nameF(g) + ' sono in un recipiente di ' + T(it(V) + u('L')) + ' a ' + T(Tc + u('^{\\circ}C')) + '. Quanto vale la pressione?', a: P, tol: tolC, unit: 'atm', how: HOWN,
+        steps: [['n = \\frac{' + m + '}{' + it(M) + '} = ' + sg(n) + u('mol'), 'Prima le moli di gas'], Tstep, ['P = \\frac{nRT}{V} = \\frac{' + sg(n) + '\\cdot 0{,}0821\\cdot ' + it(T0, 2) + '}{' + it(V) + '} = ' + sg(P) + u('atm'), 'Equazione di stato']], fin: { n: T(sg(P) + u('atm')) } }; }
+    const P = r.pick([0.8, 1, 1.5, 2]), V = r.pick([0.5, 1, 2, 5, 10, 22.4]), n = P * V / (Rg * T0);
+    if (mode === 'n') return { q: 'Quante moli di gas ideale ci sono in ' + T(it(V) + u('L')) + ' a ' + T(it(P) + u('atm')) + ' e ' + T(Tc + u('^{\\circ}C')) + '?', a: n, tol: tolC, unit: 'mol', how: HOWN,
+      steps: [Tstep, ['n = \\frac{PV}{RT} = \\frac{' + it(P) + '\\cdot ' + it(V) + '}{0{,}0821\\cdot ' + it(T0, 2) + '} = ' + sg(n) + u('mol'), 'Ricavo n da PV = nRT']], fin: { n: T(sg(n) + u('mol')) } };
+    const g = r.pick(['O2', 'N2', 'CO2', 'CH4', 'Ar', 'SO2']), M = molar(g), m = n * M;
+    return { q: 'Quanti grammi di ' + nameF(g) + ' ci sono in un recipiente di ' + T(it(V) + u('L')) + ' a ' + T(it(P) + u('atm')) + ' e ' + T(Tc + u('^{\\circ}C')) + '?', a: m, tol: tolC, unit: 'g', how: HOWN,
+      steps: [Tstep, ['n = \\frac{PV}{RT} = ' + sg(n) + u('mol'), 'Moli dall’equazione di stato'], ['m = n \\cdot M = ' + sg(n) + '\\cdot ' + it(M) + ' = ' + sg(m) + u('g'), 'Trasformo in grammi']], fin: { n: T(sg(m) + u('g')) } };
+  }
+
+  /* ================================================================ SECONDO ITINERE */
+  function genCal(r) {
+    const mode = r.pick(['q', 'mix', 'metal']);
+    if (mode === 'q') { const m = r.pick([50, 100, 150, 200, 250, 500]), T1 = r.int(15, 30), T2 = T1 + r.int(5, 60), q = m * 4.184 * (T2 - T1) / 1000;
+      return { q: 'Quanto calore (in kJ) serve per scaldare ' + T(m + u('g')) + ' di acqua da ' + T(T1 + u('^{\\circ}C')) + ' a ' + T(T2 + u('^{\\circ}C')) + '? ' + T('c_{acqua} = 4{,}184\\ \\mathrm{J/(g\\cdot ^{\\circ}C)}'), a: q, tol: tolC, unit: 'kJ', how: HOWN,
+        steps: [['q = m\\,c\\,\\Delta T', 'Il calore dipende da quanta sostanza, da che sostanza (c) e da quanto cambia la temperatura'], ['\\Delta T = ' + T2 + ' - ' + T1 + ' = ' + (T2 - T1) + u('^{\\circ}C'), 'Variazione di temperatura'], ['q = ' + m + '\\cdot 4{,}184\\cdot ' + (T2 - T1) + ' = ' + it(q * 1000, 0) + u('J') + ' = ' + it(q, 2) + u('kJ'), 'Calcolo e divido per 1000 per avere i kJ']], fin: { n: T(it(q, 2) + u('kJ')) },
+        why(v) { if (Math.abs(v - q * 1000) / (q * 1000) < 0.03) return 'Il risultato è in joule: la domanda chiede kJ (dividi per 1000).'; } }; }
+    if (mode === 'mix') { const m1 = r.pick([50, 100, 150, 200]), m2 = r.pick([50, 100, 200, 300]), T1 = r.int(10, 25), T2 = r.int(50, 90), Tf = (m1 * T1 + m2 * T2) / (m1 + m2);
+      return { q: 'Si mescolano ' + T(m1 + u('g')) + ' di acqua a ' + T(T1 + u('^{\\circ}C')) + ' con ' + T(m2 + u('g')) + ' di acqua a ' + T(T2 + u('^{\\circ}C')) + '. Qual è la temperatura finale (senza dispersioni)?', a: Tf, tol: 0.01, unit: '^{\\circ}C', how: HOWN,
+        steps: [['q_{ceduto} = q_{assorbito}', 'Il calore che l’acqua calda cede è quello che l’acqua fredda assorbe'], [m2 + '\\,c\\,(' + T2 + ' - T_f) = ' + m1 + '\\,c\\,(T_f - ' + T1 + ')', 'Stessa sostanza: c si semplifica'], ['T_f = \\frac{' + m1 + '\\cdot ' + T1 + ' + ' + m2 + '\\cdot ' + T2 + '}{' + m1 + ' + ' + m2 + '} = ' + it(Tf, 1) + u('^{\\circ}C'), 'È una media pesata sulle masse']], fin: { n: T(it(Tf, 1) + u('^{\\circ}C')) },
+        why(v) { if (Math.abs(v - (T1 + T2) / 2) < 0.2 && m1 !== m2) return 'Non è la media semplice: pesa ogni temperatura con la sua massa.'; } }; }
+    const [nm, cm] = r.pick([['ferro', 0.449], ['rame', 0.385], ['alluminio', 0.897], ['piombo', 0.129]]), mm = r.pick([20, 50, 100, 150]), Tm = r.pick([80, 90, 100, 150, 200]), mw = r.pick([100, 150, 200, 250]), Tw = r.int(15, 25);
+    const Tf = (mm * cm * Tm + mw * 4.184 * Tw) / (mm * cm + mw * 4.184);
+    return { q: 'Un pezzo di ' + nm + ' di ' + T(mm + u('g')) + ' a ' + T(Tm + u('^{\\circ}C')) + ' viene immerso in ' + T(mw + u('g')) + ' di acqua a ' + T(Tw + u('^{\\circ}C')) + '. Temperatura finale? ' + T('c_{' + nm + '} = ' + it(cm, 3) + ',\\ c_{acqua} = 4{,}184\\ \\mathrm{J/(g\\cdot ^{\\circ}C)}'), a: Tf, tol: 0.01, unit: '^{\\circ}C', how: HOWN,
+      steps: [['m_m c_m (T_m - T_f) = m_a c_a (T_f - T_a)', 'Calore ceduto dal metallo = calore assorbito dall’acqua'], ['T_f = \\frac{m_m c_m T_m + m_a c_a T_a}{m_m c_m + m_a c_a}', 'Ricavo la temperatura finale'], ['T_f = \\frac{' + mm + '\\cdot ' + it(cm, 3) + '\\cdot ' + Tm + ' + ' + mw + '\\cdot 4{,}184\\cdot ' + Tw + '}{' + mm + '\\cdot ' + it(cm, 3) + ' + ' + mw + '\\cdot 4{,}184} = ' + it(Tf, 1) + u('^{\\circ}C'), 'Metto i numeri: l’acqua ha un calore specifico grande, quindi si scalda poco']], fin: { n: T(it(Tf, 1) + u('^{\\circ}C')) } };
+  }
+  const HF = { 'CH4(g)': -74.8, 'CO2(g)': -393.5, 'H2O(l)': -285.8, 'H2O(g)': -241.8, 'C3H8(g)': -103.8, 'C2H5OH(l)': -277.7, 'C6H12O6(s)': -1273.3, 'NH3(g)': -46.1, 'NO(g)': 90.3, 'NO2(g)': 33.2, 'CO(g)': -110.5, 'SO2(g)': -296.8, 'SO3(g)': -395.7, 'CaCO3(s)': -1206.9, 'CaO(s)': -635.1, 'Fe2O3(s)': -824.2, 'Al2O3(s)': -1675.7, 'C2H6(g)': -84.7, 'C2H4(g)': 52.3, 'C2H2(g)': 226.7 };
+  const HR = [[[1, 'CH4(g)'], [2, 'O2(g)']], [[1, 'CO2(g)'], [2, 'H2O(l)']], [[1, 'C3H8(g)'], [5, 'O2(g)']], [[3, 'CO2(g)'], [4, 'H2O(l)']], [[1, 'C2H5OH(l)'], [3, 'O2(g)']], [[2, 'CO2(g)'], [3, 'H2O(l)']], [[1, 'C6H12O6(s)'], [6, 'O2(g)']], [[6, 'CO2(g)'], [6, 'H2O(l)']],
+    [[4, 'NH3(g)'], [5, 'O2(g)']], [[4, 'NO(g)'], [6, 'H2O(g)']], [[2, 'SO2(g)'], [1, 'O2(g)']], [[2, 'SO3(g)']], [[1, 'CaCO3(s)']], [[1, 'CaO(s)'], [1, 'CO2(g)']], [[1, 'Fe2O3(s)'], [3, 'CO(g)']], [[2, 'Fe(s)'], [3, 'CO2(g)']], [[2, 'Al(s)'], [1, 'Fe2O3(s)']], [[1, 'Al2O3(s)'], [2, 'Fe(s)']],
+    [[1, 'C2H4(g)'], [1, 'H2(g)']], [[1, 'C2H6(g)']], [[2, 'NO(g)'], [1, 'O2(g)']], [[2, 'NO2(g)']], [[2, 'C2H2(g)'], [5, 'O2(g)']], [[4, 'CO2(g)'], [2, 'H2O(l)']]];
+  const spT = s => { const [f, st] = s.replace(')', '').split('('); return ch(f) + '_{(' + st + ')}'; };
+  const hfOf = s => HF[s] || 0;
+  function genHess(r) {
+    const i = 2 * r.int(0, HR.length / 2 - 1), re = HR[i], pr = HR[i + 1];
+    const sumS = side => side.reduce((a, [k, s]) => a + k * hfOf(s), 0), H = sumS(pr) - sumS(re);
+    const term = ([k, s]) => (k > 1 ? k + '\\cdot ' : '') + '(' + it(hfOf(s), 1) + ')';
+    const eq = re.map(([k, s]) => (k > 1 ? k : '') + spT(s)).join(' + ') + ' \\rightarrow ' + pr.map(([k, s]) => (k > 1 ? k : '') + spT(s)).join(' + ');
+    const used = [...re, ...pr].filter(([, s]) => HF[s] != null).map(([, s]) => '\\Delta H^{\\circ}_f(' + spT(s) + ') = ' + it(HF[s], 1));
+    return {
+      q: 'Calcola ' + T('\\Delta H^{\\circ}') + ' della reazione ' + T(eq) + ' usando le entalpie di formazione (kJ/mol): ' + T(used.join(',\\ ')) + '.', a: H, tol: 0.003, abs: 0.6, unit: 'kJ', how: 'Scrivi il numero con il segno (kJ).',
+      steps: [
+        ['\\Delta H^{\\circ} = \\sum n\\,\\Delta H^{\\circ}_f(\\text{prodotti}) - \\sum n\\,\\Delta H^{\\circ}_f(\\text{reagenti})', 'Prodotti meno reagenti, ognuno per il suo coefficiente'],
+        [null, 'Gli elementi nella forma stabile (come ' + T('\\mathrm{O_2}') + ', ' + T('\\mathrm{H_2}') + ', ' + T('\\mathrm{Fe}') + ') hanno ' + T('\\Delta H^{\\circ}_f = 0')],
+        ['\\text{prodotti: } ' + pr.map(term).join(' + ') + ' = ' + it(sumS(pr), 1), 'Somma sui prodotti'],
+        ['\\text{reagenti: } ' + re.map(term).join(' + ') + ' = ' + it(sumS(re), 1), 'Somma sui reagenti'],
+        ['\\Delta H^{\\circ} = ' + it(sumS(pr), 1) + ' - (' + it(sumS(re), 1) + ') = ' + it(H, 1) + u('kJ'), H < 0 ? 'Negativo: la reazione è esotermica (libera calore)' : 'Positivo: la reazione è endotermica (assorbe calore)']
+      ], fin: { n: T('\\Delta H^{\\circ} = ' + it(H, 1) + u('kJ')) },
+      why(v) { if (Math.abs(v + H) < 1) return 'Hai fatto reagenti meno prodotti: è il contrario.'; }
+    };
+  }
+  function genG(r) {
+    const sH = r.sign(), sS = r.sign(), dH = sH * r.int(20, 180), dS = sS * r.int(30, 300), mode = (sH === sS) && r() < 0.5 ? 'T' : 'G';
+    if (mode === 'T') { const Tx = dH * 1000 / dS;
+      return { q: 'Per una reazione ' + T('\\Delta H^{\\circ} = ' + dH + u('kJ')) + ' e ' + T('\\Delta S^{\\circ} = ' + dS + u('J/K')) + '. A che temperatura ' + T('\\Delta G^{\\circ} = 0') + '?', a: Tx, tol: 0.01, unit: 'K', how: HOWN,
+        steps: [['\\Delta G = \\Delta H - T\\Delta S = 0 \\;\\Rightarrow\\; T = \\frac{\\Delta H}{\\Delta S}', 'Al confine tra spontanea e non spontanea ΔG vale 0'], ['\\Delta H = ' + dH + u('kJ') + ' = ' + dH * 1000 + u('J'), 'Stesse unità: ΔS è in J/K, quindi porto ΔH in joule'], ['T = \\frac{' + dH * 1000 + '}{' + dS + '} = ' + it(Tx, 0) + u('K'), dH > 0 ? 'Sopra questa temperatura la reazione diventa spontanea (vince il termine con S)' : 'Sotto questa temperatura la reazione è spontanea']], fin: { n: T(it(Tx, 0) + u('K')) },
+        why(v) { if (Math.abs(v - dH / dS) < 0.01 * Math.abs(dH / dS) + 1e-6) return 'Converti ΔH in joule: ΔS è in J/K.'; } }; }
+    const Tk = r.pick([273, 298, 300, 350, 400, 500, 1000]), G = dH - Tk * dS / 1000;
+    return { q: 'Calcola ' + T('\\Delta G^{\\circ}') + ' a ' + T(Tk + u('K')) + ' per una reazione con ' + T('\\Delta H^{\\circ} = ' + dH + u('kJ')) + ' e ' + T('\\Delta S^{\\circ} = ' + dS + u('J/K')) + '.', a: G, tol: 0.01, abs: 0.2, unit: 'kJ', how: 'Scrivi il numero con il segno (kJ).',
+      steps: [['\\Delta G = \\Delta H - T\\,\\Delta S', 'L’energia libera decide se la reazione è spontanea (ΔG < 0)'], ['\\Delta S = ' + dS + u('J/K') + ' = ' + it(dS / 1000, 3) + u('kJ/K'), 'Porto ΔS in kJ/K per sommare con ΔH'], ['\\Delta G = ' + dH + ' - ' + Tk + '\\cdot (' + it(dS / 1000, 3) + ') = ' + it(G, 1) + u('kJ'), G < 0 ? 'Negativo: spontanea a questa temperatura' : 'Positivo: non spontanea a questa temperatura']], fin: { n: T('\\Delta G^{\\circ} = ' + it(G, 1) + u('kJ')) },
+      why(v) { const g2 = dH - Tk * dS; if (Math.abs(v - g2) < Math.abs(g2) * 0.01 + 0.5) return 'ΔS è in J/K: dividilo per 1000 prima di moltiplicare per T.'; } };
+  }
+  function genKin(r) {
+    const mode = r.pick(['half', 'conc', 'time']), unit = r.pick(['s', 'min']);
+    if (mode === 'half') { const k = r.pick([0.0025, 0.005, 0.01, 0.02, 0.035, 0.05, 0.1, 0.25]), t = Math.LN2 / k;
+      return { q: 'Una reazione del primo ordine ha ' + T('k = ' + it(k, 4) + '\\ \\mathrm{' + unit + '^{-1}}') + '. Qual è il tempo di dimezzamento?', a: t, tol: tolC, unit, how: HOWN,
+        steps: [['t_{1/2} = \\frac{\\ln 2}{k}', 'Nel primo ordine il tempo di dimezzamento non dipende dalla concentrazione'], ['t_{1/2} = \\frac{0{,}693}{' + it(k, 4) + '} = ' + sg(t) + '\\ \\mathrm{' + unit + '}', 'Metto i numeri']], fin: { n: T(sg(t) + '\\ \\mathrm{' + unit + '}') } }; }
+    const k = r.pick([0.01, 0.02, 0.05, 0.1, 0.2]), A0 = r.pick([0.1, 0.2, 0.5, 1, 2]);
+    if (mode === 'conc') { const t = r.pick([5, 10, 20, 30, 50, 60]), A = A0 * Math.exp(-k * t);
+      return { q: 'Reazione del primo ordine con ' + T('k = ' + it(k, 3) + '\\ \\mathrm{' + unit + '^{-1}}') + ' e ' + T('[A]_0 = ' + it(A0) + u('M')) + '. Quanto vale ' + T('[A]') + ' dopo ' + T(t + '\\ \\mathrm{' + unit + '}') + '?', a: A, tol: tolC, unit: 'mol/L', how: HOWN,
+        steps: [['[A] = [A]_0\\, e^{-kt}', 'Legge integrata del primo ordine'], ['kt = ' + it(k, 3) + '\\cdot ' + t + ' = ' + it(k * t, 3), 'Calcolo l’esponente'], ['[A] = ' + it(A0) + '\\cdot e^{-' + it(k * t, 3) + '} = ' + sg(A) + u('M'), 'Metto i numeri']], fin: { n: T(sg(A) + u('M')) } }; }
+    const fr = r.pick([0.5, 0.25, 0.1, 0.2, 0.8]), t = Math.log(1 / fr) / k;
+    return { q: 'Reazione del primo ordine con ' + T('k = ' + it(k, 3) + '\\ \\mathrm{' + unit + '^{-1}}') + '. Dopo quanto tempo resta il ' + T(it(fr * 100, 0) + '\\%') + ' del reagente?', a: t, tol: tolC, unit, how: HOWN,
+      steps: [['\\ln\\frac{[A]_0}{[A]} = k\\,t', 'Legge integrata, scritta per ricavare il tempo'], ['\\frac{[A]_0}{[A]} = \\frac{1}{' + it(fr) + '} = ' + it(1 / fr, 2), 'Resta il ' + it(fr * 100, 0) + '%: il rapporto è 1/' + it(fr)], ['t = \\frac{\\ln ' + it(1 / fr, 2) + '}{' + it(k, 3) + '} = ' + sg(t) + '\\ \\mathrm{' + unit + '}', 'Divido per k']], fin: { n: T(sg(t) + '\\ \\mathrm{' + unit + '}') },
+      why(v) { const w = Math.log(1 / (1 - fr)) / k; if (Math.abs(v - w) / w < 0.03) return 'Attento: la frazione da usare è quella che <b>resta</b>, non quella che ha reagito.'; } };
+  }
+  const EQ = [[[['N2', 1], ['H2', 3]], [['NH3', 2]]], [[['H2', 1], ['I2', 1]], [['HI', 2]]], [[['PCl5', 1]], [['PCl3', 1], ['Cl2', 1]]], [[['SO2', 2], ['O2', 1]], [['SO3', 2]]], [[['N2O4', 1]], [['NO2', 2]]], [[['CO', 1], ['H2O', 1]], [['CO2', 1], ['H2', 1]]]];
+  function genEq(r) {
+    if (r() < 0.55) {
+      const [re, pr] = r.pick(EQ), c = {}; [...re, ...pr].forEach(([s]) => { c[s] = r.pick([0.05, 0.1, 0.12, 0.2, 0.25, 0.3, 0.4, 0.5, 0.8, 1.2]); });
+      const prod = side => side.reduce((a, [s, k]) => a * Math.pow(c[s], k), 1), K = prod(pr) / prod(re);
+      const fr = side => side.map(([s, k]) => '[' + ch(s) + ']' + (k > 1 ? '^{' + k + '}' : '')).join('');
+      const num = side => side.map(([s, k]) => it(c[s]) + (k > 1 ? '^{' + k + '}' : '')).join('\\cdot ');
+      const eq = re.map(([s, k]) => (k > 1 ? k : '') + ch(s)).join(' + ') + ' \\rightleftharpoons ' + pr.map(([s, k]) => (k > 1 ? k : '') + ch(s)).join(' + ');
+      return { q: 'Per l’equilibrio ' + T(eq) + ' le concentrazioni all’equilibrio sono: ' + T(Object.keys(c).map(s => '[' + ch(s) + '] = ' + it(c[s])).join(',\\ ')) + ' mol/L. Calcola ' + T('K_c') + '.', a: K, tol: tolC, how: HOWN,
+        steps: [['K_c = \\frac{' + fr(pr) + '}{' + fr(re) + '}', 'Prodotti sopra, reagenti sotto, ognuno elevato al suo coefficiente'], ['K_c = \\frac{' + num(pr) + '}{' + num(re) + '} = ' + sg(K), 'Metto le concentrazioni di equilibrio']], fin: { n: T('K_c = ' + sg(K)) },
+        why(v) { if (Math.abs(v * K - 1) < 0.03) return 'Hai capovolto la frazione: i prodotti vanno al numeratore.'; } };
+    }
+    const c0 = r.pick([0.1, 0.2, 0.25, 0.5, 1]), K = r.pick([4, 9, 16, 25, 36, 49, 64]), s = Math.sqrt(K), x = c0 * s / (2 + s), hi = 2 * x;
+    return { q: 'In un recipiente si mettono ' + T('\\mathrm{H_2}') + ' e ' + T('\\mathrm{I_2}') + ', entrambi ' + T(it(c0) + u('M')) + '. Per ' + T('\\mathrm{H_2 + I_2 \\rightleftharpoons 2HI}') + ' vale ' + T('K_c = ' + K) + '. Quanto vale ' + T('[\\mathrm{HI}]') + ' all’equilibrio?', a: hi, tol: tolC, unit: 'mol/L', how: HOWN,
+      steps: [['\\begin{array}{c|ccc} & \\mathrm{H_2} & \\mathrm{I_2} & \\mathrm{HI} \\\\ \\hline \\text{inizio} & ' + it(c0) + ' & ' + it(c0) + ' & 0 \\\\ \\text{variazione} & -x & -x & +2x \\\\ \\text{equilibrio} & ' + it(c0) + ' - x & ' + it(c0) + ' - x & 2x \\end{array}', 'Tabella ICE: per ogni x di H₂ che reagisce si formano 2x di HI'],
+        ['K_c = \\frac{(2x)^{2}}{(' + it(c0) + ' - x)^{2}} = ' + K, 'Metto le concentrazioni di equilibrio nella costante'],
+        ['\\frac{2x}{' + it(c0) + ' - x} = \\sqrt{' + K + '} = ' + s, 'È un quadrato perfetto: faccio la radice di entrambi i lati'],
+        ['x = \\frac{' + s + '\\cdot ' + it(c0) + '}{2 + ' + s + '} = ' + sg(x), 'Risolvo l’equazione di primo grado'],
+        ['[\\mathrm{HI}] = 2x = ' + sg(hi) + u('M'), 'La domanda chiede HI, cioè 2x']], fin: { n: T('[\\mathrm{HI}] = ' + sg(hi) + u('M')) },
+      why(v) { if (Math.abs(v - x) / x < 0.03) return 'Questo è x: la concentrazione di HI è 2x.'; } };
+  }
+  const WA = [['acido acetico', 'CH3COOH', 1.8e-5], ['acido formico', 'HCOOH', 1.8e-4], ['acido fluoridrico', 'HF', 6.8e-4], ['acido benzoico', 'C6H5COOH', 6.3e-5], ['acido ipocloroso', 'HClO', 3.0e-8]];
+  function genPH(r) {
+    const mode = r.pick(['sa', 'sb', 'wa', 'wa', 'wb']), C = r.pick([0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5]);
+    const Ct = sg(C, 2);
+    if (mode === 'sa') { const [nm, f, k] = r.pick([['acido cloridrico', 'HCl', 1], ['acido nitrico', 'HNO3', 1], ['acido perclorico', 'HClO4', 1]]), pH = -Math.log10(C * k);
+      return { q: 'Qual è il pH di una soluzione ' + T(Ct + u('M')) + ' di ' + nm + ' (' + T(ch(f)) + ')?', a: pH, tol: 0, abs: 0.03, how: 'Scrivi il pH con due decimali.',
+        steps: [[null, nm.charAt(0).toUpperCase() + nm.slice(1) + ' è un acido forte: si dissocia tutto, quindi ' + T('[\\mathrm{H^+}] = ' + Ct + u('M'))], ['\\mathrm{pH} = -\\log[\\mathrm{H^+}] = -\\log(' + Ct + ') = ' + it(pH, 2), 'Definizione di pH']], fin: { n: T('\\mathrm{pH} = ' + it(pH, 2)) } }; }
+    if (mode === 'sb') { const [nm, f, k] = r.pick([['idrossido di sodio', 'NaOH', 1], ['idrossido di potassio', 'KOH', 1], ['idrossido di bario', 'Ba(OH)2', 2], ['idrossido di calcio', 'Ca(OH)2', 2]]), OH = C * k, pOH = -Math.log10(OH), pH = 14 - pOH;
+      return { q: 'Qual è il pH di una soluzione ' + T(Ct + u('M')) + ' di ' + nm + ' (' + T(ch(f)) + ')?', a: pH, tol: 0, abs: 0.03, how: 'Scrivi il pH con due decimali.',
+        steps: [['[\\mathrm{OH^-}] = ' + (k > 1 ? k + '\\cdot ' : '') + Ct + ' = ' + sg(OH, 2) + u('M'), 'Base forte, si dissocia tutta' + (k > 1 ? ': ogni unità libera ' + k + ' ioni OH⁻' : '')], ['\\mathrm{pOH} = -\\log(' + sg(OH, 2) + ') = ' + it(pOH, 2), 'Prima il pOH'], ['\\mathrm{pH} = 14 - ' + it(pOH, 2) + ' = ' + it(pH, 2), 'A 25 °C pH + pOH = 14']], fin: { n: T('\\mathrm{pH} = ' + it(pH, 2)) },
+        why(v) { if (Math.abs(v - pOH) < 0.05) return 'Questo è il pOH: il pH è 14 − pOH.'; if (k > 1 && Math.abs(v - (14 + Math.log10(C))) < 0.05) return 'Ogni unità di ' + f + ' libera ' + k + ' ioni OH⁻.'; } }; }
+    if (mode === 'wa') { const [nm, f, Ka] = r.pick(WA), H = Math.sqrt(Ka * C), pH = -Math.log10(H);
+      return { q: 'Qual è il pH di una soluzione ' + T(Ct + u('M')) + ' di ' + nm + ' (' + T('K_a = ' + sg(Ka, 2)) + ')?', a: pH, tol: 0, abs: 0.03, how: 'Scrivi il pH con due decimali.',
+        steps: [[null, 'Acido debole: si dissocia solo in parte. Se ' + T('C/K_a') + ' è grande si può usare l’approssimazione ' + T('[\\mathrm{H^+}] \\approx \\sqrt{K_a C}')], ['[\\mathrm{H^+}] = \\sqrt{' + sg(Ka, 2) + '\\cdot ' + Ct + '} = ' + sg(H) + u('M'), 'Da ' + T('K_a = \\frac{x^{2}}{C - x} \\approx \\frac{x^{2}}{C}')], ['\\mathrm{pH} = -\\log(' + sg(H) + ') = ' + it(pH, 2), 'Definizione di pH']], fin: { n: T('\\mathrm{pH} = ' + it(pH, 2)) },
+        why(v) { if (Math.abs(v + Math.log10(C)) < 0.05) return 'Non è un acido forte: [H⁺] non è uguale alla concentrazione.'; } }; }
+    const Kb = 1.8e-5, OH = Math.sqrt(Kb * C), pOH = -Math.log10(OH), pH = 14 - pOH;
+    return { q: 'Qual è il pH di una soluzione ' + T(Ct + u('M')) + ' di ammoniaca (' + T('K_b = 1{,}8\\cdot 10^{-5}') + ')?', a: pH, tol: 0, abs: 0.03, how: 'Scrivi il pH con due decimali.',
+      steps: [['[\\mathrm{OH^-}] \\approx \\sqrt{K_b C} = \\sqrt{1{,}8\\cdot 10^{-5}\\cdot ' + Ct + '} = ' + sg(OH) + u('M'), 'Base debole: stessa idea dell’acido debole, ma con OH⁻'], ['\\mathrm{pOH} = ' + it(pOH, 2) + ',\\quad \\mathrm{pH} = 14 - ' + it(pOH, 2) + ' = ' + it(pH, 2), 'Dal pOH al pH']], fin: { n: T('\\mathrm{pH} = ' + it(pH, 2)) },
+      why(v) { if (Math.abs(v - pOH) < 0.05) return 'Questo è il pOH: il pH è 14 − pOH.'; } };
+  }
+  const BUF = [['acido acetico / acetato', 'CH3COOH', 'CH3COO^-', 4.74], ['ione ammonio / ammoniaca', 'NH4^+', 'NH3', 9.25], ['diidrogenofosfato / idrogenofosfato', 'H2PO4^-', 'HPO4^2-', 7.21], ['acido formico / formiato', 'HCOOH', 'HCOO^-', 3.74], ['acido carbonico / bicarbonato', 'H2CO3', 'HCO3^-', 6.37]];
+  function genBuf(r) {
+    const [nm, HA, A, pKa] = r.pick(BUF), ca = r.pick([0.05, 0.1, 0.15, 0.2, 0.3, 0.5]), cb = r.pick([0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.25]), pH = pKa + Math.log10(cb / ca);
+    return { q: 'Un tampone contiene ' + T(ch(HA)) + ' ' + T(it(ca) + u('M')) + ' e ' + T(ch(A)) + ' ' + T(it(cb) + u('M')) + ' (' + T('\\mathrm{p}K_a = ' + it(pKa, 2)) + '). Qual è il pH?', a: pH, tol: 0, abs: 0.03, how: 'Scrivi il pH con due decimali.',
+      steps: [['\\mathrm{pH} = \\mathrm{p}K_a + \\log\\frac{[\\text{base}]}{[\\text{acido}]}', 'Equazione di Henderson–Hasselbalch: base coniugata sopra, acido sotto'], ['\\mathrm{pH} = ' + it(pKa, 2) + ' + \\log\\frac{' + it(cb) + '}{' + it(ca) + '} = ' + it(pKa, 2) + (cb / ca >= 1 ? ' + ' : ' - ') + it(Math.abs(Math.log10(cb / ca)), 2) + ' = ' + it(pH, 2), cb === ca ? 'Concentrazioni uguali: il log fa 0 e pH = pKa' : 'Metto i numeri']], fin: { n: T('\\mathrm{pH} = ' + it(pH, 2)) },
+      why(v) { if (Math.abs(v - (pKa - Math.log10(cb / ca))) < 0.03 && cb !== ca) return 'Hai invertito il rapporto: la base coniugata va al numeratore.'; } };
+  }
+  const KSP = [['AgCl', 1, 1, 1.8e-10], ['BaSO4', 1, 1, 1.1e-10], ['AgBr', 1, 1, 5.0e-13], ['CaCO3', 1, 1, 3.4e-9], ['CaF2', 1, 2, 3.9e-11], ['Mg(OH)2', 1, 2, 5.6e-12], ['PbI2', 1, 2, 9.8e-9], ['Ag2CrO4', 2, 1, 1.1e-12], ['Ag2CO3', 2, 1, 8.5e-12]];
+  function genKsp(r) {
+    const [f, a, b, K] = r.pick(KSP), coef = Math.pow(a, a) * Math.pow(b, b), n = a + b, s = Math.pow(K / coef, 1 / n), rev = r() < 0.3;
+    const ions = { AgCl: ['Ag^+', 'Cl^-'], BaSO4: ['Ba^2+', 'SO4^2-'], AgBr: ['Ag^+', 'Br^-'], CaCO3: ['Ca^2+', 'CO3^2-'], CaF2: ['Ca^2+', 'F^-'], 'Mg(OH)2': ['Mg^2+', 'OH^-'], PbI2: ['Pb^2+', 'I^-'], Ag2CrO4: ['Ag^+', 'CrO4^2-'], Ag2CO3: ['Ag^+', 'CO3^2-'] }[f];
+    const diss = ch(f) + ' \\rightleftharpoons ' + (a > 1 ? a : '') + ch(ions[0]) + ' + ' + (b > 1 ? b : '') + ch(ions[1]);
+    const expr = (a > 1 ? '(' + a + 's)^{' + a + '}' : 's') + '\\cdot ' + (b > 1 ? '(' + b + 's)^{' + b + '}' : 's') + ' = ' + (coef > 1 ? coef : '') + 's^{' + n + '}';
+    if (rev) { const s2 = +sg(s, 2).replace('{,}', '.').replace(/ \\cdot 10\^\{(-?\d+)\}/, 'e$1'), K2 = coef * Math.pow(s2, n);
+      return { q: 'La solubilità di ' + T(ch(f)) + ' è ' + T(sg(s2, 2) + u('mol/L')) + '. Calcola ' + T('K_{ps}') + '.', a: K2, tol: tolC, how: HOWN,
+        steps: [[diss, 'Scrivo la dissociazione: per ogni s che si scioglie si formano ' + (a > 1 ? a + 's' : 's') + ' e ' + (b > 1 ? b + 's' : 's') + ' di ioni'], ['K_{ps} = ' + expr, 'Prodotto delle concentrazioni degli ioni, con gli esponenti'], ['K_{ps} = ' + (coef > 1 ? coef + '\\cdot ' : '') + '(' + sg(s2, 2) + ')^{' + n + '} = ' + sg(K2, 2), 'Metto il valore di s']], fin: { n: T('K_{ps} = ' + sg(K2, 2)) },
+        why(v) { if (coef > 1 && Math.abs(v - Math.pow(s2, n)) / Math.pow(s2, n) < 0.03) return 'Hai dimenticato il coefficiente: ' + T('(2s)^{2} = 4s^{2}') + '.'; } }; }
+    return { q: 'Calcola la solubilità molare di ' + T(ch(f)) + ' in acqua, sapendo che ' + T('K_{ps} = ' + sg(K, 2)) + '.', a: s, tol: tolC, unit: 'mol/L', how: HOWN,
+      steps: [[diss, 'Scrivo la dissociazione e chiamo s la solubilità (moli che si sciolgono per litro)'], ['K_{ps} = ' + expr, 'Esprimo le concentrazioni degli ioni in funzione di s'], ['s = ' + (n === 2 ? '\\sqrt{' + (coef > 1 ? '\\frac{K_{ps}}{' + coef + '}' : 'K_{ps}') + '}' : '\\sqrt[3]{\\frac{K_{ps}}{' + coef + '}}') + ' = ' + sg(s) + u('mol/L'), 'Ricavo s']], fin: { n: T('s = ' + sg(s) + u('mol/L')) },
+      why(v) { if (n === 3 && Math.abs(v - Math.sqrt(K)) / Math.sqrt(K) < 0.03) return 'Il sale libera 3 ioni: ' + T('K_{ps} = 4s^{3}') + ', non ' + T('s^{2}') + '.'; } };
+  }
+  const E0 = [['Mg', 2, -2.37], ['Al', 3, -1.66], ['Zn', 2, -0.76], ['Cr', 3, -0.74], ['Fe', 2, -0.44], ['Cd', 2, -0.40], ['Ni', 2, -0.25], ['Sn', 2, -0.14], ['Pb', 2, -0.13], ['Cu', 2, 0.34], ['Ag', 1, 0.80]];
+  function genCell(r) {
+    let a, b; do { a = r.pick(E0); b = r.pick(E0); } while (a[0] === b[0] || Math.abs(a[2] - b[2]) < 0.05);
+    const [an, ca] = a[2] < b[2] ? [a, b] : [b, a], E = ca[2] - an[2], nern = an[1] === ca[1] && r() < 0.5;
+    const half = x => ch(x[0] + '^' + (x[1] > 1 ? x[1] : '') + '+') + '/' + ch(x[0]) + ':\\ ' + (x[2] > 0 ? '+' : '') + it(x[2], 2) + u('V');
+    if (!nern) return { q: 'Si costruisce una pila con le coppie ' + T(half(a)) + ' e ' + T(half(b)) + '. Quanto vale la f.e.m. standard?', a: E, tol: 0, abs: 0.006, unit: 'V', how: 'Scrivi il numero in volt (positivo).',
+      steps: [[null, 'Il catodo (riduzione) è la coppia con ' + T('E^{\\circ}') + ' più alto: ' + T(ch(ca[0])) + '. L’anodo (ossidazione) è ' + T(ch(an[0]))], ['E^{\\circ}_{pila} = E^{\\circ}_{catodo} - E^{\\circ}_{anodo}', 'Catodo meno anodo: così la f.e.m. viene positiva'], ['E^{\\circ}_{pila} = ' + it(ca[2], 2) + ' - (' + it(an[2], 2) + ') = ' + it(E, 2) + u('V'), 'Metto i numeri (i potenziali non si moltiplicano per i coefficienti)']], fin: { n: T(it(E, 2) + u('V')) },
+      why(v) { if (Math.abs(v - (ca[2] + an[2])) < 0.006) return 'Si sottrae: catodo meno anodo.'; if (Math.abs(v + E) < 0.006) return 'La f.e.m. di una pila che funziona è positiva: catodo meno anodo.'; } };
+    const n = ca[1], cA = r.pick([0.01, 0.1, 0.5, 1, 2]), cC = r.pick([0.001, 0.01, 0.1, 0.5, 1].filter(x => x !== cA)), Qv = cA / cC, En = E - 0.0592 / n * Math.log10(Qv);
+    return { q: 'Pila ' + T(ch(an[0]) + '|' + ch(an[0] + '^' + (n > 1 ? n : '') + '+') + '\\,(' + it(cA, 3) + u('M') + ')\\,||\\,' + ch(ca[0] + '^' + (n > 1 ? n : '') + '+') + '\\,(' + it(cC, 3) + u('M') + ')|' + ch(ca[0])) + ' con ' + T('E^{\\circ} = ' + it(E, 2) + u('V')) + '. Quanto vale la f.e.m. a 25 °C?', a: En, tol: 0, abs: 0.006, unit: 'V', how: 'Scrivi il numero in volt.',
+      steps: [['E = E^{\\circ} - \\frac{0{,}0592}{n}\\log Q', 'Equazione di Nernst a 25 °C'], ['Q = \\frac{[' + ch(an[0] + '^' + (n > 1 ? n : '') + '+') + ']}{[' + ch(ca[0] + '^' + (n > 1 ? n : '') + '+') + ']} = \\frac{' + it(cA, 3) + '}{' + it(cC, 3) + '} = ' + sg(Qv) + ',\\quad n = ' + n, 'Q: ione che si forma (anodo) sopra, ione che si consuma (catodo) sotto; n elettroni scambiati'], ['E = ' + it(E, 2) + ' - \\frac{0{,}0592}{' + n + '}\\log(' + sg(Qv) + ') = ' + it(En, 3) + u('V'), 'Metto i numeri']], fin: { n: T(it(En, 3) + u('V')) },
+      why(v) { const w = E + 0.0592 / n * Math.log10(Qv); if (Math.abs(v - w) < 0.006) return 'Hai capovolto Q: sopra va lo ione dell’anodo.'; } };
+  }
+
+  /* ================================================================ LEZIONI */
+  const P1 = 'Atomi ed elettroni', P2 = 'Molecole', P3 = 'Moli e reazioni', S1 = 'Energia', S2 = 'Velocità ed equilibrio', S3 = 'Acidi, basi, sali e pile';
+  L({ id: 'k1', it: 1, blk: P1, topic: 1, topicName: 'Struttura dell’atomo', title: 'Protoni, neutroni ed elettroni', goal: 'leggere un simbolo come ${}^{56}_{26}\\mathrm{Fe}^{3+}$ e contare subito le particelle.', body: [
+    { k: 'p', h: 'Ogni atomo ha un nucleo con protoni (carica +) e neutroni (senza carica), e intorno gli elettroni (carica −). Tre numeri bastano per descriverlo, e stanno tutti nel simbolo.' },
+    { k: 'tab', head: ['Dove', 'Cosa dice'], rows: [['$Z$ in basso a sinistra', 'numero atomico = protoni (decide l’elemento)'], ['$A$ in alto a sinistra', 'numero di massa = protoni + neutroni'], ['carica in alto a destra', 'elettroni persi (+) o presi (−)']] },
+    { k: 'metodo', s: ['Protoni = Z.', 'Neutroni = A − Z.', 'Elettroni = Z − carica: un $2+$ ne ha 2 in meno, un $3-$ ne ha 3 in più.'] },
+    { k: 'idea', t: 'Isotopi', h: 'Isotopi = stesso elemento (stesso Z), diverso numero di neutroni (diverso A). ${}^{12}\\mathrm{C}$ e ${}^{14}\\mathrm{C}$ sono entrambi carbonio.' },
+    { k: 'es', gen: genAtom, seed: 12 },
+    { k: 'trappola', h: 'Il segno della carica inganna: un catione $+$ ha <b>meno</b> elettroni dei protoni, perché gli elettroni sono negativi e ne ha persi.' },
+    { k: 'try', gen: genAtom }
+  ] });
+  L({ id: 'k2', it: 1, blk: P1, topic: 2, topicName: 'Massa atomica e isotopi', title: 'La massa atomica media', goal: 'calcolare la massa atomica di un elemento dagli isotopi, e fare il conto al contrario.', body: [
+    { k: 'p', h: 'La massa atomica che leggi sulla tavola periodica (per esempio 35,45 per il cloro) non è la massa di un atomo: è la media delle masse dei suoi isotopi, pesata con quanto è abbondante ciascuno.' },
+    { k: 'regola', t: 'La formula', h: '$\\bar{M} = m_1 x_1 + m_2 x_2 + \\dots$ dove le $x$ sono le abbondanze come frazioni (75% → 0,75), e la loro somma fa 1.' },
+    { k: 'es', gen: genIso, seed: 3 },
+    { k: 'idea', t: 'Un controllo veloce', h: 'La media sta sempre tra le masse degli isotopi, ed è più vicina a quello più abbondante. Se ti esce fuori, c’è un errore.' },
+    { k: 'es', t: 'Il conto al contrario', gen: r => { let c; for (let t = 0; t < 20; t++) { c = genIso(r); if (/più leggero/.test(c.q)) break; } return c; }, seed: 5 },
+    { k: 'try', gen: genIso }
+  ] });
+  L({ id: 'k3', it: 1, blk: P1, topic: 5, topicName: 'Configurazione elettronica', title: 'La configurazione elettronica', goal: 'scrivere la configurazione di qualunque elemento fino al quinto periodo e contare gli elettroni spaiati.', body: [
+    { k: 'p', h: 'Gli elettroni si sistemano in «stanze» (sottolivelli) sempre più alte di energia. Si riempiono dal basso, come l’acqua in un bicchiere, rispettando quanti ne entrano in ogni stanza.' },
+    { k: 'tab', head: ['Sottolivello', 'Orbitali (caselle)', 'Elettroni al massimo'], rows: [['s', '1', '2'], ['p', '3', '6'], ['d', '5', '10'], ['f', '7', '14']] },
+    { k: 'regola', t: 'L’ordine di riempimento', h: ['$1s \\to 2s \\to 2p \\to 3s \\to 3p \\to 4s \\to 3d \\to 4p \\to 5s \\to 4d \\to 5p \\to 6s$', 'La regola: si riempie prima chi ha $n + l$ più piccolo (s: l = 0, p: 1, d: 2). Per questo $4s$ (4 + 0) viene prima di $3d$ (3 + 2).'] },
+    { k: 'regola', t: 'Pauli e Hund', h: ['Pauli: in una casella al massimo 2 elettroni, con spin opposto (↑↓).', 'Hund: nelle caselle dello stesso sottolivello prima metti un elettrone per casella, tutti con lo stesso spin, poi li accoppi.'] },
+    { k: 'es', gen: genCfg, seed: 9 },
+    { k: 'lav', t: 'Guarda le caselle che si riempiono', h: 'Il ferro (Z = 26): ogni freccia è un elettrone; nota il 4s che si riempie prima del 3d e le frecce da sole nel 3d.', scene: () => LAV.chTools.scene(26, 'ferro', LAV.chTools.config(26), () => ({ say: 'Configurazione: <b>' + LAV.chTools.cfgText(LAV.chTools.config(26)) + '</b>', ops: [] })) },
+    { k: 'trappola', t: 'Le eccezioni da sapere', h: 'Cromo e rame «rubano» un elettrone al 4s per avere il 3d semipieno o pieno: Cr è $[\\mathrm{Ar}]\\,3d^{5}\\,4s^{1}$, Cu è $[\\mathrm{Ar}]\\,3d^{10}\\,4s^{1}$. Lo stesso fanno Mo e Ag nel periodo dopo.' },
+    { k: 'try', gen: genCfg },
+    { k: 'try', t: 'Prova tu: elettroni spaiati', gen: genUnp }
+  ] });
+  L({ id: 'k4', it: 1, blk: P2, topic: 7, topicName: 'Numero di ossidazione', title: 'Il numero di ossidazione', goal: 'trovare il numero di ossidazione di qualunque atomo in un composto o in uno ione.', body: [
+    { k: 'p', h: 'Il numero di ossidazione è una carica «finta»: quella che avrebbe un atomo se tutti i legami fossero ionici. Serve per i nomi dei composti e, soprattutto, per riconoscere le redox.' },
+    { k: 'tab', head: ['Regola', 'Valore'], rows: [['elemento da solo ($\\mathrm{O_2}$, $\\mathrm{Fe}$)', '0'], ['F', 'sempre −1'], ['metalli del 1° gruppo / del 2° gruppo', '+1 / +2'], ['H', '+1 (−1 negli idruri metallici, come NaH)'], ['O', '−2 (−1 nei perossidi come $\\mathrm{H_2O_2}$)'], ['somma di tutti', '0 per una molecola, la carica per uno ione']] },
+    { k: 'metodo', s: ['Scrivi i numeri che conosci con le regole.', 'Chiama x quello che cerchi.', 'Somma tutto (ognuno per quante volte compare) e uguaglia alla carica totale.', 'Risolvi per x.'] },
+    { k: 'es', gen: genNox, seed: 2 },
+    { k: 'trappola', h: 'Negli ioni la somma non fa 0 ma la carica: in $\\mathrm{SO_4^{2-}}$ si ha $x + 4(-2) = -2$, quindi S vale +6.' },
+    { k: 'try', gen: genNox }
+  ] });
+  L({ id: 'k5', it: 1, blk: P2, topic: 12, topicName: 'Geometria molecolare (VSEPR)', title: 'Dalla formula alla forma: VSEPR', goal: 'prevedere la geometria di una molecola contando atomi legati e coppie solitarie.', body: [
+    { k: 'p', h: 'Le coppie di elettroni intorno all’atomo centrale si respingono e si allontanano il più possibile. Contando quante sono, si capisce la forma della molecola.' },
+    { k: 'metodo', t: 'Il metodo veloce', s: ['Prendi gli elettroni di valenza dell’atomo centrale (numero del gruppo; aggiungi la carica negativa, togli quella positiva).', 'Togli quelli usati per i legami: 1 per ogni H o alogeno, 2 per ogni O o S, 3 per un N terminale.', 'Quelli che avanzano, divisi per 2, sono le coppie solitarie E.', 'Atomi legati X + coppie E = domini. La formula $\\mathrm{AX_nE_m}$ dice la forma.'] },
+    { k: 'tab', head: ['Domini', 'X, E', 'Forma'], rows: [['2', '2, 0', 'lineare'], ['3', '3, 0 / 2, 1', 'trigonale planare / piegata'], ['4', '4, 0 / 3, 1 / 2, 2', 'tetraedrica / piramidale trigonale / piegata'], ['5', '5, 0 / 4, 1 / 3, 2 / 2, 3', 'bipiramidale trigonale / a sella / a T / lineare'], ['6', '6, 0 / 5, 1 / 4, 2', 'ottaedrica / piramidale quadrata / planare quadrata']] },
+    { k: 'es', gen: genVs, seed: 4 },
+    { k: 'idea', t: 'Le coppie solitarie non si vedono', h: '$\\mathrm{NH_3}$ ha 4 domini (disposizione tetraedrica) ma una è una coppia solitaria: la molecola, guardando solo gli atomi, è una piramide.' },
+    { k: 'try', gen: genVs }
+  ] });
+  L({ id: 'k6', it: 1, blk: P3, topic: 15, topicName: 'La mole', title: 'La mole: grammi, moli, particelle', goal: 'passare da grammi a moli a numero di particelle, e ritorno.', body: [
+    { k: 'p', h: 'Gli atomi sono troppo piccoli per contarli uno per uno, così i chimici li contano «a pacchi»: una mole è un pacco di $6{,}022 \\cdot 10^{23}$ particelle (il numero di Avogadro). La massa di una mole, in grammi, è la massa molare.' },
+    { k: 'regola', t: 'Le due formule', h: ['$n = \\dfrac{m}{M}$ (moli = grammi diviso massa molare)', '$N = n \\cdot N_A$ (particelle = moli per il numero di Avogadro)'] },
+    { k: 'metodo', t: 'La massa molare', s: ['Leggi la formula: quanti atomi di ogni elemento.', 'Prendi le masse atomiche dalla tavola.', 'Somma, ognuna per il numero di atomi: $M(\\mathrm{H_2O}) = 2 \\cdot 1{,}008 + 16{,}00 = 18{,}02$ g/mol.'] },
+    { k: 'es', gen: genMole, seed: 6 },
+    { k: 'trappola', t: 'Molecole o atomi?', h: 'In una molecola di $\\mathrm{H_2O}$ ci sono 3 atomi. Se la domanda chiede gli atomi di H, moltiplica le moli di acqua per 2.' },
+    { k: 'try', gen: genMole }
+  ] });
+  L({ id: 'k7', it: 1, blk: P3, topic: 16, topicName: 'Composizione percentuale e formula minima', title: 'Percentuali e formula minima', goal: 'calcolare la percentuale di un elemento e ricavare la formula minima dalle percentuali.', body: [
+    { k: 'p', h: 'Composizione percentuale e formula minima sono lo stesso conto letto nei due versi: dalla formula alle percentuali, o dalle percentuali alla formula.' },
+    { k: 'regola', t: 'Percentuale in massa', h: '$\\%\\,X = \\dfrac{\\text{(numero di atomi di X)} \\cdot A_X}{M}\\cdot 100$' },
+    { k: 'try', t: 'Prova tu: la percentuale', gen: genPerc },
+    { k: 'metodo', t: 'Dalle percentuali alla formula minima', s: ['Immagina 100 g: le percentuali diventano grammi.', 'Dividi ogni massa per la massa atomica: ottieni le moli.', 'Dividi tutte le moli per la più piccola.', 'Se non escono interi (1,5 / 1,33 / 2,5…) moltiplica tutto per 2 o per 3.'] },
+    { k: 'es', gen: genEmp, seed: 3 },
+    { k: 'trappola', h: 'Non arrotondare troppo presto: 1,48 diventa 1,5 (quindi moltiplichi per 2), non 1.' },
+    { k: 'try', t: 'Prova tu: la formula minima', gen: genEmp }
+  ] });
+  L({ id: 'k8', it: 1, blk: P3, topic: 17, topicName: 'Bilanciamento delle reazioni', title: 'Bilanciare una reazione', goal: 'trovare i coefficienti che fanno tornare tutti gli atomi.', body: [
+    { k: 'p', h: 'In una reazione gli atomi non si creano e non si distruggono: si rimescolano. Bilanciare vuol dire scegliere i coefficienti davanti alle formule perché ogni elemento sia presente in egual numero a sinistra e a destra.' },
+    { k: 'metodo', s: ['Conta gli atomi di ogni elemento a sinistra e a destra.', 'Comincia dagli elementi che compaiono in una sola sostanza per lato (spesso metalli e C).', 'Poi H, e O per ultimo, perché di solito è dappertutto.', 'Se esce una frazione (per esempio $\\frac{13}{2}\\,\\mathrm{O_2}$) moltiplica tutto per 2.', 'Controllo finale: ricontare tutto.'] },
+    { k: 'trappola', h: 'Puoi cambiare solo i coefficienti, mai gli indici: trasformare $\\mathrm{H_2O}$ in $\\mathrm{H_2O_2}$ cambia sostanza!' },
+    { k: 'es', gen: genBal, seed: 4 },
+    { k: 'try', gen: genBal }
+  ] });
+  L({ id: 'k9', it: 1, blk: P3, topic: 18, topicName: 'Stechiometria', title: 'Reagente limitante e resa', goal: 'capire quale reagente finisce prima e quanto prodotto si ottiene.', body: [
+    { k: 'p', h: 'Come con i panini: se hai 10 fette di pane e 3 fette di formaggio, fai al massimo 3 panini. Il formaggio è il «reagente limitante»: decide quanto prodotto ottieni, il pane avanza.' },
+    { k: 'metodo', s: ['Bilancia la reazione.', 'Trasforma i grammi di ogni reagente in moli.', 'Dividi le moli di ciascun reagente per il suo coefficiente: il più piccolo è il limitante.', 'Dal limitante, con i coefficienti, calcola le moli di prodotto e poi i grammi (resa teorica).'] },
+    { k: 'regola', t: 'Resa percentuale', h: '$\\text{resa} = \\dfrac{\\text{massa ottenuta}}{\\text{massa teorica}} \\cdot 100$' },
+    { k: 'es', gen: genLim, seed: 7 },
+    { k: 'trappola', h: 'Il limitante non è il reagente con meno grammi, e nemmeno quello con meno moli: confronta le moli divise per i coefficienti.' },
+    { k: 'try', gen: genLim }
+  ] });
+  L({ id: 'k10', it: 1, blk: P3, topic: 19, topicName: 'Soluzioni', title: 'Molarità e diluizioni', goal: 'preparare una soluzione e diluirla con i conti giusti.', body: [
+    { k: 'p', h: 'La molarità dice quante moli di soluto ci sono in un litro di soluzione. È l’unità più usata in laboratorio.' },
+    { k: 'regola', t: 'Le formule', h: ['$M = \\dfrac{n}{V}$ con V in litri.', 'Diluizione: $M_1 V_1 = M_2 V_2$, perché aggiungendo acqua le moli di soluto non cambiano.'] },
+    { k: 'es', gen: genSol, seed: 3 },
+    { k: 'es', t: 'Esempio svolto: una diluizione', gen: r => { let c; for (let t = 0; t < 30; t++) { c = genSol(r); if (/M_1 V_1|nuova/.test(JSON.stringify(c.steps) + c.q)) break; } return c; }, seed: 8 },
+    { k: 'trappola', h: 'Il volume nella molarità è in litri: 250 mL = 0,250 L.' },
+    { k: 'try', gen: genSol }
+  ] });
+  L({ id: 'k11', it: 1, blk: P3, topic: 20, topicName: 'I gas', title: 'I gas: PV = nRT', goal: 'usare l’equazione di stato dei gas ideali con le unità giuste.', body: [
+    { k: 'p', h: 'Per un gas ideale pressione, volume, moli e temperatura sono legati da una sola equazione. Conoscendone tre, trovi la quarta.' },
+    { k: 'regola', t: 'L’equazione di stato', h: ['$PV = nRT$ con $R = 0{,}0821\\ \\mathrm{L\\cdot atm/(mol\\cdot K)}$.', 'Con questo R: P in atm, V in litri, T in kelvin.'] },
+    { k: 'tab', head: ['Conversione', 'Come'], rows: [['°C → K', '$T = t + 273{,}15$'], ['mL → L', 'dividi per 1000'], ['mmHg → atm', 'dividi per 760'], ['kPa → atm', 'dividi per 101,3']] },
+    { k: 'es', gen: genGas, seed: 2 },
+    { k: 'trappola', h: 'La temperatura in gradi Celsius nell’equazione è l’errore più comune: a 0 °C verrebbe un volume nullo!' },
+    { k: 'try', gen: genGas }
+  ] });
+
+  L({ id: 'm1', it: 2, blk: S1, topic: 7, topicName: 'Calore e calorimetria', title: 'Calorimetria: q = m c ΔT', goal: 'calcolare il calore scambiato e la temperatura finale di un miscuglio.', body: [
+    { k: 'p', h: 'Per scaldare una sostanza serve calore: tanto più quanto più ce n’è, quanto più è «testarda» (calore specifico c) e quanto più vuoi alzare la temperatura.' },
+    { k: 'regola', t: 'La formula', h: ['$q = m\\,c\\,\\Delta T$', 'Per l’acqua $c = 4{,}184\\ \\mathrm{J/(g\\cdot °C)}$: è alto, per questo l’acqua si scalda lentamente.'] },
+    { k: 'idea', t: 'Mescolare: calore ceduto = calore assorbito', h: 'Se non si disperde niente, il calore perso dal corpo caldo è uguale a quello preso dal corpo freddo. Da qui si ricava la temperatura finale.' },
+    { k: 'es', gen: genCal, seed: 4 },
+    { k: 'try', gen: genCal }
+  ] });
+  L({ id: 'm2', it: 2, blk: S1, topic: 8, topicName: 'Termochimica', title: 'Entalpie di formazione e legge di Hess', goal: 'calcolare il calore di reazione dalle entalpie di formazione.', body: [
+    { k: 'p', h: 'L’entalpia è come un’altitudine: per sapere quanto «scendi» da reagenti a prodotti basta conoscere la quota di partenza e quella di arrivo, non la strada (legge di Hess).' },
+    { k: 'regola', t: 'La formula', h: ['$\\Delta H^{\\circ} = \\sum n\\,\\Delta H^{\\circ}_f(\\text{prodotti}) - \\sum n\\,\\Delta H^{\\circ}_f(\\text{reagenti})$', 'Gli elementi nella loro forma stabile ($\\mathrm{O_2}$, $\\mathrm{H_2}$, C grafite, Fe…) hanno $\\Delta H^{\\circ}_f = 0$.'] },
+    { k: 'es', gen: genHess, seed: 1 },
+    { k: 'trappola', h: 'Attento allo stato fisico: $\\mathrm{H_2O}$ liquida ($-285{,}8$) e gassosa ($-241{,}8$) hanno valori diversi.' },
+    { k: 'try', gen: genHess }
+  ] });
+  L({ id: 'm3', it: 2, blk: S1, topic: 9, topicName: 'Entropia ed energia libera', title: 'Spontaneità: ΔG = ΔH − TΔS', goal: 'decidere se una reazione è spontanea e a che temperatura cambia.', body: [
+    { k: 'p', h: 'Una reazione è spontanea quando $\\Delta G < 0$. Due spinte decidono: liberare calore ($\\Delta H < 0$) e aumentare il disordine ($\\Delta S > 0$). La temperatura decide quanto conta il disordine.' },
+    { k: 'tab', head: ['ΔH', 'ΔS', 'Spontanea'], rows: [['−', '+', 'sempre'], ['+', '−', 'mai'], ['−', '−', 'a bassa temperatura'], ['+', '+', 'ad alta temperatura']] },
+    { k: 'es', gen: genG, seed: 3 },
+    { k: 'trappola', h: 'ΔH è di solito in kJ, ΔS in J/K: prima di fare il conto porta tutto alle stesse unità.' },
+    { k: 'try', gen: genG }
+  ] });
+  L({ id: 'm4', it: 2, blk: S2, topic: 13, topicName: 'Primo ordine', title: 'Cinetica del primo ordine', goal: 'usare la legge integrata e il tempo di dimezzamento.', body: [
+    { k: 'p', h: 'In una reazione del primo ordine la velocità è proporzionale alla concentrazione: più reagente c’è, più in fretta si consuma. Il risultato è un calo esponenziale.' },
+    { k: 'regola', t: 'Le formule', h: ['$[A] = [A]_0\\,e^{-kt}$, cioè $\\ln\\dfrac{[A]_0}{[A]} = kt$', '$t_{1/2} = \\dfrac{\\ln 2}{k} \\approx \\dfrac{0{,}693}{k}$: non dipende dalla concentrazione iniziale.'] },
+    { k: 'idea', t: 'Dimezzamenti', h: 'Dopo un tempo di dimezzamento resta il 50%, dopo due il 25%, dopo tre il 12,5%.' },
+    { k: 'es', gen: genKin, seed: 5 },
+    { k: 'try', gen: genKin }
+  ] });
+  L({ id: 'm5', it: 2, blk: S2, topic: 14, topicName: 'Equilibrio e tabelle ICE', title: 'Equilibrio: Kc e tabella ICE', goal: 'scrivere e calcolare la costante di equilibrio e risolvere una tabella ICE.', body: [
+    { k: 'p', h: 'All’equilibrio la reazione va avanti e indietro alla stessa velocità, e le concentrazioni non cambiano più. La costante $K_c$ le lega tra loro.' },
+    { k: 'regola', t: 'La costante', h: 'Per $a\\,A + b\\,B \\rightleftharpoons c\\,C + d\\,D$: $\\;K_c = \\dfrac{[C]^{c}[D]^{d}}{[A]^{a}[B]^{b}}$ (solidi e liquidi puri non compaiono).' },
+    { k: 'metodo', t: 'La tabella ICE', s: ['Inizio: le concentrazioni di partenza.', 'Variazione: $-x$ per i reagenti, $+x$ per i prodotti, ognuno per il suo coefficiente.', 'Equilibrio: inizio + variazione. Metti tutto in $K_c$ e risolvi per x.'] },
+    { k: 'es', gen: genEq, seed: 6 },
+    { k: 'try', gen: genEq }
+  ] });
+  L({ id: 'm6', it: 2, blk: S3, topic: 16, topicName: 'Acidi e basi: il pH', title: 'Il pH di acidi e basi', goal: 'calcolare il pH di acidi e basi, forti e deboli.', body: [
+    { k: 'p', h: 'Il pH misura quanti ioni $\\mathrm{H^+}$ ci sono, su una scala «compressa» dal logaritmo: $\\mathrm{pH} = -\\log[\\mathrm{H^+}]$. pH 7 è neutro, sotto è acido, sopra è basico.' },
+    { k: 'tab', head: ['Caso', 'Come si calcola'], rows: [['acido forte (HCl, HNO₃)', '$[\\mathrm{H^+}] = C$'], ['base forte (NaOH)', '$[\\mathrm{OH^-}] = C$, poi pH = 14 − pOH'], ['acido debole', '$[\\mathrm{H^+}] \\approx \\sqrt{K_a C}$'], ['base debole', '$[\\mathrm{OH^-}] \\approx \\sqrt{K_b C}$']] },
+    { k: 'es', gen: genPH, seed: 4 },
+    { k: 'trappola', h: '$\\mathrm{Ba(OH)_2}$ e $\\mathrm{Ca(OH)_2}$ liberano due $\\mathrm{OH^-}$ per unità: la concentrazione di $\\mathrm{OH^-}$ è il doppio.' },
+    { k: 'try', gen: genPH }
+  ] });
+  L({ id: 'm7', it: 2, blk: S3, topic: 18, topicName: 'Tamponi e titolazioni', title: 'I tamponi', goal: 'calcolare il pH di un tampone con Henderson–Hasselbalch.', body: [
+    { k: 'p', h: 'Un tampone è una coppia acido debole + la sua base coniugata. Resiste alle variazioni di pH: se aggiungi un acido lo «assorbe» la base, se aggiungi una base la neutralizza l’acido.' },
+    { k: 'regola', t: 'Henderson–Hasselbalch', h: '$\\mathrm{pH} = \\mathrm{p}K_a + \\log\\dfrac{[\\text{base}]}{[\\text{acido}]}$. Con concentrazioni uguali, $\\mathrm{pH} = \\mathrm{p}K_a$.' },
+    { k: 'es', gen: genBuf, seed: 2 },
+    { k: 'try', gen: genBuf }
+  ] });
+  L({ id: 'm8', it: 2, blk: S3, topic: 19, topicName: 'Solubilità e Kps', title: 'Solubilità e Kps', goal: 'passare dal prodotto di solubilità alla solubilità e ritorno.', body: [
+    { k: 'p', h: 'Un sale poco solubile si scioglie solo un pochino. La solubilità s è quante moli se ne sciolgono per litro; $K_{ps}$ è il prodotto delle concentrazioni degli ioni.' },
+    { k: 'tab', head: ['Tipo di sale', 'Esempio', '$K_{ps}$'], rows: [['AB', '$\\mathrm{AgCl}$', '$s^{2}$'], ['AB₂', '$\\mathrm{CaF_2}$', '$s\\cdot(2s)^{2} = 4s^{3}$'], ['A₂B', '$\\mathrm{Ag_2CrO_4}$', '$(2s)^{2}\\cdot s = 4s^{3}$']] },
+    { k: 'es', gen: genKsp, seed: 5 },
+    { k: 'trappola', h: 'Il coefficiente va elevato insieme a s: $(2s)^{2} = 4s^{2}$, non $2s^{2}$.' },
+    { k: 'try', gen: genKsp }
+  ] });
+  L({ id: 'm9', it: 2, blk: S3, topic: 20, topicName: 'Elettrochimica', title: 'Pile ed equazione di Nernst', goal: 'calcolare la f.e.m. di una pila, standard e non.', body: [
+    { k: 'p', h: 'In una pila la reazione redox fa passare elettroni in un filo. Al catodo avviene la riduzione, all’anodo l’ossidazione. Chi ha il potenziale di riduzione più alto «vince» e fa da catodo.' },
+    { k: 'regola', t: 'Le formule', h: ['$E^{\\circ}_{pila} = E^{\\circ}_{catodo} - E^{\\circ}_{anodo}$ (positiva per una pila che funziona).', 'Nernst a 25 °C: $E = E^{\\circ} - \\dfrac{0{,}0592}{n}\\log Q$.'] },
+    { k: 'es', gen: genCell, seed: 3 },
+    { k: 'trappola', h: 'I potenziali standard non si moltiplicano per i coefficienti stechiometrici, anche se la semireazione va moltiplicata per bilanciare gli elettroni.' },
+    { k: 'try', gen: genCell }
+  ] });
+
+  IMP.chGen = { genAtom, genIso, genCfg, genUnp, genNox, genVs, genMole, genPerc, genEmp, genBal, genLim, genSol, genGas, genCal, genHess, genG, genKin, genEq, genPH, genBuf, genKsp, genCell, parseF, molar, balance, readCfg, vsepr };
+})();
+IMP.start();
+
+</script>
+<script>
 /* ===== ByBle PoliTo: collegamento di una materia con la home
    - ricorda l'ultima visita
    - #vai=tab-esame,...   clicca in sequenza pulsanti della materia (scorciatoie della home)
    - #es=parte.k.i         apre un esercizio preciso con la soluzione (ricerca e fotocamera)
-   - #tr=id                apre una traccia d'esame */
+   - #tr=id                apre una traccia d'esame
+   - #imp=a3               apre una lezione di Impara (Analisi, Chimica) */
 (function () {
   var ID = 'chimica';
   try { var b = JSON.parse(localStorage.getItem('byble') || '{}'); b.visits = b.visits || {}; b.visits[ID] = Date.now(); b.last = { s: ID, t: Date.now() }; localStorage.setItem('byble', JSON.stringify(b)); } catch (e) {}
@@ -3289,6 +4467,19 @@ const LAV = (() => {
       if (!eval('DB').learn) return;
       eval('go')(isEx ? { v: 'lab', id: lid, from: 'impara' } : { v: 'lesson', id: lid });
     });
+    return;
+  }
+  if ((m = /^#imp(?:=([a-z]\d+))?$/.exec(h))) {
+    clear();
+    var lid = m[1];
+    var open = function () { eval('go')(lid ? { v: 'imp', l: lid } : { v: 'imp' }); };
+    if (ID === 'chimica') {
+      when(function () { return has('selectIt') && has('IMP') && document.querySelector('.itcard'); }, function () {
+        var L = lid && eval('IMP').list().filter(function (l) { return l.id === lid; })[0];
+        var want = L ? L.it : (+(localStorage.getItem('chimica-itinere') || 0) || 1);
+        Promise.resolve(eval('selectIt')(want)).then(function () { when(function () { return !busy() && has('DB'); }, open); });
+      });
+    } else when(function () { return has('IMP') && has('DB') && !busy(); }, open);
     return;
   }
   if ((m = /^#tr=([A-Za-z0-9_-]+)$/.exec(h))) {

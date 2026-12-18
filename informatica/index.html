@@ -1603,6 +1603,8 @@ p, li, .lead, small { text-wrap: pretty; }
 .tool:hover { background: var(--hover) !important; }
 .tool .ti { background: transparent !important; border: 1px solid var(--line) !important; border-radius: var(--r-m) !important; }
 .tool.wide .ti { color: var(--s-informatica); border-color: color-mix(in srgb, var(--s-informatica) 40%, var(--line)) !important; }
+.tool.wide[data-s="analisi"] .ti { color: var(--s-analisi); border-color: color-mix(in srgb, var(--s-analisi) 40%, var(--line)) !important; }
+.tool.wide[data-s="chimica"] .ti { color: var(--s-chimica); border-color: color-mix(in srgb, var(--s-chimica) 40%, var(--line)) !important; }
 .sec-h h2 { font-size: 1.3rem !important; }
 .ex-list { gap: 0 !important; border-top: 1px solid var(--line); }
 .ex { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; padding: 14px 2px 16px !important; }
@@ -1640,8 +1642,8 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
   --lv-paper: #16181d; --lv-grid: rgba(150, 175, 230, .075); --lv-ink: #ebe8df; --lv-dim: #8d93a1; --lv-acc: #7fb0ff; --lv-red: #ff8a73; --lv-ok: #5fd39a;
   --lv-mark: rgba(255, 205, 40, .2); --lv-markb: rgba(127, 176, 255, .16); --lv-ctl: #ebe8df; --lv-line: rgba(235, 232, 223, .12);
 }
-:root[data-subj="analisi"] { --lv-acc: #0f7a5c; } :root[data-subj="analisi"][data-theme="dark"] { --lv-acc: #4fd1a5; }
-:root[data-subj="chimica"] { --lv-acc: #b4531a; } :root[data-subj="chimica"][data-theme="dark"] { --lv-acc: #f0a35e; }
+:root[data-subj="analisi"] { --lv-acc: #0a6b4f; } :root[data-subj="analisi"][data-theme="dark"] { --lv-acc: #4fd1a5; }
+:root[data-subj="chimica"] { --lv-acc: #9a4310; } :root[data-subj="chimica"][data-theme="dark"] { --lv-acc: #f0a35e; }
 .lav { display: grid; gap: 0; border: 1px solid var(--lv-line); border-radius: 12px; overflow: hidden; background: var(--lv-paper); outline: none; }
 .lav:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--lv-acc) 45%, transparent); }
 .lav-stage { background: var(--lv-paper); }
@@ -1715,6 +1717,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .lav-say .katex { font-size: 1.02em; }
 .lav rect.lv-orb { fill: none; stroke: var(--lv-ink); stroke-width: 1.2; opacity: .75; }
 .lav .lv-el .lv-stroke, .lav .lv-el .lv-head { stroke-width: 1.8; }
+
 
 </style>
 </head>
@@ -4951,7 +4954,8 @@ const LAV = (() => {
    - ricorda l'ultima visita
    - #vai=tab-esame,...   clicca in sequenza pulsanti della materia (scorciatoie della home)
    - #es=parte.k.i         apre un esercizio preciso con la soluzione (ricerca e fotocamera)
-   - #tr=id                apre una traccia d'esame */
+   - #tr=id                apre una traccia d'esame
+   - #imp=a3               apre una lezione di Impara (Analisi, Chimica) */
 (function () {
   var ID = 'informatica';
   try { var b = JSON.parse(localStorage.getItem('byble') || '{}'); b.visits = b.visits || {}; b.visits[ID] = Date.now(); b.last = { s: ID, t: Date.now() }; localStorage.setItem('byble', JSON.stringify(b)); } catch (e) {}
@@ -5027,6 +5031,19 @@ const LAV = (() => {
       if (!eval('DB').learn) return;
       eval('go')(isEx ? { v: 'lab', id: lid, from: 'impara' } : { v: 'lesson', id: lid });
     });
+    return;
+  }
+  if ((m = /^#imp(?:=([a-z]\d+))?$/.exec(h))) {
+    clear();
+    var lid = m[1];
+    var open = function () { eval('go')(lid ? { v: 'imp', l: lid } : { v: 'imp' }); };
+    if (ID === 'chimica') {
+      when(function () { return has('selectIt') && has('IMP') && document.querySelector('.itcard'); }, function () {
+        var L = lid && eval('IMP').list().filter(function (l) { return l.id === lid; })[0];
+        var want = L ? L.it : (+(localStorage.getItem('chimica-itinere') || 0) || 1);
+        Promise.resolve(eval('selectIt')(want)).then(function () { when(function () { return !busy() && has('DB'); }, open); });
+      });
+    } else when(function () { return has('IMP') && has('DB') && !busy(); }, open);
     return;
   }
   if ((m = /^#tr=([A-Za-z0-9_-]+)$/.exec(h))) {
