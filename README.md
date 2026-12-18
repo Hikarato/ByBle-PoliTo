@@ -10,6 +10,8 @@ App web (PWA, funziona anche offline) che riunisce gli eserciziari del primo ann
 
 **Megaquiz.** Per ogni materia c'è una prova lunga da 30 domande, pesata sugli argomenti che escono davvero agli esami: per Analisi le domande del prof e 28 tracce vere, per Chimica le domande delle prove passate, per Informatica la teoria d'esame e le 27 tracce. Alla fine mostra le lacune in ordine di importanza e, da lì in poi, la sessione di Oggi ci lavora sopra.
 
+**Impara a programmare (Informatica).** 14 lezioni di Python che seguono le dispense del corso, dal primo `print` alla traccia d'esame completa: spiegazioni passo passo con 71 esempi da eseguire e modificare direttamente nella pagina, e 58 esercizi nel laboratorio. La Verifica prova ogni programma su più casi (192 in tutto, compresi i casi limite: liste vuote, pareggi, bordi della griglia, file mancanti) e mostra il primo caso che non torna con i dati usati. Ogni esercizio ha indizi progressivi e la soluzione spiegata.
+
 **Le materie.**
 - **Analisi 1**: 20 argomenti con 10.000 esercizi e 100 tracce dello scritto.
 - **Chimica**: primo e secondo itinere, livello base e avanzato, simulazioni del test.

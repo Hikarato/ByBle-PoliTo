@@ -1,5 +1,5 @@
 /* ByBle PoliTo: ogni parte ha la sua cache; una materia si salva la prima volta che la apri */
-const V = {"analisi": "byble-analisi-f4683dd9", "chimica": "byble-chimica-4b5e7ae0", "informatica": "byble-informatica-44fb7e1c", "pdfjs": "byble-pdfjs-4463aee3", "py": "byble-python-0.29.5", "ocr": "byble-ocr-7.0.0", "data": "byble-data-584b62ae", "core": "byble-core-526afde1"};
+const V = {"analisi": "byble-analisi-ef04976f", "chimica": "byble-chimica-ba0642d2", "informatica": "byble-informatica-0bf216ac", "pdfjs": "byble-pdfjs-4463aee3", "py": "byble-python-0.29.5", "ocr": "byble-ocr-7.0.0", "data": "byble-data-87d29566", "core": "byble-core-8d37dc28"};
 const CORE = ['./', 'manifest.webmanifest', 'favicon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 const BASE = new URL('./', self.location).href;
 function norm(url) { const u = new URL(url); u.search = ''; u.hash = ''; if (u.pathname.endsWith('/index.html')) u.pathname = u.pathname.slice(0, -10); return u.href; }

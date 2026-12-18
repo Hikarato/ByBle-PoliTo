@@ -1111,6 +1111,12 @@ h2 { font-size: 1.2rem; }
 .byb-home .bl { color: var(--ink); }
 @media (max-width: 760px) { .byb-home .bl { display: none; } .byb-home { padding-right: 4px; } .byb-home .bm { margin-right: 0; } }
 
+/* Impara (Informatica) */
+.lc-bar .lc-run { color: var(--ink) !important; font-weight: 600 !important; }
+.lc-bar .lc-run svg { color: var(--ok); }
+.impara .lnext { background: var(--surface) !important; }
+.impara .lnn { color: var(--accent-ink) !important; }
+
 </style>
 </head>
 <body>
@@ -2601,6 +2607,15 @@ function readJSON(id, url) {
         eval('go')(ID === 'analisi' ? { v: 'topic', k: kk, i: i0, shown: false, sel: null, val: '', hist: [] } : { v: 'topic', k: kk, i: i0, shown: false, sel: null, inp: '', hist: [] });
       });
     }
+    return;
+  }
+  if ((m = /^#lez=(L\d+)$/.exec(h)) || (m = /^#lx=(L\d+-\d+)$/.exec(h))) {
+    clear();
+    var lid = m[1], isEx = /-/.test(lid);
+    when(function () { return has('DB') && !busy() && has('renderLesson'); }, function () {
+      if (!eval('DB').learn) return;
+      eval('go')(isEx ? { v: 'lab', id: lid, from: 'impara' } : { v: 'lesson', id: lid });
+    });
     return;
   }
   if ((m = /^#tr=([A-Za-z0-9_-]+)$/.exec(h))) {
