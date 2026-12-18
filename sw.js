@@ -1,12 +1,12 @@
-/* ByBle PoliTo: la home e ogni materia hanno la propria cache; una materia si salva la prima volta che la apri */
-const V = {"analisi": "byble-analisi-a9121f7a", "chimica": "byble-chimica-7d9bec7d", "informatica": "byble-informatica-11fd8707", "py": "byble-python-0.29.5", "core": "byble-core-fadff4ee"};
+/* ByBle PoliTo: ogni parte ha la sua cache; una materia si salva la prima volta che la apri */
+const V = {"analisi": "byble-analisi-93591084", "chimica": "byble-chimica-db20feee", "informatica": "byble-informatica-5d8fd13c", "pdfjs": "byble-pdfjs-4463aee3", "py": "byble-python-0.29.5", "ocr": "byble-ocr-7.0.0", "data": "byble-data-584b62ae", "core": "byble-core-6db964ff"};
 const CORE = ['./', 'manifest.webmanifest', 'favicon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 const BASE = new URL('./', self.location).href;
 function norm(url) { const u = new URL(url); u.search = ''; u.hash = ''; if (u.pathname.endsWith('/index.html')) u.pathname = u.pathname.slice(0, -10); return u.href; }
 function bucket(href) {
   const rel = href.slice(BASE.length);
   if (rel.startsWith('informatica/py/')) return V.py;
-  for (const s of ['analisi', 'chimica', 'informatica']) if (rel === s + '/' || rel.startsWith(s + '/')) return V[s];
+  for (const s of ['analisi', 'chimica', 'informatica', 'ocr', 'pdfjs', 'data']) if (rel.startsWith(s + '/')) return V[s];
   return V.core;
 }
 self.addEventListener('install', e => {

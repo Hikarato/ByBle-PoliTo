@@ -1,13 +1,13 @@
 {
   "name": "ByBle PoliTo",
   "short_name": "ByBle",
-  "description": "Analisi 1, Chimica e Informatica del Politecnico di Torino in un'unica app: esercizi svolti passo passo, tracce d'esame, simulazioni e progressi in stile videogioco",
+  "description": "Analisi 1, Chimica e Informatica del Politecnico di Torino in un'unica app",
   "lang": "it",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#07060f",
-  "theme_color": "#07060f",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
   "icons": [
     {
       "src": "icon-192.png",
@@ -27,6 +27,14 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "Interrogami",
+      "url": "./#interrogami"
+    },
+    {
+      "name": "Inquadra un esercizio",
+      "url": "./#inquadra"
+    },
     {
       "name": "Analisi 1",
       "url": "analisi/"

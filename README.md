@@ -1,13 +1,18 @@
 # ByBle PoliTo
 
-App web (PWA, funziona anche offline) che riunisce in un posto solo gli eserciziari del primo anno al Politecnico di Torino.
+App web (PWA, funziona anche offline) che riunisce gli eserciziari del primo anno al Politecnico di Torino: Analisi 1, Chimica e Informatica.
 
-- **Analisi 1**: 20 argomenti con 10.000 esercizi, 100 tracce dello scritto e le pagine della Bibbia di Analisi, con soluzioni passo passo.
-- **Chimica**: primo e secondo itinere, ciascuno con 20 argomenti, livello base e avanzato, 300 simulazioni del test da 25 minuti e la teoria.
-- **Informatica (14BHD)**: teoria con quasi 1.900 esercizi, 27 tracce d'esame risolte, un laboratorio dove i programmi girano con il vero Python 3 nel browser e simulazioni d'esame come in CrownLabs.
+**Oggi.** Ogni giorno ByBle prepara una sessione mista sulle tre materie. Ripropone gli errori dopo 1, 3, 7 e 16 giorni, finché non li hai fissati, e insiste sugli argomenti più deboli. Con le date degli esami dà più spazio alla materia che si avvicina. Per ogni esame mostra quanto sei pronto (copertura degli argomenti per risposte giuste) e l'argomento su cui conviene lavorare.
 
-La home è un sistema solare: le tre materie sono pianeti in orbita attorno alla B. Ogni materia conserva i suoi livelli, trofei e statistiche. Il livello ByBle somma l'esperienza di tutte e tre e tiene una sola serie di giorni. Dalla pagina Progressi puoi anche salvare tutto per l'uso senza rete ed esportare i progressi su un altro dispositivo.
+**Interrogami.** La sessione si può fare a voce. ByBle legge la domanda, formule comprese («limite per x che tende a 0 di seno di x, fratto x»), e capisce la risposta detta a voce («la bi», «meno due terzi», «uno zero uno»). Poi dice se è giusta e legge la spiegazione. Funziona anche con i comandi «ripeti», «salta», «spiegami» e «basta».
+
+**Inquadra.** Fotografi un esercizio stampato e il testo viene letto direttamente sul telefono (Tesseract, senza inviare la foto a nessuno). L'esercizio viene poi ritrovato tra i 46.000 delle tre materie e si apre con la soluzione passo passo.
+
+**Le materie.**
+- **Analisi 1**: 20 argomenti con 10.000 esercizi e 100 tracce dello scritto.
+- **Chimica**: primo e secondo itinere, livello base e avanzato, simulazioni del test.
+- **Informatica**: teoria, 27 tracce d'esame e un laboratorio con il vero Python 3 nel browser.
+
+Ogni materia conserva i suoi livelli, trofei e statistiche. Il livello ByBle li somma.
 
 Si usa da qui: https://hikarato.github.io/ByBle-PoliTo/
-
-I vecchi indirizzi (Analisi-Polito, Chimica-Polito, Informatica-Polito) portano qui, insieme ai progressi.
