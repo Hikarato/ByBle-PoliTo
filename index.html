@@ -958,7 +958,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 <div id="layer"></div>
 <script>
 const VERSION = "1.0";
-const CACHES = {"analisi": "byble-analisi-a9121f7a", "chimica": "byble-chimica-7d9bec7d", "informatica": "byble-informatica-11fd8707", "py": "byble-python-0.29.5", "core": "byble-core-4c85fa3e"};
+const CACHES = {"analisi": "byble-analisi-a9121f7a", "chimica": "byble-chimica-7d9bec7d", "informatica": "byble-informatica-11fd8707", "py": "byble-python-0.29.5", "core": "byble-core-fadff4ee"};
 const PYFILES = ["pyodide-lock.json", "pyodide.asm.js", "pyodide.asm.wasm", "pyodide.js", "python_stdlib.zip"];
 /* ===== Livello di gioco comune alle app: XP, livelli, stelle, serie di giorni, trofei, effetti, mappa ===== */
 function makeGame(cfg) {
@@ -1789,8 +1789,8 @@ function renderHome() {
 function cacheKey(u) { const x = new URL(u, location.href); x.search = ''; x.hash = ''; if (x.pathname.endsWith('/index.html')) x.pathname = x.pathname.slice(0, -10); return x.href; }
 async function isCached(id) {
   if (!window.caches) return false;
-  try { const c = await caches.open(CACHES[id]); if (!(await c.match(cacheKey(id + '/')))) return false;
-    if (id === 'informatica') { const p = await caches.open(CACHES.py); for (const f of PYFILES) if (!(await p.match(cacheKey('informatica/py/' + f)))) return false; }
+  try { if (!(await caches.has(CACHES[id]))) return false; const c = await caches.open(CACHES[id]); if (!(await c.match(cacheKey(id + '/')))) return false;
+    if (id === 'informatica') { if (!(await caches.has(CACHES.py))) return false; const p = await caches.open(CACHES.py); for (const f of PYFILES) if (!(await p.match(cacheKey('informatica/py/' + f)))) return false; }
     return true; } catch (x) { return false; }
 }
 async function markOffline() {
