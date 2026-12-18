@@ -12,6 +12,12 @@ App web (PWA, funziona anche offline) che riunisce gli eserciziari del primo ann
 
 **Impara a programmare (Informatica).** 14 lezioni di Python che seguono le dispense del corso, dal primo `print` alla traccia d'esame completa: spiegazioni passo passo con 71 esempi da eseguire e modificare direttamente nella pagina, e 58 esercizi nel laboratorio. La Verifica prova ogni programma su più casi (192 in tutto, compresi i casi limite: liste vuote, pareggi, bordi della griglia, file mancanti) e mostra il primo caso che non torna con i dati usati. Ogni esercizio ha indizi progressivi e la soluzione spiegata.
 
+**Soluzioni animate.** In molti esercizi, dopo la soluzione, c'è «Guarda la soluzione animata»: una lavagna a quadretti che rifà il conto un passaggio alla volta. Informatica: conversioni di base con le divisioni successive, gruppi di bit, complemento a 2 con inversione e +1, somme in colonna con i riporti e il controllo dell'overflow (circa 800 esercizi). Analisi: polinomi di Taylor che si avvicinano alla funzione, limiti guardati da vicino con un punto che scivola, secanti che diventano la tangente (circa 1.300 esercizi). Chimica: orbitali che si riempiono secondo Aufbau, Pauli e Hund (circa 170 esercizi). Ogni animazione rifà il calcolo e compare solo se coincide con la risposta dell'esercizio.
+
+**Passo passo (Informatica).** Negli esempi delle lezioni, nel laboratorio e nelle soluzioni delle tracce, «Passo passo» esegue il programma con Python vero una riga alla volta: si vede la riga che sta per essere eseguita, le variabili con le liste e i dizionari disegnati, e l'output che cresce.
+
+**Grafica «quaderno».** Carta calda e inchiostro, titoli in Newsreader, un colore-inchiostro per materia; contrasti verificati con axe-core (WCAG 2.2 AA) in tema chiaro e scuro.
+
 **Le materie.**
 - **Analisi 1**: 20 argomenti con 10.000 esercizi e 100 tracce dello scritto.
 - **Chimica**: primo e secondo itinere, livello base e avanzato, simulazioni del test.
