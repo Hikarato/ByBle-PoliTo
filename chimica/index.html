@@ -5162,7 +5162,7 @@ const T270 = (() => {
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const topicName = (it, k) => (D.topics[(SID === 'chimica' ? it + ':' : '') + k] || 'argomento ' + k);
   const SLOTS = !!F.slots, slotName = n => (F.slotNames && F.slotNames[n]) || ('Domanda ' + n);
-  const kickName = q => SLOTS ? 'Domanda ' + q.it + ' · ' + slotName(q.it) : topicName(q.it, q.k);
+  const kickName = q => SLOTS ? (q.it > F.n ? 'Extra · ' + typeName(q.g) : 'Domanda ' + q.it + ' · ' + slotName(q.it)) : topicName(q.it, q.k);
 
   /* ---------------------------------------------------------------- progressi */
   function st() { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.q = s.q || {}; s.g = s.g || {}; s.sims = s.sims || []; return s; } catch (e) { return { q: {}, g: {}, sims: [] }; } }
@@ -5278,7 +5278,7 @@ const T270 = (() => {
     h += '<section class="t2-sec"><h2>Allenamento</h2><p class="muted">Una domanda alla volta, con la risposta e la spiegazione subito. Dopo ogni domanda puoi chiederne una «gemella»: stesso tipo, dati diversi.</p><div class="t2-row">' +
       '<button class="btn primary" data-pr="mix">Misto</button><button class="btn" data-pr="real">Solo domande vere</button><button class="btn" data-pr="gem">Solo gemelle</button></div>' +
       (SID === 'chimica' ? '<div class="tabs t2-it" role="group" aria-label="Programma"><button data-f="0" aria-pressed="true">Tutto</button><button data-f="1" aria-pressed="false">1° itinere</button><button data-f="2" aria-pressed="false">2° itinere</button></div>' : '') +
-      (SLOTS ? '<label class="t2-sel"><span>Su quale domanda</span><select data-fs><option value="0">Tutte e ' + F.n + '</option>' + Array.from({ length: F.n }, (_, j) => '<option value="' + (j + 1) + '">Domanda ' + (j + 1) + ' · ' + esc(slotName(j + 1)) + '</option>').join('') + '</select></label>' : '') + '</section>';
+      (SLOTS ? '<label class="t2-sel"><span>Su quale domanda</span><select data-fs><option value="0">Tutte e ' + F.n + '</option>' + Array.from({ length: F.n }, (_, j) => '<option value="' + (j + 1) + '">Domanda ' + (j + 1) + ' · ' + esc(slotName(j + 1)) + '</option>').join('') + (F.slotNames && F.slotNames[99] ? '<option value="99">Extra · ' + esc(F.slotNames[99]) + '</option>' : '') + '</select></label>' : '') + '</section>';
     h += '<section class="t2-sec"><h2>Le domande vere</h2><p class="muted">' + REAL.length + ' domande trascritte dalle foto del test (i doppioni sono uniti). Viste: ' + seen.length + ', indovinate almeno una volta: ' + right.length + '.</p><button class="btn" data-list>Sfoglia per ' + (SLOTS ? 'domanda' : 'argomento') + '</button></section>';
     if (s.sims.length) {
       const last = s.sims.slice(-8);
