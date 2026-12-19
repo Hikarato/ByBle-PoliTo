@@ -1504,6 +1504,9 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .t270 .lblk small { font-family: var(--font-body); font-weight: 400; color: var(--muted); font-size: .8rem; margin-left: 6px; }
 @media (max-width: 520px) { .t2-o { grid-template-columns: 18px 30px minmax(0, 1fr); padding: 8px 6px; } .t2-stem { padding: 12px 12px 4px; } .t2-rb { padding-left: 8px; } }
 @media (prefers-reduced-motion: reduce) { .t2-banner, .t2-o { transition: none; } }
+.t270 .t2-sel { display: grid; gap: 6px; margin-top: 12px; max-width: 420px; }
+.t270 .t2-sel span { color: var(--muted); font-size: .86rem; }
+.t270 .t2-sel select { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 0 12px; font: inherit; }
 
 </style>
 </head>
@@ -5158,6 +5161,8 @@ const T270 = (() => {
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const topicName = (it, k) => (D.topics[(SID === 'chimica' ? it + ':' : '') + k] || 'argomento ' + k);
+  const SLOTS = !!F.slots, slotName = n => (F.slotNames && F.slotNames[n]) || ('Domanda ' + n);
+  const kickName = q => SLOTS ? 'Domanda ' + q.it + ' · ' + slotName(q.it) : topicName(q.it, q.k);
 
   /* ---------------------------------------------------------------- progressi */
   function st() { try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.q = s.q || {}; s.g = s.g || {}; s.sims = s.sims || []; return s; } catch (e) { return { q: {}, g: {}, sims: [] }; } }
@@ -5182,6 +5187,8 @@ const T270 = (() => {
     const nums = q.nums || [];
     const cands = TWIN.filter(t => t.id !== q.id && (t.nums || []).some(n => nums.includes(n)));
     if (cands.length) return pick(cands);
+    const sameG = q.g && q.g !== 'conc' ? TWIN.concat(REAL).filter(t => t.id !== q.id && t.g === q.g) : [];
+    if (sameG.length) return pick(sameG);
     const same = TWIN.concat(REAL).filter(t => t.id !== q.id && t.k === q.k && t.it === q.it);
     return same.length ? pick(same) : null;
   }
@@ -5195,7 +5202,21 @@ const T270 = (() => {
     if (types.length) { for (let t = 0; t < 8; t++) { const x = gem(pick(types)); if (x) return x; } }
     return pick(realP.length ? realP : REAL);
   }
+  function buildSlots() {
+    const s = st(), out = [], g = GEN();
+    for (let n = 1; n <= F.n; n++) {
+      const reals = shuffle(REAL.filter(q => q.it === n)).sort((a, b) => (s.q[a.id] ? 1 : 0) - (s.q[b.id] ? 1 : 0));
+      const types = g ? shuffle(g.list().filter(t => g.G[t].it === n)) : [];
+      let q = null;
+      if (reals.length && (!types.length || Math.random() < 0.4)) q = reals[0];
+      for (let t = 0; !q && t < types.length * 2; t++) q = gem(types[t % types.length]);
+      if (!q) { const tw = TWIN.filter(x => x.it === n); q = tw.length ? pick(tw) : reals[0] || pick(REAL); }
+      out.push(q);
+    }
+    return out;
+  }
   function buildSim(it) {
+    if (SLOTS) return buildSlots();
     const o = { it }, N = F.n, nReal = Math.round(N * 0.4), s = st();
     const realP = shuffle(REAL.filter(q => inPool(q, o))).sort((a, b) => (s.q[a.id] ? 1 : 0) - (s.q[b.id] ? 1 : 0));
     const out = realP.slice(0, nReal);
@@ -5239,7 +5260,7 @@ const T270 = (() => {
     if (mainEl.querySelector('.t2-banner')) return;
     const s = st(), done = Object.keys(s.q).length, last = s.sims[s.sims.length - 1];
     const h = '<button class="t2-banner" type="button"><span class="t2-bk">Test 270 · le domande vere</span><b>' + REAL.length + ' domande uscite davvero e gemelle senza fine</b><small>' +
-      (last ? 'Ultima simulazione: ' + fmtScore(last.p) + ' su ' + F.max + (last.p >= F.pass ? ' (superata)' : '') + ' · ' : '') + (done ? done + ' domande vere già viste' : 'Simulazione in ' + F.min + ' minuti, allenamento con spiegazioni') + '</small><span class="t2-go" aria-hidden="true">→</span></button>';
+      (last ? 'Ultima simulazione: ' + fmtScore(last.p) + ' su ' + F.max + (F.pass != null && last.p >= F.pass ? ' (superata)' : '') + ' · ' : '') + (done ? done + ' domande vere già viste' : 'Simulazione in ' + F.min + ' minuti, allenamento con spiegazioni') + '</small><span class="t2-go" aria-hidden="true">→</span></button>';
     const host = mainEl.querySelector('.narrow, .wrap, section') || mainEl;
     host.insertAdjacentHTML('afterbegin', h);
     mainEl.querySelector('.t2-banner').onclick = () => go({ v: 't270' });
@@ -5256,16 +5277,18 @@ const T270 = (() => {
     h += '<section class="t2-sec"><h2>Simulazione d’esame</h2><p class="muted">' + esc(F.simTxt) + '</p><div class="t2-row">' + its.map(([v, l]) => '<button class="btn ' + (v === its[0][0] ? 'primary' : '') + '" data-sim="' + v + '">' + l + '</button>').join('') + '</div></section>';
     h += '<section class="t2-sec"><h2>Allenamento</h2><p class="muted">Una domanda alla volta, con la risposta e la spiegazione subito. Dopo ogni domanda puoi chiederne una «gemella»: stesso tipo, dati diversi.</p><div class="t2-row">' +
       '<button class="btn primary" data-pr="mix">Misto</button><button class="btn" data-pr="real">Solo domande vere</button><button class="btn" data-pr="gem">Solo gemelle</button></div>' +
-      (SID === 'chimica' ? '<div class="tabs t2-it" role="group" aria-label="Programma"><button data-f="0" aria-pressed="true">Tutto</button><button data-f="1" aria-pressed="false">1° itinere</button><button data-f="2" aria-pressed="false">2° itinere</button></div>' : '') + '</section>';
-    h += '<section class="t2-sec"><h2>Le domande vere</h2><p class="muted">' + REAL.length + ' domande trascritte dalle foto del test (i doppioni sono uniti). Viste: ' + seen.length + ', indovinate almeno una volta: ' + right.length + '.</p><button class="btn" data-list>Sfoglia per argomento</button></section>';
+      (SID === 'chimica' ? '<div class="tabs t2-it" role="group" aria-label="Programma"><button data-f="0" aria-pressed="true">Tutto</button><button data-f="1" aria-pressed="false">1° itinere</button><button data-f="2" aria-pressed="false">2° itinere</button></div>' : '') +
+      (SLOTS ? '<label class="t2-sel"><span>Su quale domanda</span><select data-fs><option value="0">Tutte e ' + F.n + '</option>' + Array.from({ length: F.n }, (_, j) => '<option value="' + (j + 1) + '">Domanda ' + (j + 1) + ' · ' + esc(slotName(j + 1)) + '</option>').join('') + '</select></label>' : '') + '</section>';
+    h += '<section class="t2-sec"><h2>Le domande vere</h2><p class="muted">' + REAL.length + ' domande trascritte dalle foto del test (i doppioni sono uniti). Viste: ' + seen.length + ', indovinate almeno una volta: ' + right.length + '.</p><button class="btn" data-list>Sfoglia per ' + (SLOTS ? 'domanda' : 'argomento') + '</button></section>';
     if (s.sims.length) {
       const last = s.sims.slice(-8);
-      h += '<section class="t2-sec"><h2>Le tue simulazioni</h2><div class="t2-sims">' + last.map(x => '<div class="t2-simr' + (x.p >= F.pass ? ' ok' : '') + '"><b class="num">' + fmtScore(x.p) + '</b><span>' + new Date(x.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + (x.it ? ' · ' + x.it + '° it.' : '') + '</span></div>').join('') + '</div></section>';
+      h += '<section class="t2-sec"><h2>Le tue simulazioni</h2><div class="t2-sims">' + last.map(x => '<div class="t2-simr' + ((F.pass != null ? x.p >= F.pass : x.p >= F.max * 0.6) ? ' ok' : '') + '"><b class="num">' + fmtScore(x.p) + '</b><span>' + new Date(x.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + (x.it ? ' · ' + x.it + '° it.' : '') + '</span></div>').join('') + '</div></section>';
     }
     const weak = weakTypes(s); if (weak.length) h += '<section class="t2-sec"><h2>Da ripassare</h2><p class="muted">I tipi di domanda in cui sbagli di più (almeno 3 tentativi).</p><div class="t2-weak">' + weak.map(w => '<button class="t2-wk" data-wk="' + esc(w.k) + '"><span>' + esc(w.name) + '</span><b class="num">' + Math.round(w.acc * 100) + '%</b></button>').join('') + '</div></section>';
     mainEl.innerHTML = h + '</div>';
     let fIt = 0;
     mainEl.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { fIt = +b.dataset.f; mainEl.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    const fs = mainEl.querySelector('[data-fs]'); if (fs) fs.onchange = () => { fIt = +fs.value; };
     mainEl.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => go({ v: 't270', s: 'p', o: { pool: b.dataset.pr, it: fIt }, n: 0 }));
     mainEl.querySelectorAll('[data-sim]').forEach(b => b.onclick = () => startSim(+b.dataset.sim));
     const rs = mainEl.querySelector('[data-resume]'); if (rs) rs.onclick = () => go({ v: 't270', s: 'sim', i: 0 });
@@ -5285,10 +5308,10 @@ const T270 = (() => {
   function qHTML(q, idx, opt) {
     opt = opt || {};
     const lab = q.src === 'real' ? 'Domanda vera' + (q.nums && q.nums.length > 1 ? ' (uscita ' + q.nums.length + ' volte)' : '') : q.src === 'twin' ? 'Gemella scritta a mano' : 'Gemella generata';
-    return '<article class="t2-q"><div class="t2-kick"><span class="t2-src ' + q.src + '">' + lab + '</span><span>' + esc(topicName(q.it, q.k)) + '</span></div>' +
+    return '<article class="t2-q"><div class="t2-kick"><span class="t2-src ' + q.src + '">' + lab + '</span><span>' + esc(kickName(q)) + '</span></div>' +
       '<div class="t2-stem">' + Rx(q.q) + '</div><div class="t2-opts" role="radiogroup">' +
       q.o.map((o, i) => '<button class="t2-o" role="radio" aria-checked="' + (opt.sel === i) + '" data-o="' + i + '"><span class="t2-l">(' + L5[i] + ')</span><span class="t2-t">' + Rx(o) + '</span></button>').join('') + '</div>' +
-      (q.n ? '<p class="t2-note muted small">' + Rx(q.n) + '</p>' : '') + '</article>';
+      (q.n && q.src !== 'sim' ? '<p class="t2-note muted small">' + Rx(q.n) + '</p>' : '') + '</article>';
   }
   function renderPractice(v) {
     if (!v.cur) { v.cur = v.o && v.o.type ? (gem(v.o.type) || nextQ(v.o)) : nextQ(v.o || {}); v.ans = null; v.n = (v.n || 0) + 1; }
@@ -5356,8 +5379,8 @@ const T270 = (() => {
   }
   function renderResult() {
     const s = st(), r = s.last; if (!r) { go({ v: 't270' }); return; }
-    const pass = r.p >= F.pass, wrong = r.qs.map((q, j) => [q, r.ans[j]]).filter(([q, a]) => a !== q.c);
-    let h = '<div class="narrow t270"><div class="t2-top"><button class="lnk" data-back>← Test 270</button></div><div class="t2-score ' + (pass ? 'ok' : 'bad') + '"><span class="t2-big num">' + fmtScore(r.p) + '</span><span>su ' + F.max + '</span><p>' + r.ok + ' risposte giuste su ' + r.n + ' · ' + (pass ? 'Superata (soglia ' + F.pass + ')' : 'Non superata: la soglia è ' + F.pass) + '</p></div>';
+    const pass = F.pass != null ? r.p >= F.pass : r.p >= F.max * 0.6, wrong = r.qs.map((q, j) => [q, r.ans[j]]).filter(([q, a]) => a !== q.c);
+    let h = '<div class="narrow t270"><div class="t2-top"><button class="lnk" data-back>← Test 270</button></div><div class="t2-score ' + (pass ? 'ok' : 'bad') + '"><span class="t2-big num">' + fmtScore(r.p) + '</span><span>su ' + F.max + '</span><p>' + r.ok + ' risposte giuste su ' + r.n + (F.pass != null ? ' · ' + (pass ? 'Superata (soglia ' + F.pass + ')' : 'Non superata: la soglia è ' + F.pass) : '') + '</p></div>';
     if (wrong.length) h += '<div class="t2-row"><button class="btn primary" data-redo>Allenati sulle gemelle dei tuoi ' + wrong.length + ' errori</button></div>';
     h += '<h2 class="t2-h2">Correzione</h2><div class="t2-rev">' + r.qs.map((q, j) => {
       const a = r.ans[j], good = a === q.c;
@@ -5373,12 +5396,12 @@ const T270 = (() => {
   /* ---------------------------------------------------------------- archivio delle domande vere */
   function renderList() {
     const s = st(), groups = {};
-    REAL.forEach(q => { const kk = (SID === 'chimica' ? q.it + ':' : '') + q.k; (groups[kk] = groups[kk] || []).push(q); });
+    REAL.forEach(q => { const kk = SLOTS ? q.it + ':0' : (SID === 'chimica' ? q.it + ':' : '') + q.k; (groups[kk] = groups[kk] || []).push(q); });
     const keys = Object.keys(groups).sort((a, b) => { const [ia, ka] = a.split(':').map(Number), [ib, kb] = b.split(':').map(Number); return ia - ib || (ka || 0) - (kb || 0); });
     let h = '<div class="narrow t270"><div class="t2-top"><button class="lnk" data-back>← Test 270</button></div><div class="sechead"><h1>Le domande vere</h1><p>Toccane una per vederla con la soluzione. Il pallino verde vuol dire che l’hai già indovinata.</p></div>';
     keys.forEach(kk => {
       const [a, b] = kk.split(':'), it = b ? +a : 0, k = b ? +b : +a;
-      h += '<h2 class="lblk">' + esc(topicName(it, k)) + (SID === 'chimica' ? ' <small>' + it + '° itinere</small>' : '') + '</h2><div class="t2-list">' + groups[kk].map(q => {
+      h += '<h2 class="lblk">' + (SLOTS ? 'Domanda ' + it + ' · ' + esc(slotName(it)) + ' <small>' + groups[kk].length + '</small>' : esc(topicName(it, k)) + (SID === 'chimica' ? ' <small>' + it + '° itinere</small>' : '')) + '</h2><div class="t2-list">' + groups[kk].map(q => {
         const r = s.q[q.id];
         return '<button class="t2-li" data-id="' + q.id + '"><span class="t2-dot ' + (r ? (r[0] > 0 ? 'ok' : 'bad') : '') + '"></span><span class="t2-lt">' + Rx(cut(q.q, 160)) + '</span></button>';
       }).join('') + '</div>';
