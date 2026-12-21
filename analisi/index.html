@@ -4031,17 +4031,21 @@ const IMP = (() => {
   function ordState() {
     try {
       const c = JSON.parse(localStorage.getItem('byble-coach') || '{}'), pid = SID === 'analisi' ? 'a' : SID === 'informatica' ? 'i' : curIt() === 2 ? 'c2' : 'c1';
-      const o = ((c.plan || {}).ord || {})[pid]; return o && Array.isArray(o.o) && o.cur != null ? { cur: +o.cur, o: o.o.map(Number) } : null;
-    } catch (e) { return null; }
+      const o = ((c.plan || {}).ord || {})[pid] || {}, x = new Set((o.x || []).map(Number));
+      return { cur: Array.isArray(o.o) && o.cur != null ? +o.cur : null, o: Array.isArray(o.o) ? o.o.map(Number) : [], x };
+    } catch (e) { return { cur: null, o: [], x: new Set() }; }
   }
-  function curTopic() { const o = ordState(); return o ? o.cur : null; }
+  function curTopic() { return ordState().cur; }
   function resume(s, list) {
-    const os = ordState();
-    if (os) {
+    const os = ordState(), all = list;
+    /* niente lezioni degli argomenti esclusi dalla ripetizione */
+    if (os.x.size) { const f = list.filter(l => l.topic == null || !os.x.has(+l.topic)); if (f.length) list = f; }
+    if (os.cur != null) {
       /* la lezione dell'argomento che stai studiando; se non c'è, la più vicina tra quelli che vengono prima */
-      const ci = os.o.indexOf(os.cur), ks = [os.cur].concat(ci > 0 ? os.o.slice(0, ci).reverse() : []);
+      const ci = os.o.indexOf(os.cur), ks = [os.cur].concat(ci > 0 ? os.o.slice(0, ci).reverse() : []).filter(k => !os.x.has(k));
       for (const k of ks) { const f = list.find(l => +l.topic === k && !doneL(s, l)); if (f) return f; }
     }
+    if (list !== all && list.findIndex(l => l.id === s.last) < 0) return list.find(l => !doneL(s, l)) || list[list.length - 1];
     const i = list.findIndex(l => l.id === s.last);
     if (i >= 0) { if (!doneL(s, list[i])) return list[i]; for (let k = i + 1; k < list.length; k++) if (!doneL(s, list[k])) return list[k]; }
     return list.find(l => !doneL(s, l)) || list[list.length - 1];
