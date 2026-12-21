@@ -1834,6 +1834,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
     if (typeof a === 'boolean') return a || b;
     if (typeof a !== 'object') return a;
     if (p[d - 1] === 'last') return ((b.at || b.t || 0) > (a.at || a.t || 0)) ? b : a;
+    if (a.lww && b.lww) return (b.at || 0) > (a.at || 0) ? b : a;                 /* scelte da tenere intere: vince l'ultima */
     const o = {};
     for (const k of Object.keys(a)) o[k] = mergeVal(a[k], b[k], p.concat(k));
     for (const k of Object.keys(b)) if (!(k in a)) o[k] = b[k];

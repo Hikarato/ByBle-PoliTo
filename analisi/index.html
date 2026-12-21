@@ -1526,6 +1526,9 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
   .imp-nav .lnk { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .imp .lnext, .imp .trow2, .try .opt { transition: none; } }
+.imp .imp-ord { margin: 8px 0 0; font-size: .86rem; }
+.imp .imp-ord a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; min-height: 40px; align-items: center; }
+.imp .imp-ord a:hover { color: var(--ink); }
 
 /* ===== Test 270: banner, home, domanda (stile del test vero), simulazione, correzione ===== */
 .t2-banner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; width: 100%; text-align: left; margin: 4px 0 18px; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: var(--r-l, 10px); background: var(--accent-soft); color: var(--ink); font: inherit; cursor: pointer; transition-property: border-color, transform; transition-duration: 150ms; }
@@ -1694,6 +1697,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
     if (typeof a === 'boolean') return a || b;
     if (typeof a !== 'object') return a;
     if (p[d - 1] === 'last') return ((b.at || b.t || 0) > (a.at || a.t || 0)) ? b : a;
+    if (a.lww && b.lww) return (b.at || 0) > (a.at || 0) ? b : a;                 /* scelte da tenere intere: vince l'ultima */
     const o = {};
     for (const k of Object.keys(a)) o[k] = mergeVal(a[k], b[k], p.concat(k));
     for (const k of Object.keys(b)) if (!(k in a)) o[k] = b[k];
@@ -4023,7 +4027,21 @@ const IMP = (() => {
   const doneL = (s, l) => okOf(s, l) >= NEED;
   function visible() { return LS.filter(l => SID !== 'chimica' || !l.it || l.it === curIt()); }
   function curIt() { try { return (0, eval)('IT') === 2 ? 2 : 1; } catch (e) { return 1; } }
+  /* l'ordine di studio scelto in ByBle: argomento su cui hai messo «Sono qui» e ordine degli argomenti */
+  function ordState() {
+    try {
+      const c = JSON.parse(localStorage.getItem('byble-coach') || '{}'), pid = SID === 'analisi' ? 'a' : SID === 'informatica' ? 'i' : curIt() === 2 ? 'c2' : 'c1';
+      const o = ((c.plan || {}).ord || {})[pid]; return o && Array.isArray(o.o) && o.cur != null ? { cur: +o.cur, o: o.o.map(Number) } : null;
+    } catch (e) { return null; }
+  }
+  function curTopic() { const o = ordState(); return o ? o.cur : null; }
   function resume(s, list) {
+    const os = ordState();
+    if (os) {
+      /* la lezione dell'argomento che stai studiando; se non c'è, la più vicina tra quelli che vengono prima */
+      const ci = os.o.indexOf(os.cur), ks = [os.cur].concat(ci > 0 ? os.o.slice(0, ci).reverse() : []);
+      for (const k of ks) { const f = list.find(l => +l.topic === k && !doneL(s, l)); if (f) return f; }
+    }
     const i = list.findIndex(l => l.id === s.last);
     if (i >= 0) { if (!doneL(s, list[i])) return list[i]; for (let k = i + 1; k < list.length; k++) if (!doneL(s, list[k])) return list[k]; }
     return list.find(l => !doneL(s, l)) || list[list.length - 1];
@@ -4066,7 +4084,8 @@ const IMP = (() => {
     let h = '<div class="narrow impara imp"><div class="sechead"><h1>' + META.h + '</h1><p>' + META.p + '</p></div>';
     if (SID === 'chimica') { const it = curIt(); h += '<div class="tabs imp-it" role="group" aria-label="Itinere"><button data-it="1" aria-pressed="' + (it === 1) + '">1° itinere</button><button data-it="2" aria-pressed="' + (it === 2) + '">2° itinere</button></div>'; }
     h += '<div class="summary"><div class="stat"><b class="num">' + nDone + '/' + list.length + '</b><span>lezioni completate</span></div><div class="stat"><b class="num">' + nOk + '/' + list.length * NEED + '</b><span>esercizi per completarle</span></div></div>';
-    h += '<button class="lnext" data-l="' + next.id + '"><span class="lnn">' + next.n0 + '</span><span class="lnt"><small>' + (started ? 'Riprendi da qui' : 'Comincia da qui') + '</small><b>' + Rx(next.title) + '</b><span>' + Rx(next.goal) + '</span>' + dots(s, next) + '</span><span class="lgo" aria-hidden="true">→</span></button>';
+    h += '<button class="lnext" data-l="' + next.id + '"><span class="lnn">' + next.n0 + '</span><span class="lnt"><small>' + (curTopic() != null && +next.topic === curTopic() ? 'Per l’argomento che stai studiando' : curTopic() != null && next.topic != null && !doneL(s, next) ? 'La più vicina a quello che stai studiando' : started ? 'Riprendi da qui' : 'Comincia da qui') + '</small><b>' + Rx(next.title) + '</b><span>' + Rx(next.goal) + '</span>' + dots(s, next) + '</span><span class="lgo" aria-hidden="true">→</span></button>';
+    h += '<p class="imp-ord"><a href="../#ordine-' + SID + '">' + (curTopic() != null ? 'Cambia l’argomento che stai studiando' : 'Studi gli argomenti in un altro ordine? Sceglilo tu') + ' →</a></p>';
     let blk = null;
     list.forEach(l => {
       if (l.blk !== blk) { if (blk) h += '</div>'; blk = l.blk; h += '<h2 class="lblk">' + esc(blk) + '</h2><div class="trlist">'; }
