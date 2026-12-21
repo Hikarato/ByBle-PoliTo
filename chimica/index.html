@@ -1270,6 +1270,46 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .bib-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 520px) { .bib-card { grid-template-columns: 1fr; } .bib-b { flex: 1 1 100%; } }
 
+/* ByBle: barra della sincronizzazione e scheda dell'accesso con Google */
+.syncbar {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+  z-index: 80; width: min(560px, calc(100% - 24px));
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 10px 10px 16px; border-radius: 16px;
+  background: var(--card, #1b1b1d); color: var(--ink, #f2f2f2);
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  box-shadow: 0 10px 30px rgba(0,0,0,.28), 0 2px 6px rgba(0,0,0,.18);
+  font-size: 14.5px; line-height: 1.35; text-wrap: pretty;
+  animation: syncin .22s ease-out;
+}
+.syncbar > span { flex: 1; }
+.syncbar .btn { min-height: 40px; white-space: nowrap; }
+.syncbar .sb-x {
+  width: 40px; height: 40px; flex: none; border: 0; border-radius: 12px; background: transparent;
+  color: var(--muted, #a1a1aa); font-size: 22px; line-height: 1; cursor: pointer;
+}
+.syncbar .sb-x:hover { background: rgba(127,127,127,.14); color: var(--ink, #f2f2f2); }
+.syncbar .sb-x:focus-visible, .syncbar .btn:focus-visible { outline: 2px solid var(--accent, #ff5a36); outline-offset: 2px; }
+.syncbar.note { padding: 12px 16px; justify-content: center; text-align: center; }
+@keyframes syncin { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .syncbar { animation: none; } }
+
+.sync-card .sy-who { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.sync-card .sy-av {
+  width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--line, rgba(255,255,255,.12)); color: var(--ink, #f2f2f2); font-weight: 700; overflow: hidden;
+}
+.sync-card .sy-av img { width: 100%; height: 100%; object-fit: cover; }
+.sync-card .sy-who b { display: block; color: var(--ink, #f2f2f2); word-break: break-all; }
+.sync-card .sy-st { display: inline-flex; align-items: center; gap: 6px; }
+.sync-card .sy-st i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted, #a1a1aa); flex: none; }
+.sync-card .sy-st.ok i { background: #34d399; }
+.sync-card .sy-st.busy i { background: #fbbf24; }
+.sync-card .sy-st.err i { background: #f87171; }
+.sync-card .sy-msg { margin: 10px 0 0; min-height: 0; }
+.sync-card .sy-msg:empty { display: none; }
+
 /* ===== Impara (Analisi, Chimica): elenco, lezione, esempio svolto sul quaderno, «Prova tu» ===== */
 .imp.narrow { max-width: 760px; margin: 0 auto; padding: 4px 2px 24px; }
 .imp .lnk { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; padding: 8px 2px; min-height: 40px; cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 3px; }
@@ -1527,6 +1567,213 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .t270 .t2-sel select { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 0 12px; font: inherit; }
 
 </style>
+<script>
+/* ===== ByBle PoliTo: accesso con Google e progressi sincronizzati tra i dispositivi =====
+   I progressi restano nel browser come prima; se hai fatto l'accesso, ogni modifica viene unita
+   al documento users/<uid> su Firestore e quello che arriva dagli altri dispositivi viene unito qui.
+   L'unione non cancella niente: numeri al massimo, liste e mappe unite, XP sommati per differenza. */
+(function () {
+  "use strict";
+  const ROOT = "../", FBF = "fb-8ca20141.js", CFG = {"apiKey": "AIzaSyCbrFn9TGGxdGwFhuD6ISmZswxGE14-IYI", "authDomain": "byble-polito.firebaseapp.com", "projectId": "byble-polito", "storageBucket": "byble-polito.firebasestorage.app", "messagingSenderId": "88854019106", "appId": "1:88854019106:web:451b26663b3b18af9d5e7b"};
+  const SK = 'byble-sync', RE = /^(analisi1-|chimica-|informatica-|byble)/;
+  const NOSYNC = { 'byble-sync': 1, 'byble-gioco': 1, 'chimica-eserciziario-it2-v1': 1 };
+  const LOCALK = { 'byble': 1, 'chimica-itinere': 1 };                 /* impostazioni del dispositivo */
+  const LOCALF = { pos: 1, rnd: 1, run: 1, last: 1, lvl: 1, exf: 1, sess: 1, theme: 1, goal: 1, fx: 1, vib: 1, dbv: 1 };
+  const RANK = { 2: 3, 3: 2, 1: 1 };                                    /* esercizi: giusto > sbagliato > visto */
+  const LS = window.localStorage, rawSet = Storage.prototype.setItem;
+  const S = { uid: null, fb: null, busy: null, again: false, timer: 0, dirty: false, touched: false, status: 'off', err: '', at: 0, bar: null };
+  const syncable = k => RE.test(k) && !NOSYNC[k];
+
+  function meta() { try { return JSON.parse(LS.getItem(SK)) || {}; } catch (e) { return {}; } }
+  function setMeta(m) { try { rawSet.call(LS, SK, JSON.stringify(m)); } catch (e) {} }
+  function parse(s) { try { return JSON.parse(s); } catch (e) { return s; } }
+  function canon(v) {
+    if (v === null || typeof v !== 'object') return JSON.stringify(v === undefined ? null : v);
+    if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+    return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
+  }
+  const same = (x, y) => x === y || (x != null && y != null && canon(parse(x)) === canon(parse(y)));
+  function levelOf(xp) { let L = 1; while (100 * L + 20 * L * (L - 1) <= xp) L++; return L; }
+
+  /* ------------------------------------------------------------ unione */
+  function mergeArr(a, b, p) {
+    const prim = x => x === null || typeof x !== 'object';
+    if (a.every(prim) && b.every(prim)) {
+      if (a.length === b.length && a.length <= 4) return a.map((x, i) => mergeVal(x, b[i], p.concat(i)));
+      const seen = new Set(a.map(x => JSON.stringify(x))), o = a.slice();
+      b.forEach(x => { const s = JSON.stringify(x); if (!seen.has(s)) { seen.add(s); o.push(x); } });
+      return o;
+    }
+    const seen = new Set(a.map(canon)), o = a.slice();
+    b.forEach(x => { const s = canon(x); if (!seen.has(s)) { seen.add(s); o.push(x); } });
+    if (o.length > a.length && o.every(x => x && typeof x === 'object' && typeof x.t === 'number')) o.sort((x, y) => x.t - y.t);
+    const cap = p[0] === 'byble-mega' && p[1] === 'hist' ? 12 : 0;
+    return cap && o.length > cap ? o.slice(-cap) : o;
+  }
+  function mergeVal(a, b, p) {
+    if (a === undefined || a === null) return b === undefined ? null : b;
+    if (b === undefined || b === null) return a;
+    const d = p.length;
+    if (LOCALK[p[0]] || (d === 2 && LOCALF[p[1]])) return a;
+    if (d === 4 && p[1] === 'done' && /eserciziario/.test(p[0])) return (RANK[b] || 0) > (RANK[a] || 0) ? b : a;
+    const A = Array.isArray(a);
+    if (A !== Array.isArray(b) || typeof a !== typeof b) return a;
+    if (A) return mergeArr(a, b, p);
+    if (typeof a === 'number') return Math.max(a, b);
+    if (typeof a === 'boolean') return a || b;
+    if (typeof a !== 'object') return a;
+    if (p[d - 1] === 'last') return ((b.at || b.t || 0) > (a.at || a.t || 0)) ? b : a;
+    const o = {};
+    for (const k of Object.keys(a)) o[k] = mergeVal(a[k], b[k], p.concat(k));
+    for (const k of Object.keys(b)) if (!(k in a)) o[k] = b[k];
+    return o;
+  }
+  /* ls, rs: le stringhe salvate qui e nel cloud; base: gli XP di questo dispositivo già contati nel cloud */
+  function mergeKey(k, ls, rs, base) {
+    if (rs == null) return ls;
+    if (ls == null || ls === rs) return rs;
+    const a = parse(ls), b = parse(rs);
+    const m = mergeVal(a, b, [k]);
+    if (/-gioco$/.test(k) && m && typeof m === 'object' && a && b && typeof a === 'object' && typeof b === 'object') {
+      const la = +a.xp || 0, rb = +b.xp || 0;
+      m.xp = base == null || rb < base ? Math.max(la, rb) : rb + Math.max(0, la - base);
+      m.lv = Math.max(+a.lv || 0, +b.lv || 0, levelOf(m.xp));
+    }
+    return canon(m) === canon(a) ? ls : JSON.stringify(m);
+  }
+  function localData() { const o = {}; for (let i = 0; i < LS.length; i++) { const k = LS.key(i); if (syncable(k)) o[k] = LS.getItem(k); } return o; }
+  function plan(remote) {
+    const loc = localData(), R = remote || {}, base = meta().base || {}, data = {}, changed = [];
+    for (const k of new Set(Object.keys(loc).concat(Object.keys(R)))) {
+      if (!syncable(k)) continue;
+      const v = mergeKey(k, loc[k] == null ? null : loc[k], R[k] == null ? null : R[k], base[k]);
+      if (v == null) continue;
+      data[k] = v;
+      if (v !== loc[k]) changed.push(k);
+    }
+    let write = !remote || Object.keys(R).some(k => !(k in data)) || Object.keys(data).some(k => !same(data[k], R[k]));
+    const size = JSON.stringify(data).length;
+    if (size > 950000) write = false;
+    return { data, write, changed, loc, size };
+  }
+  const xpOf = s => { const o = parse(s); return o && typeof o === 'object' ? +o.xp || 0 : 0; };
+
+  /* ------------------------------------------------------------ Firebase */
+  function loadFB() {
+    if (S.fb) return S.fb;
+    S.fb = new Promise((res, rej) => {
+      if (window.BYFB) return res(window.BYFB);
+      const s = document.createElement('script'); s.src = ROOT + FBF; s.async = true;
+      s.onload = () => window.BYFB ? res(window.BYFB) : rej(new Error('fb'));
+      s.onerror = () => { S.fb = null; rej(new Error('rete')); };
+      document.head.appendChild(s);
+    }).then(F => F.start(CFG).then(() => F));
+    return S.fb;
+  }
+  function emit() { try { window.dispatchEvent(new CustomEvent('byble-sync', { detail: state() })); } catch (e) {} }
+  function setStatus(st, err) { S.status = st; S.err = err || ''; emit(); }
+  function state() { const m = meta(); return { on: !!S.uid, status: S.status, err: S.err, at: m.at || 0, email: m.email || '', name: m.name || '', photo: m.photo || '' }; }
+
+  /* reason: load | login | push | pull | now | apply */
+  async function run(reason) {
+    if (!S.uid || !CFG) return;
+    if (S.busy) { S.again = S.again || reason; return S.busy; }
+    clearTimeout(S.timer); S.dirty = false;
+    S.busy = (async () => {
+      setStatus('busy');
+      try {
+        const F = await loadFB();
+        const u = F.current();
+        if (!u || u.uid !== S.uid) { signedOut(); return; }
+        const r = await F.exchange(S.uid, plan);
+        const m = meta(); m.base = m.base || {};
+        const apply = r.changed.length && (reason === 'login' || reason === 'apply' || (reason === 'load' && !S.touched));
+        if (apply) r.changed.forEach(k => { try { rawSet.call(LS, k, r.data[k]); } catch (e) {} });
+        Object.keys(r.data).forEach(k => { if (/-gioco$/.test(k)) m.base[k] = xpOf(apply || !(k in r.loc) ? r.data[k] : r.loc[k]); });
+        m.at = Date.now(); if (r.size > 950000) m.big = r.size; else delete m.big;
+        setMeta(m);
+        setStatus(r.size > 950000 ? 'big' : 'ok');
+        if (apply) { try { sessionStorage.setItem('byble-sync-msg', '1'); } catch (e) {} location.reload(); }
+        else if (r.changed.length) showBar();
+      } catch (e) {
+        const c = (e && e.code) || '';
+        setStatus('err', !navigator.onLine || /network|unavailable/.test(c + (e && e.message)) ? 'offline' : c === 'permission-denied' ? 'perm' : 'other');
+      }
+    })();
+    try { await S.busy; } finally {
+      S.busy = null;
+      if (S.again) { const a = S.again; S.again = false; run(a); }
+    }
+  }
+  function schedule() { if (!S.uid) return; S.dirty = true; clearTimeout(S.timer); S.timer = setTimeout(() => run('push'), 4000); }
+  function signedOut() { const m = meta(); delete m.uid; delete m.base; setMeta(m); S.uid = null; setStatus('off'); hideBar(); }
+
+  /* ------------------------------------------------------------ barra «ci sono novità» */
+  function showBar() {
+    if (S.bar) return;
+    const b = document.createElement('div'); b.className = 'syncbar'; b.setAttribute('role', 'status');
+    b.innerHTML = '<span>Ci sono progressi nuovi dagli altri tuoi dispositivi.</span><button type="button" class="btn primary">Aggiorna</button><button type="button" class="sb-x" aria-label="Più tardi">×</button>';
+    b.querySelector('.btn').onclick = () => { b.querySelector('.btn').disabled = true; run('apply'); };
+    b.querySelector('.sb-x').onclick = hideBar;
+    document.body.appendChild(b); S.bar = b;
+  }
+  function hideBar() { if (S.bar) { S.bar.remove(); S.bar = null; } }
+  function note(t) {
+    const b = document.createElement('div'); b.className = 'syncbar note'; b.setAttribute('role', 'status'); b.textContent = t;
+    document.body.appendChild(b); setTimeout(() => b.remove(), 3800);
+  }
+
+  /* ------------------------------------------------------------ azioni */
+  async function login() {
+    if (!CFG) return { ok: false, err: 'cfg' };
+    try {
+      const F = await loadFB();
+      setStatus('busy');
+      const u = await F.login();
+      const m = meta();
+      if (m.last && m.last !== u.uid) m.base = {};
+      Object.assign(m, { uid: u.uid, last: u.uid, email: u.email || '', name: u.displayName || '', photo: u.photoURL || '' });
+      setMeta(m); S.uid = u.uid;
+      await run('login');
+      return { ok: true };
+    } catch (e) {
+      const c = (e && e.code) || '';
+      setStatus(S.uid ? 'ok' : 'off');
+      if (/popup-closed|cancelled-popup/.test(c)) return { ok: false, err: 'closed' };
+      if (/popup-blocked/.test(c)) return { ok: false, err: 'blocked' };
+      if (/unauthorized-domain/.test(c)) return { ok: false, err: 'domain' };
+      if (/network/.test(c) || !navigator.onLine) return { ok: false, err: 'offline' };
+      return { ok: false, err: c || 'other' };
+    }
+  }
+  async function logout() {
+    try { const F = await loadFB(); await F.logout(); } catch (e) {}
+    signedOut();
+  }
+
+  /* ------------------------------------------------------------ avvio */
+  Storage.prototype.setItem = function (k, v) {
+    rawSet.call(this, k, v);
+    if (S.uid && this === LS && syncable(k)) schedule();
+  };
+  ['pointerdown', 'keydown'].forEach(t => window.addEventListener(t, () => { S.touched = true; }, { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => {
+    if (!S.uid) return;
+    if (document.visibilityState === 'hidden') { if (S.dirty) run('push'); }
+    else if (Date.now() - (meta().at || 0) > 20000) run('pull');
+  });
+  window.addEventListener('online', () => { if (S.uid) run('pull'); });
+  window.BSYNC = { state, login, logout, now: () => run('now'), preload: () => { if (CFG) loadFB().catch(() => {}); }, ready: !!CFG };
+  const m0 = meta();
+  try { if (sessionStorage.getItem('byble-sync-msg')) { sessionStorage.removeItem('byble-sync-msg'); const f = () => note('Progressi aggiornati con quelli dei tuoi altri dispositivi.'); document.body ? setTimeout(f, 600) : window.addEventListener('DOMContentLoaded', () => setTimeout(f, 600)); } } catch (e) {}
+  if (m0.uid && CFG) {
+    S.uid = m0.uid; S.status = 'busy';
+    loadFB().then(F => { const u = F.current(); if (!u) signedOut(); else if (u.uid !== S.uid) signedOut(); else run('load'); })
+      .catch(() => setStatus('err', 'offline'));
+  }
+})();
+
+</script>
 </head>
 <body>
 <header class="top" id="top">
