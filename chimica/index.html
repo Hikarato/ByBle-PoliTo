@@ -1569,6 +1569,36 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .t270 .t2-sel span { color: var(--muted); font-size: .86rem; }
 .t270 .t2-sel select { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 0 12px; font: inherit; }
 
+/* ------------------------------------------------ Solo itinere */
+.solo .so-it { margin: 0 0 6px; }
+.so-state { border-top: 0; padding-top: 8px; }
+.so-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.so-big b { font-family: var(--font-display); font-weight: 600; font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.so-big span { color: var(--muted); }
+.so-bar { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 12px 0 8px; }
+.so-bar i { display: block; height: 100%; background: var(--ok); border-radius: inherit; transition: width .3s ease-out; }
+.so-steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 14px; }
+.so-step { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; }
+.so-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line2, var(--line)); font-size: .9rem; color: var(--muted); }
+.so-step b { display: block; font-size: 1rem; margin: 3px 0 2px; }
+.so-step p { margin: 0 0 8px; text-wrap: pretty; }
+.so-step .btn[disabled] { opacity: .55; cursor: default; }
+.so-top { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.so-t {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 52px; padding: 10px 2px;
+  border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer;
+}
+.so-t:hover { background: var(--hover, rgba(127,127,127,.08)); }
+.so-t:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.so-tn { min-width: 0; font-weight: 600; font-size: .95rem; line-height: 1.3; }
+.so-tn small { display: block; color: var(--muted); font-weight: 400; font-size: .8rem; margin-top: 1px; }
+.so-t b { font-variant-numeric: tabular-nums; font-size: .9rem; color: var(--muted); }
+.so-t.ex .so-tn { color: var(--muted); }
+.so-never { margin-top: 10px !important; }
+.so-foot { margin: 18px 0 8px; }
+.so-done h1 { margin: 0 0 6px; }
+@media (prefers-reduced-motion: reduce) { .so-bar i { transition: none; } }
+
 </style>
 <script>
 /* ===== ByBle PoliTo: accesso con Google e progressi sincronizzati tra i dispositivi =====
@@ -5457,7 +5487,7 @@ const T270 = (() => {
   function sv(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function record(q, ok) {
     const s = st(), key = q.src === 'gem' ? 'g:' + q.g : q.id, bucket = q.src === 'gem' ? s.g : s.q;
-    const k2 = q.src === 'gem' ? q.g : q.id, cur = bucket[k2] || [0, 0]; cur[0] += ok ? 1 : 0; cur[1] += 1; bucket[k2] = cur; sv(s);
+    const k2 = q.src === 'gem' ? q.g : q.id, cur = bucket[k2] || [0, 0]; cur[0] += ok ? 1 : 0; cur[1] += 1; cur[2] = ok ? 1 : 0; bucket[k2] = cur; sv(s);
     return key;
   }
 
@@ -5481,6 +5511,7 @@ const T270 = (() => {
     return same.length ? pick(same) : null;
   }
   function nextQ(o) {
+    if (o.ids) { while (o.ids.length) { const id = o.ids.shift(), q = REAL.find(x => x.id === id) || TWIN.find(x => x.id === id); if (q) return q; } o.ids = null; o.done = true; }
     if (o.queue && o.queue.length) { const x = gem(o.queue.shift()); if (x) return x; }
     const s = st(), unseen = a => a.filter(q => !s.q[q.id]);
     const realP = REAL.filter(q => inPool(q, o)), twinP = TWIN.filter(q => inPool(q, o)), types = gemTypes(o);
@@ -5529,7 +5560,7 @@ const T270 = (() => {
     const hh = document.getElementById('hdr-home'), hr = document.getElementById('hdr-run');
     if (hh) { hh.hidden = false; hh.classList.remove('choosing'); } if (hr) hr.hidden = true;
     setTab(homeTab);
-    ({ p: renderPractice, sim: renderSim, res: renderResult, list: renderList, one: renderOne }[v.s] || renderHome)(v);
+    ({ p: renderPractice, sim: renderSim, res: renderResult, list: renderList, one: renderOne, solo: renderSolo }[v.s] || renderHome)(v);
     if (!v.keep) window.scrollTo(0, 0);
   }
   function hook() {
@@ -5538,20 +5569,27 @@ const T270 = (() => {
       if (v && v.v === 't270') { show(v); return; }
       clearInterval(tick); tick = 0;
       const r = go0.apply(this, arguments);
-      if (v && v.v === 'home' && v.tab === homeTab) banner();
+      if (v && v.v === 'home' && (v.tab === homeTab || (SID === 'chimica' && (v.tab === 'topics' || !v.tab)))) setTimeout(banner, 0);
       return r;
     };
-    if (view && view.v === 'home' && view.tab === homeTab) banner();
+    if (view && view.v === 'home' && (view.tab === homeTab || (SID === 'chimica' && (view.tab === 'topics' || !view.tab)))) setTimeout(banner, 0);
   }
   function banner() {
     mainEl = mainEl || document.getElementById('main');
-    if (mainEl.querySelector('.t2-banner')) return;
+    if (mainEl.querySelector('.t2-banner') || document.querySelector('.itcard')) return;
     const s = st(), done = Object.keys(s.q).length, last = s.sims[s.sims.length - 1];
-    const h = '<button class="t2-banner" type="button"><span class="t2-bk">Test 270 · le domande vere</span><b>' + REAL.length + ' domande uscite davvero e gemelle senza fine</b><small>' +
-      (last ? 'Ultima simulazione: ' + fmtScore(last.p) + ' su ' + F.max + (F.pass != null && last.p >= F.pass ? ' (superata)' : '') + ' · ' : '') + (done ? done + ' domande vere già viste' : 'Simulazione in ' + F.min + ' minuti, allenamento con spiegazioni') + '</small><span class="t2-go" aria-hidden="true">→</span></button>';
+    let h;
+    if (SID === 'chimica') {
+      const it = soloIt(), P = soloPool(it), kn = P.inc.filter(q => lastOk(s, q.id) === true).length;
+      h = '<button class="t2-banner so-banner" type="button"><span class="t2-bk">Solo itinere · ' + it + '° itinere</span><b>Solo le domande uscite davvero e simili</b><small>' +
+        (kn || P.inc.some(q => s.q[q.id]) ? 'Ne sai ' + kn + ' su ' + P.inc.length + ' · ' : P.inc.length + ' domande vere · ') + 'percorso, simulazione da ' + F.min + ' minuti' + '</small><span class="t2-go" aria-hidden="true">→</span></button>';
+    } else {
+      h = '<button class="t2-banner" type="button"><span class="t2-bk">Test 270 · le domande vere</span><b>' + REAL.length + ' domande uscite davvero e gemelle senza fine</b><small>' +
+        (last ? 'Ultima simulazione: ' + fmtScore(last.p) + ' su ' + F.max + (F.pass != null && last.p >= F.pass ? ' (superata)' : '') + ' · ' : '') + (done ? done + ' domande vere già viste' : 'Simulazione in ' + F.min + ' minuti, allenamento con spiegazioni') + '</small><span class="t2-go" aria-hidden="true">→</span></button>';
+    }
     const host = mainEl.querySelector('.narrow, .wrap, section') || mainEl;
     host.insertAdjacentHTML('afterbegin', h);
-    mainEl.querySelector('.t2-banner').onclick = () => go({ v: 't270' });
+    mainEl.querySelector('.t2-banner').onclick = () => go(SID === 'chimica' ? { v: 't270', s: 'solo' } : { v: 't270' });
   }
   const fmtScore = p => (Math.round(p * 100) / 100).toString().replace('.', ',');
 
@@ -5578,7 +5616,7 @@ const T270 = (() => {
     mainEl.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { fIt = +b.dataset.f; mainEl.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
     const fs = mainEl.querySelector('[data-fs]'); if (fs) fs.onchange = () => { fIt = +fs.value; };
     mainEl.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => go({ v: 't270', s: 'p', o: { pool: b.dataset.pr, it: fIt }, n: 0 }));
-    mainEl.querySelectorAll('[data-sim]').forEach(b => b.onclick = () => startSim(+b.dataset.sim));
+    mainEl.querySelectorAll('[data-sim]').forEach(b => b.onclick = () => { soloBack = 0; startSim(+b.dataset.sim); });
     const rs = mainEl.querySelector('[data-resume]'); if (rs) rs.onclick = () => go({ v: 't270', s: 'sim', i: 0 });
     const ls = mainEl.querySelector('[data-list]'); if (ls) ls.onclick = () => go({ v: 't270', s: 'list' });
     mainEl.querySelectorAll('[data-wk]').forEach(b => b.onclick = () => { const k = b.dataset.wk; go({ v: 't270', s: 'p', o: k.startsWith('g:') ? { pool: 'gem', type: k.slice(2) } : { pool: 'mix', k: +k.split(':')[1], it: +k.split(':')[0] || 0 }, n: 0 }); });
@@ -5602,11 +5640,13 @@ const T270 = (() => {
       (q.n && q.src !== 'sim' ? '<p class="t2-note muted small">' + Rx(q.n) + '</p>' : '') + '</article>';
   }
   function renderPractice(v) {
+    if (!v.cur && v.o && v.o.path && v.n > 0 && !(v.o.ids && v.o.ids.length)) { renderSoloDone(v); return; }
     if (!v.cur) { v.cur = v.o && v.o.type ? (gem(v.o.type) || nextQ(v.o)) : nextQ(v.o || {}); v.ans = null; v.n = (v.n || 0) + 1; }
     const q = v.cur;
-    let h = '<div class="narrow t270"><div class="t2-top"><button class="lnk" data-back>← Test 270</button><span class="t2-cnt num">' + (v.ok || 0) + ' giuste su ' + (v.tot || 0) + '</span></div>' + qHTML(q) + '<div class="t2-after" aria-live="polite"></div></div>';
+    const so = v.o && v.o.solo, pos = so && v.o.total && v.o.ids ? 'Domanda ' + Math.min(v.o.total, v.o.total - v.o.ids.length) + ' di ' + v.o.total + ' · ' : '';
+    let h = '<div class="narrow t270"><div class="t2-top"><button class="lnk" data-back>← ' + (so ? 'Solo itinere' : 'Test 270') + '</button><span class="t2-cnt num">' + pos + (v.ok || 0) + ' giuste su ' + (v.tot || 0) + '</span></div>' + qHTML(q) + '<div class="t2-after" aria-live="polite"></div></div>';
     mainEl.innerHTML = h;
-    mainEl.querySelector('[data-back]').onclick = () => go({ v: 't270' });
+    mainEl.querySelector('[data-back]').onclick = () => go(so ? { v: 't270', s: 'solo', it: v.o.it } : { v: 't270' });
     mainEl.querySelectorAll('.t2-o').forEach(b => b.onclick = () => answer(v, +b.dataset.o));
     if (v.ans != null) answer(v, v.ans, true);
   }
@@ -5624,6 +5664,72 @@ const T270 = (() => {
     after.querySelector('[data-tw]').onclick = () => { const t = twinOf(q); go({ v: 't270', s: 'p', o: v.o, n: v.n, ok: v.ok, tot: v.tot, cur: t || nextQ(v.o || {}) }); };
     if (r && !replay) try { G.react(r, { anchor: mainEl.querySelector('.t2-o.ok') || after, wrong: ok ? null : mainEl.querySelector('.t2-o.bad'), verdict: after }); } catch (e) {}
     if (!replay) after.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  /* ---------------------------------------------------------------- Solo itinere (Chimica) */
+  const soloIt = v => (v && v.it) || (+(localStorage.getItem('chimica-itinere') || 0) || 1);
+  function ordC(it) {
+    try {
+      const c = JSON.parse(localStorage.getItem('byble-coach') || '{}'), o = ((c.plan || {}).ord || {})['c' + it] || {};
+      return { o: Array.isArray(o.o) ? o.o.map(Number) : null, x: new Set((o.x || []).map(Number)) };
+    } catch (e) { return { o: null, x: new Set() }; }
+  }
+  const lastOk = (s, id) => { const r = s.q[id]; return r ? (r.length > 2 ? r[2] === 1 : r[0] > 0) : null; };
+  /* le domande vere dell'itinere, nell'ordine di studio scelto in ByBle (senza gli argomenti esclusi) */
+  function soloPool(it) {
+    const oc = ordC(it), rank = k => oc.o ? (oc.o.indexOf(k) < 0 ? 999 : oc.o.indexOf(k)) : k;
+    const all = REAL.filter(q => q.it === it), inc = all.filter(q => !oc.x.has(q.k));
+    const sorted = inc.slice().sort((a, b) => rank(a.k) - rank(b.k) || ((a.nums || [0])[0] - (b.nums || [0])[0]));
+    return { all, inc, oc, sorted };
+  }
+  function renderSolo(v) {
+    const it = soloIt(v), s = st(), P = soloPool(it);
+    const known = P.sorted.filter(q => lastOk(s, q.id) === true), wrong = P.sorted.filter(q => lastOk(s, q.id) === false), unseen = P.sorted.filter(q => lastOk(s, q.id) == null);
+    const pct = P.inc.length ? Math.round(100 * known.length / P.inc.length) : 0;
+    const byK = new Map();
+    P.all.forEach(q => { const e = byK.get(q.k) || { k: q.k, n: 0, ok: 0, ex: P.oc.x.has(q.k) }; e.n++; if (lastOk(s, q.id)) e.ok++; byK.set(q.k, e); });
+    const topics = [...byK.values()].sort((a, b) => b.n - a.n || a.k - b.k);
+    const never = Object.keys(D.topics).filter(key => key.startsWith(it + ':')).map(key => +key.split(':')[1]).filter(k => !byK.has(k)).sort((a, b) => a - b);
+    const sims = s.sims.filter(x => x.it === it).slice(-5);
+    let h = '<div class="narrow t270 solo"><div class="sechead"><h1>Solo itinere</h1><p>Solo le domande uscite davvero nei test del ' + it + '° itinere e domande simili, dello stesso tipo e della stessa difficoltà. Niente esercizi dell’eserciziario.</p></div>';
+    h += '<div class="tabs so-it" role="group" aria-label="Itinere">' + [1, 2].map(n => '<button data-sit="' + n + '" aria-pressed="' + (n === it) + '">' + n + '° itinere</button>').join('') + '</div>';
+    h += '<section class="t2-sec so-state"><div class="so-big"><b class="num">' + known.length + '</b><span>domande vere su ' + P.inc.length + ' le sai già</span></div>' +
+      '<div class="so-bar" role="progressbar" aria-label="Domande vere che sai" aria-valuemin="0" aria-valuemax="' + P.inc.length + '" aria-valuenow="' + known.length + '"><i style="width:' + pct + '%"></i></div>' +
+      '<p class="muted small">' + (unseen.length ? unseen.length + ' ancora da fare' : 'Le hai fatte tutte') + (wrong.length ? ' · ' + wrong.length + ' da rifare' : '') +
+      (P.all.length > P.inc.length ? ' · ' + (P.all.length - P.inc.length) + ' sono di argomenti che hai escluso' : '') + '.</p></section>';
+    const step = (n, title, txt, btn, attr, primary) => '<li class="so-step"><span class="so-n num" aria-hidden="true">' + n + '</span><div><b>' + title + '</b><p class="muted small">' + txt + '</p><button class="btn' + (primary ? ' primary' : '') + '" ' + attr + '>' + btn + '</button></div></li>';
+    h += '<section class="t2-sec"><h2>Il percorso</h2><ol class="so-steps">' +
+      step(1, 'Le domande vere', unseen.length ? 'Una alla volta, con la spiegazione subito. Seguono il tuo ordine di studio.' : 'Le hai fatte tutte: puoi rifarle dall’inizio.', unseen.length ? (known.length + wrong.length ? 'Continua (' + unseen.length + ')' : 'Comincia (' + unseen.length + ')') : 'Rifalle tutte', 'data-sgo="' + (unseen.length ? 'unseen' : 'all') + '"', !!unseen.length || !wrong.length) +
+      step(2, 'Quelle sbagliate', wrong.length ? 'Le domande vere che all’ultimo tentativo hai sbagliato.' : 'Per ora nessuna: quando ne sbagli una, la ritrovi qui.', wrong.length ? 'Rifai le sbagliate (' + wrong.length + ')' : 'Nessuna da rifare', wrong.length ? 'data-sgo="wrong"' : 'disabled', !unseen.length && !!wrong.length) +
+      step(3, 'Le simili', 'Stesso tipo delle domande vere, dati diversi: per non ricordarti solo le risposte.', 'Allenati con le simili', 'data-sgo="sim"', false) +
+      step(4, 'La simulazione', F.n + ' domande in ' + F.min + ' minuti, come al test: ' + String(F.max).replace('.', ',') + ' punti, sufficienza a ' + F.pass + '.', 'Fai la simulazione', 'data-sgo="exam"', false) +
+      '</ol></section>';
+    if (sims.length) h += '<section class="t2-sec"><h2>Le tue simulazioni del ' + it + '° itinere</h2><div class="t2-sims">' + sims.map(x => '<div class="t2-simr' + (x.p >= F.pass ? ' ok' : '') + '"><b class="num">' + fmtScore(x.p) + '</b><span>' + new Date(x.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + '</span></div>').join('') + '</div></section>';
+    h += '<section class="t2-sec"><h2>Cosa esce davvero</h2><p class="muted">Le ' + P.all.length + ' domande vere del ' + it + '° itinere divise per argomento, dal più frequente. Tocca un argomento per allenarti solo su quello: prima le domande vere, poi le simili.</p><div class="so-top">' +
+      topics.map(e => '<button class="so-t' + (e.ex ? ' ex' : '') + '" data-sk="' + e.k + '"><span class="so-tn">' + esc(topicName(it, e.k)) + '<small>' + e.n + (e.n === 1 ? ' domanda vera' : ' domande vere') + (e.ex ? ' · argomento escluso' : '') + '</small></span><b class="num" aria-label="' + e.ok + ' giuste su ' + e.n + '">' + e.ok + '/' + e.n + '</b></button>').join('') + '</div>' +
+      (never.length ? '<p class="muted small so-never">Mai uscite in queste ' + P.all.length + ' domande: ' + never.map(k => esc(topicName(it, k))).join(', ') + '. Non vuol dire che non possano uscire, ma finora non sono state chieste.</p>' : '') + '</section>';
+    h += '<p class="so-foot"><button class="lnk" data-t270>Tutto il Test 270: l’altro itinere, l’elenco completo, le gemelle →</button></p></div>';
+    mainEl.innerHTML = h;
+    mainEl.querySelectorAll('[data-sit]').forEach(b => b.onclick = () => { try { localStorage.setItem('chimica-itinere', b.dataset.sit); } catch (e) {} go({ v: 't270', s: 'solo', it: +b.dataset.sit }); });
+    const path = list => go({ v: 't270', s: 'p', o: { solo: true, path: true, it, ids: list.map(q => q.id), total: list.length }, n: 0 });
+    mainEl.querySelectorAll('[data-sgo]').forEach(b => b.onclick = () => {
+      const w = b.dataset.sgo;
+      if (w === 'unseen') path(unseen); else if (w === 'all') path(P.sorted); else if (w === 'wrong') path(wrong);
+      else if (w === 'sim') go({ v: 't270', s: 'p', o: { solo: true, it, pool: 'gem' }, n: 0 });
+      else if (w === 'exam') { soloBack = it; startSim(it); }
+    });
+    mainEl.querySelectorAll('[data-sk]').forEach(b => b.onclick = () => {
+      const k = +b.dataset.sk, rs = P.all.filter(q => q.k === k), ord = rs.filter(q => lastOk(s, q.id) == null).concat(rs.filter(q => lastOk(s, q.id) === false), rs.filter(q => lastOk(s, q.id) === true));
+      go({ v: 't270', s: 'p', o: { solo: true, it, k, pool: 'mix', ids: ord.map(q => q.id), total: ord.length }, n: 0 });
+    });
+    mainEl.querySelector('[data-t270]').onclick = () => go({ v: 't270' });
+  }
+  let soloBack = 0;
+  function renderSoloDone(v) {
+    const n = v.tot || 0, ok = v.ok || 0;
+    mainEl.innerHTML = '<div class="narrow t270 solo"><div class="t2-top"><button class="lnk" data-back>← Solo itinere</button></div><section class="t2-sec so-done"><h1>Fatto</h1><p>Hai finito questo giro: <b>' + ok + ' giuste su ' + n + '</b>.</p><p class="muted">' +
+      (ok === n ? 'Tutte giuste. Adesso prova le simili o una simulazione.' : 'Quelle sbagliate le ritrovi in «Quelle sbagliate»: rifalle domani, quando non ricordi più la risposta a memoria.') + '</p><div class="t2-row"><button class="btn primary" data-back>Torna a Solo itinere</button></div></section></div>';
+    mainEl.querySelectorAll('[data-back]').forEach(b => b.onclick = () => go({ v: 't270', s: 'solo', it: v.o.it }));
   }
 
   /* ---------------------------------------------------------------- simulazione */
@@ -5668,7 +5774,7 @@ const T270 = (() => {
   function renderResult() {
     const s = st(), r = s.last; if (!r) { go({ v: 't270' }); return; }
     const pass = F.pass != null ? r.p >= F.pass : r.p >= F.max * 0.6, wrong = r.qs.map((q, j) => [q, r.ans[j]]).filter(([q, a]) => a !== q.c);
-    let h = '<div class="narrow t270"><div class="t2-top"><button class="lnk" data-back>← Test 270</button></div><div class="t2-score ' + (pass ? 'ok' : 'bad') + '"><span class="t2-big num">' + fmtScore(r.p) + '</span><span>su ' + F.max + '</span><p>' + r.ok + ' risposte giuste su ' + r.n + (F.pass != null ? ' · ' + (pass ? 'Superata (soglia ' + F.pass + ')' : 'Non superata: la soglia è ' + F.pass) : '') + '</p></div>';
+    let h = '<div class="narrow t270"><div class="t2-top"><button class="lnk" data-back>← ' + (soloBack ? 'Solo itinere' : 'Test 270') + '</button></div><div class="t2-score ' + (pass ? 'ok' : 'bad') + '"><span class="t2-big num">' + fmtScore(r.p) + '</span><span>su ' + F.max + '</span><p>' + r.ok + ' risposte giuste su ' + r.n + (F.pass != null ? ' · ' + (pass ? 'Superata (soglia ' + F.pass + ')' : 'Non superata: la soglia è ' + F.pass) : '') + '</p></div>';
     if (wrong.length) h += '<div class="t2-row"><button class="btn primary" data-redo>Allenati sulle gemelle dei tuoi ' + wrong.length + ' errori</button></div>';
     h += '<h2 class="t2-h2">Correzione</h2><div class="t2-rev">' + r.qs.map((q, j) => {
       const a = r.ans[j], good = a === q.c;
@@ -5676,7 +5782,7 @@ const T270 = (() => {
         '<div class="t2-rb"><ul class="t2-ro">' + q.o.map((o, i) => '<li class="' + (i === q.c ? 'ok' : i === a ? 'bad' : '') + '"><span class="t2-l">(' + L5[i] + ')</span> ' + Rx(o) + (i === a ? ' <em>← la tua</em>' : '') + '</li>').join('') + '</ul><div class="t2-exp"><div class="bt">Perché</div><p>' + Rx(q.e) + '</p></div></div></details>';
     }).join('') + '</div></div>';
     mainEl.innerHTML = h;
-    mainEl.querySelector('[data-back]').onclick = () => go({ v: 't270' });
+    mainEl.querySelector('[data-back]').onclick = () => { const b = soloBack; soloBack = 0; go(b ? { v: 't270', s: 'solo', it: b } : { v: 't270' }); };
     const rd = mainEl.querySelector('[data-redo]');
     if (rd) rd.onclick = () => { const types = wrong.map(([q]) => q.g).filter(Boolean); go({ v: 't270', s: 'p', o: { pool: 'gem', queue: types }, n: 0, cur: twinOf(wrong[0][0]) }); };
   }
@@ -5824,6 +5930,14 @@ const BIBDATA = {"t": "La Bibbia di Chimica", "sets": [{"it": 1, "lab": "1° iti
     when(function () { return has('DB') && !busy() && has('renderLesson'); }, function () {
       if (!eval('DB').learn) return;
       eval('go')(isEx ? { v: 'lab', id: lid, from: 'impara' } : { v: 'lesson', id: lid });
+    });
+    return;
+  }
+  if (/^#solo$/.test(h) && ID === 'chimica') {
+    clear();
+    when(function () { return has('selectIt') && has('T270') && document.querySelector('.itcard'); }, function () {
+      var want = +(localStorage.getItem('chimica-itinere') || 0) || 1;
+      Promise.resolve(eval('selectIt')(want)).then(function () { when(function () { return !busy() && has('DB'); }, function () { eval('go')({ v: 't270', s: 'solo', it: want }); }); });
     });
     return;
   }
