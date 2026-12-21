@@ -1526,64 +1526,93 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 
 /* ------------------------------------------------ Ordine di studio */
 .ordine h1 { margin: 6px 0 6px; }
-.ordine > .muted { margin: 0 0 16px; max-width: 62ch; text-wrap: pretty; }
+.ordine > .muted { margin: 0 0 14px; max-width: 62ch; text-wrap: pretty; }
 .or-tabs { margin: 0 0 10px; flex-wrap: wrap; }
 .or-note { margin: 0 0 10px; }
-.or-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.or-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.ordine.selmode .or-list { padding-bottom: 150px; }
 .or-row {
-  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 4px 8px;
-  padding: 6px 8px 6px 4px; border: 1px solid var(--line); border-radius: var(--r-m, 12px); background: var(--surface);
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 2px 6px;
+  padding: 2px 6px 2px 2px; border: 1px solid var(--line); border-radius: var(--r-m, 12px); background: var(--surface);
   transition-property: border-color, background-color, box-shadow; transition-duration: .15s; transition-timing-function: ease-out;
 }
 .or-row.ora { border-color: color-mix(in srgb, var(--ink) 55%, var(--line)); background: color-mix(in srgb, var(--ink) 6%, var(--surface)); }
 .or-row.dopo { background: transparent; border-style: dashed; }
 .or-row.dopo .or-t b { color: var(--muted); font-weight: 500; }
-.or-row.drag { box-shadow: 0 10px 28px rgba(0,0,0,.28), 0 2px 6px rgba(0,0,0,.16); border-color: var(--ink); opacity: 1; position: relative; z-index: 2; }
+.or-row.escluso { background: transparent; border-style: dashed; }
+.or-row.escluso .or-t b { color: var(--muted); font-weight: 500; text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+.or-row.escluso .or-lab { color: var(--ink); }
+.or-row.sel { border-color: var(--ink); border-style: solid; background: color-mix(in srgb, var(--ink) 9%, var(--surface)); }
+.or-row.drag { box-shadow: 0 10px 28px rgba(0,0,0,.28), 0 2px 6px rgba(0,0,0,.16); border-color: var(--ink); position: relative; z-index: 2; }
 .or-list.dragging { user-select: none; -webkit-user-select: none; }
+
 .or-grip {
-  width: 40px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none;
+  width: 36px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none;
   color: var(--muted); cursor: grab; touch-action: none; padding: 0;
 }
 .or-grip svg { width: 18px; height: 18px; }
 .or-grip:hover { background: var(--hover, rgba(127,127,127,.12)); color: var(--ink); }
 .or-row.drag .or-grip { cursor: grabbing; }
+
 .or-main {
-  display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 4px 2px; border: 0; background: none;
+  display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 48px; padding: 4px 2px; border: 0; background: none;
   font: inherit; color: var(--ink); text-align: left; cursor: pointer; border-radius: 8px;
 }
-.or-n { width: 26px; flex: none; text-align: right; color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
-.or-t { min-width: 0; display: grid; gap: 1px; }
-.or-t b { font-weight: 600; font-size: .95rem; line-height: 1.3; text-wrap: pretty; }
-.or-t small { color: var(--muted); font-size: .8rem; line-height: 1.35; }
+.or-ck {
+  width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--line2, var(--line)); color: transparent;
+  transition-property: background-color, border-color, color; transition-duration: .12s; transition-timing-function: ease-out;
+}
+.or-ck svg { width: 14px; height: 14px; }
+.or-main:hover .or-ck { border-color: var(--muted); }
+.or-row.sel .or-ck { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.or-n { width: 20px; flex: none; text-align: right; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.or-t { min-width: 0; display: grid; gap: 0; }
+.or-t b { font-weight: 600; font-size: .92rem; line-height: 1.28; text-wrap: pretty; }
+.or-t small { color: var(--muted); font-size: .76rem; line-height: 1.3; }
 .or-lab { font-weight: 600; }
 .or-row.ora .or-lab { color: var(--ink); }
+
 .or-here {
-  min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line2, var(--line)); background: none;
-  font: inherit; font-size: .82rem; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap;
+  min-height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line2, var(--line)); background: none;
+  font: inherit; font-size: .8rem; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap;
   transition-property: background-color, border-color, color; transition-duration: .15s; transition-timing-function: ease-out;
 }
 .or-here:hover { border-color: var(--ink); }
 .or-here[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.or-acts { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 4px 36px; }
-.or-acts[hidden] { display: none; }
-.or-acts .btn { min-height: 40px; }
+.or-put { border-style: dashed; }
+
 .or-grip:focus-visible, .or-main:focus-visible, .or-here:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.or-cut { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .78rem; margin: 4px 0; }
+
+.or-cut { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .76rem; margin: 2px 0; }
 .or-cut::before, .or-cut::after { content: ""; height: 1px; background: var(--line2, var(--line)); flex: 1; }
 .or-foot { margin-top: 16px; }
+
+.or-bar {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 92px); z-index: 70;
+  width: min(620px, calc(100% - 20px)); display: grid; gap: 8px; padding: 10px 12px;
+  border-radius: 16px; background: var(--surface); border: 1px solid var(--line2, var(--line)); color: var(--ink);
+  box-shadow: 0 12px 32px rgba(0,0,0,.28), 0 2px 8px rgba(0,0,0,.16);
+  animation: orbar .18s ease-out;
+}
+.or-bar-t { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.or-bar-t b { font-size: .95rem; }
+.or-bar-t small { color: var(--muted); font-size: .8rem; }
+.or-bar-b { display: flex; gap: 6px; flex-wrap: wrap; }
+.or-bar-b .btn { min-height: 40px; }
+@keyframes orbar { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
 .ex-ord { color: var(--muted); font-weight: 500; }
 .ex-ord:hover { color: var(--ink); }
 .pi-n small.pi-o { display: block; font-weight: 400; font-size: .8rem; }
 @media (max-width: 420px) {
   .or-here { padding: 0 10px; }
-  .or-acts { padding-left: 0; }
+  .or-n { width: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .or-row, .or-here { transition: none; } }
-.or-row.escluso { background: transparent; border-style: dashed; }
-.or-row.escluso .or-t b { color: var(--muted); font-weight: 500; text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
-.or-row.escluso .or-lab { color: var(--ink); }
-.or-acts .or-x { margin-left: auto; }
-@media (max-width: 420px) { .or-acts .or-x { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .or-row, .or-here, .or-ck { transition: none; } .or-bar { animation: none; } }
+.ordine.selmode .or-row { grid-template-columns: minmax(0, 1fr) auto; padding-left: 8px; }
+.ordine.selmode .or-grip { display: none; }
+.or-put { min-width: 64px; }
 
 </style>
 <script>
@@ -1817,8 +1846,8 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 <div id="layer"></div>
 <div id="overlay"></div>
 <script>
-const VERSION = "2.12";
-const CACHES = {"analisi": "byble-analisi-697a12ab", "chimica": "byble-chimica-a0a413e4", "informatica": "byble-informatica-193154f1", "pdfjs": "byble-pdfjs-4463aee3", "py": "byble-python-0.29.5", "ocr": "byble-ocr-7.0.0", "data": "byble-data-2696fdd5", "core": "byble-core-47d1b376"};
+const VERSION = "2.13";
+const CACHES = {"analisi": "byble-analisi-697a12ab", "chimica": "byble-chimica-a0a413e4", "informatica": "byble-informatica-193154f1", "pdfjs": "byble-pdfjs-4463aee3", "py": "byble-python-0.29.5", "ocr": "byble-ocr-7.0.0", "data": "byble-data-2696fdd5", "core": "byble-core-bbdf3343"};
 const FILES = {"analisi": ["", "esame.json", "quiz.json", "teoria.pdf"], "chimica": ["", "adv.json", "adv2.json", "bank.json", "bank2.json", "teoria.pdf", "teoria2.pdf"], "informatica": ["", "bank.json"], "pdfjs": ["pdf.worker.min.js", "pdf.min.js"], "py": ["informatica/py/pyodide-lock.json", "informatica/py/pyodide.asm.js", "informatica/py/pyodide.asm.wasm", "informatica/py/pyodide.js", "informatica/py/python_stdlib.zip"], "ocr": ["ita.traineddata.gz", "tesseract-core-lstm.wasm.js", "tesseract-core-relaxedsimd-lstm.wasm.js", "tesseract-core-simd-lstm.wasm.js", "tesseract.min.js", "worker.min.js"], "data": ["search.json"]};
 const META = {"parts": {"a": {"s": "analisi", "file": "analisi/quiz.json", "key": "analisi1-eserciziario-v1", "pre": "", "name": "Analisi 1", "topics": [[1, "Equazioni e disequazioni", 500], [2, "Logica e insiemi", 500], [3, "Induzione, sup e inf", 500], [4, "Complessi: forme e operazioni", 500], [5, "Complessi: radici, equazioni, luoghi", 500], [6, "Funzioni: dominio e proprietà", 500], [7, "Funzioni elementari e grafici", 500], [8, "Successioni", 500], [9, "Limiti di funzioni", 500], [10, "Continuità", 500], [11, "Funzioni continue su intervalli", 500], [12, "Simboli di Landau e ordini", 500], [13, "Derivate", 500], [14, "Teoremi e De l’Hôpital", 500], [15, "Monotonia, massimi e minimi", 500], [16, "Taylor e sviluppi", 500], [17, "Limiti con Taylor", 500], [18, "Convessità e studio di funzione", 500], [19, "Integrali: primitive e calcolo", 500], [20, "Aree, impropri, funzioni integrali", 500]]}, "c1": {"s": "chimica", "file": "chimica/bank.json", "key": "chimica-eserciziario-v1", "pre": "", "name": "Chimica · 1° itinere", "topics": [[1, "Struttura dell'atomo: particelle, isotopi, ioni", 500], [2, "Massa atomica, isotopi e reazioni nucleari", 500], [3, "Radiazione, atomo di Bohr e meccanica quantistica", 500], [4, "Numeri quantici e orbitali", 500], [5, "Configurazione elettronica", 500], [6, "Proprietà periodiche", 500], [7, "Numero di ossidazione", 500], [8, "Nomenclatura: dalla formula al nome", 500], [9, "Nomenclatura: dal nome alla formula e reazioni di formazione", 500], [10, "Legame ionico e covalente: polarità ed energia reticolare", 500], [11, "Strutture di Lewis, cariche formali e risonanza", 500], [12, "Geometria molecolare (VSEPR) e polarità", 500], [13, "Ibridazione, legami sigma e pi greco, orbitali molecolari", 500], [14, "Forze intermolecolari e solidi", 500], [15, "La mole: massa molare, moli e numero di particelle", 500], [16, "Composizione percentuale, formula minima e molecolare", 500], [17, "Bilanciamento delle reazioni e redox", 500], [18, "Stechiometria: relazioni ponderali, limitante, resa e purezza", 500], [19, "Soluzioni: concentrazioni, diluizioni, neutralizzazione e precipitazione", 500], [20, "I gas: leggi, equazione di stato, miscele, teoria cinetica e gas reali", 500]]}, "c1a": {"s": "chimica", "file": "chimica/adv.json", "key": "chimica-eserciziario-v1", "pre": "a", "name": "Chimica · 1° itinere, avanzato", "topics": [[1, "Struttura dell'atomo: particelle, isotopi, ioni", 343], [2, "Massa atomica, isotopi e reazioni nucleari", 278], [3, "Radiazione, atomo di Bohr e meccanica quantistica", 317], [4, "Numeri quantici e orbitali", 369], [5, "Configurazione elettronica", 350], [6, "Proprietà periodiche", 397], [7, "Numero di ossidazione", 368], [8, "Nomenclatura: dalla formula al nome", 280], [9, "Nomenclatura: dal nome alla formula e reazioni di formazione", 340], [10, "Legame ionico e covalente: polarità ed energia reticolare", 399], [11, "Strutture di Lewis, cariche formali e risonanza", 379], [12, "Geometria molecolare (VSEPR) e polarità", 324], [13, "Ibridazione, legami sigma e pi greco, orbitali molecolari", 303], [14, "Forze intermolecolari e solidi", 376], [15, "La mole: massa molare, moli e numero di particelle", 392], [16, "Composizione percentuale, formula minima e molecolare", 277], [17, "Bilanciamento delle reazioni e redox", 403], [18, "Stechiometria: relazioni ponderali, limitante, resa e purezza", 281], [19, "Soluzioni: concentrazioni, diluizioni, neutralizzazione e precipitazione", 278], [20, "I gas: leggi, equazione di stato, miscele, teoria cinetica e gas reali", 579]]}, "c2": {"s": "chimica", "file": "chimica/bank2.json", "key": "chimica-eserciziario-it2-v2", "pre": "", "name": "Chimica · 2° itinere", "topics": [[1, "Idrocarburi: formule, isomeria e nomenclatura", 500], [2, "Gruppi funzionali e reazioni organiche", 500], [3, "Combustione e analisi elementare", 500], [4, "Liquidi, forze intermolecolari e tensione di vapore", 500], [5, "Solidi cristallini", 500], [6, "Passaggi di stato e diagrammi di stato", 500], [7, "Calore, lavoro e calorimetria", 500], [8, "Termochimica: legge di Hess, entalpie di formazione, Born-Haber", 500], [9, "Entropia ed energia libera", 500], [10, "Soluzioni: concentrazioni, Raoult, liquidi volatili, Henry", 500], [11, "Proprietà colligative ed elettroliti", 500], [12, "Velocità e leggi cinetiche", 500], [13, "Primo ordine, Arrhenius e catalisi", 500], [14, "Costante di equilibrio e tabelle ICE", 500], [15, "Quoziente di reazione, Le Châtelier ed equilibri eterogenei", 500], [16, "Acidi e basi: il pH", 500], [17, "Sali, neutralizzazione e idrolisi", 500], [18, "Tamponi e titolazioni", 500], [19, "Solubilità e prodotto di solubilità", 500], [20, "Elettrochimica: pile, Nernst, elettrolisi", 500]]}, "c2a": {"s": "chimica", "file": "chimica/adv2.json", "key": "chimica-eserciziario-it2-v2", "pre": "a", "name": "Chimica · 2° itinere, avanzato", "topics": [[1, "Idrocarburi: formule, isomeria e nomenclatura", 354], [2, "Gruppi funzionali e reazioni organiche", 353], [3, "Combustione e analisi elementare", 351], [4, "Liquidi, forze intermolecolari e tensione di vapore", 352], [5, "Solidi cristallini", 354], [6, "Passaggi di stato e diagrammi di stato", 352], [7, "Calore, lavoro e calorimetria", 353], [8, "Termochimica: legge di Hess, entalpie di formazione, Born-Haber", 351], [9, "Entropia ed energia libera", 353], [10, "Soluzioni: concentrazioni, Raoult, liquidi volatili, Henry", 354], [11, "Proprietà colligative ed elettroliti", 354], [12, "Velocità e leggi cinetiche", 352], [13, "Primo ordine, Arrhenius e catalisi", 353], [14, "Costante di equilibrio e tabelle ICE", 352], [15, "Quoziente di reazione, Le Châtelier ed equilibri eterogenei", 355], [16, "Acidi e basi: il pH", 357], [17, "Sali, neutralizzazione e idrolisi", 353], [18, "Tamponi e titolazioni", 354], [19, "Solubilità e prodotto di solubilità", 351], [20, "Elettrochimica: pile, Nernst, elettrolisi", 357]]}, "i": {"s": "informatica", "file": "informatica/bank.json", "key": "informatica-eserciziario-v1", "pre": "", "name": "Informatica", "topics": [[1, "Basi e conversioni", 292], [2, "Interi con segno", 323], [3, "Somme e overflow", 203], [4, "Quanti bit: codifiche, memorie e bus", 185], [5, "CPU, memoria e software", 86], [6, "Python: concetti e “che cosa stampa?”", 444], [7, "F1 Raggruppa e accumula", 44], [8, "F2 Classifica e ordinamento", 43], [9, "F3 Filtra con condizioni", 34], [10, "F4 Tabella di traduzione", 31], [11, "F5 Griglia", 41], [12, "F6 Simulazione passo dopo passo", 33], [13, "F7 Catena", 21], [14, "F8 File con formati speciali", 44], [15, "F9 Orari e date", 42], [16, "F10 Liste e funzioni", 32]]}}, "traces": {"analisi": 100, "informatica": 27}, "learn": {"lessons": [["L01", "Il primo programma", ["L01-1", "L01-2", "L01-3"]], ["L02", "Variabili, numeri e input", ["L02-1", "L02-2", "L02-3", "L02-4"]], ["L03", "Stringhe e stampe ordinate", ["L03-1", "L03-2", "L03-3", "L03-4"]], ["L04", "Decisioni: if, elif, else", ["L04-1", "L04-2", "L04-3", "L04-4", "L04-5"]], ["L05", "Ripetere: il ciclo while", ["L05-1", "L05-2", "L05-3", "L05-4", "L05-5"]], ["L06", "Ripetere: il ciclo for e range", ["L06-1", "L06-2", "L06-3", "L06-4", "L06-5"]], ["L07", "Funzioni", ["L07-1", "L07-2", "L07-3", "L07-4"]], ["L08", "Liste", ["L08-1", "L08-2", "L08-3", "L08-4"]], ["L09", "Tabelle: liste di liste", ["L09-1", "L09-2", "L09-3", "L09-4"]], ["L10", "Leggere e scrivere file", ["L10-1", "L10-2", "L10-3", "L10-4"]], ["L11", "Errori ed eccezioni", ["L11-1", "L11-2", "L11-3", "L11-4"]], ["L12", "Dizionari", ["L12-1", "L12-2", "L12-3", "L12-4"]], ["L13", "Insiemi, tuple e ordinamento", ["L13-1", "L13-2", "L13-3", "L13-4"]], ["L14", "Dalla traccia al programma", ["L14-1", "L14-2", "L14-3", "L14-4"]]]}, "imp": {"analisi": [["a1", "Chi vince all’infinito", 0, 1], ["a2", "o-piccolo: scrivere «roba trascurabile»", 0, 2], ["a3", "I limiti notevoli scritti con l’o-piccolo", 0, 3], ["a4", "Due forme da riconoscere: 1^∞ e ∞ - ∞", 0, 4], ["b1", "La derivata è la pendenza della tangente", 0, 5], ["b2", "Le derivate da sapere e le prime regole", 0, 6], ["b3", "Prodotto e quoziente", 0, 7], ["b4", "La funzione composta: fuori per dentro", 0, 8], ["c1", "Taylor: il polinomio che imita la funzione", 0, 9], ["c2", "Gli sviluppi da sapere (e la sostituzione)", 0, 10], ["c3", "Moltiplicare due sviluppi", 0, 11], ["c4", "Limiti con Taylor: il metodo completo", 0, 12]], "chimica": [["k1", "Protoni, neutroni ed elettroni", 1, 1], ["k2", "La massa atomica media", 1, 2], ["k3", "La configurazione elettronica", 1, 3], ["k4", "Il numero di ossidazione", 1, 4], ["k5", "Dalla formula alla forma: VSEPR", 1, 5], ["k6", "La mole: grammi, moli, particelle", 1, 6], ["k7", "Percentuali e formula minima", 1, 7], ["k8", "Bilanciare una reazione", 1, 8], ["k9", "Reagente limitante e resa", 1, 9], ["k10", "Molarità e diluizioni", 1, 10], ["k11", "I gas: PV = nRT", 1, 11], ["m1", "Calorimetria: q = m c ΔT", 2, 1], ["m2", "Entalpie di formazione e legge di Hess", 2, 2], ["m3", "Spontaneità: ΔG = ΔH − TΔS", 2, 3], ["m4", "Cinetica del primo ordine", 2, 4], ["m5", "Equilibrio: Kc e tabella ICE", 2, 5], ["m6", "Il pH di acidi e basi", 2, 6], ["m7", "I tamponi", 2, 7], ["m8", "Solubilità e Kps", 2, 8], ["m9", "Pile ed equazione di Nernst", 2, 9]]}, "t270": {"chimica": 101, "analisi": 116}, "weights": {"a": {"1": 0.0871, "2": 0.0266, "3": 0.0377, "4": 0.0503, "5": 0.0326, "6": 0.0262, "7": 0.0134, "8": 0.0314, "9": 0.0617, "10": 0.0471, "11": 0.0225, "12": 0.0413, "13": 0.0854, "14": 0.0359, "15": 0.1255, "16": 0.0443, "17": 0.023, "18": 0.0696, "19": 0.0809, "20": 0.0575}, "c1": {"1": 0.0163, "2": 0.005, "3": 0.0163, "4": 0.0838, "5": 0.05, "6": 0.05, "7": 0.05, "8": 0.0275, "9": 0.05, "10": 0.0725, "11": 0.05, "12": 0.0275, "13": 0.0163, "14": 0.0838, "15": 0.0725, "16": 0.005, "17": 0.0612, "18": 0.05, "19": 0.005, "20": 0.2075}, "c2": {"1": 0.0627, "2": 0.0558, "3": 0.0419, "4": 0.0488, "5": 0.0627, "6": 0.0488, "7": 0.0558, "8": 0.0419, "9": 0.0558, "10": 0.0327, "11": 0.0627, "12": 0.0188, "13": 0.0258, "14": 0.0188, "15": 0.0696, "16": 0.1135, "17": 0.0858, "18": 0.0327, "19": 0.0119, "20": 0.0535}, "i": {"1": 0.0316, "2": 0.1075, "3": 0.0822, "4": 0.0822, "5": 0.0695, "6": 0.0695, "7": 0.0759, "8": 0.0681, "9": 0.0836, "10": 0.0604, "11": 0.0372, "12": 0.0527, "13": 0.014, "14": 0.0681, "15": 0.0372, "16": 0.0604}}, "wsrc": {"a": "413 domande del prof e 28 tracce d’esame vere", "c1": "80 domande delle prove passate", "c2": "65 domande del prof e una prova d’esame vera", "i": "32 domande di teoria d’esame e 27 tracce"}};
 </script>
@@ -4721,6 +4750,7 @@ function setTab(t) {
   document.querySelectorAll('#dock [data-dock]').forEach(b => { if (b.dataset.dock === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
 function go(v) {
+  const ob = document.getElementById('or-bar'); if (ob) ob.remove();
   if ((view.v === 'coach' || view.v === 'megarun') && v.v !== view.v) { stopVoice(); clearInterval(MG.timer); refreshGame(); }
   if (v.v !== view.v) { main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); }
   view = v;
@@ -4860,59 +4890,88 @@ function ordLabel(sid, it) {
   const n = O.ex.size, xs = n ? ' · ' + n + (n === 1 ? ' escluso' : ' esclusi') : '';
   return (O.cur ? 'Stai studiando ' + O.cur.title : O.custom ? 'Il tuo ordine' : 'Ordine del corso') + xs;
 }
+const ORD_CK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function renderOrdine() {
   const c = coach(), sid = view.sid || 'chimica', it = sid === 'chimica' ? (view.it || c.plan.it) : 1;
-  const r = readiness(sid, it), pid = r.pid, O = ordInfo(pid, r.T), open = view.open != null ? String(view.open) : null;
-  let h = '<div class="narrow ordine"><button class="btn ghost" id="or-back">← ' + (view.from === 'piano' ? 'Il tuo piano' : 'Oggi') + '</button>';
-  h += '<h1>Ordine di studio</h1><p class="muted">Metti gli argomenti nell’ordine in cui li studi e tocca <b>Sono qui</b> su quello che stai facendo adesso. Nella sessione di Oggi metà degli esercizi nuovi saranno su quell’argomento e gli altri ti fanno ripassare quelli che vengono prima, partendo dai più recenti. Quelli dopo non te li propongo finché non ci arrivi. Tocca un argomento per spostarlo o per escluderlo dalla ripetizione: gli esclusi non escono più nella sessione di Oggi, né tra gli esercizi nuovi né tra gli errori da ripassare.</p>';
-  h += '<div class="tabs or-tabs" role="group" aria-label="Materia">' + SUBJS.map(x => '<button data-osid="' + x.id + '" aria-pressed="' + (x.id === sid) + '">' + esc(x.short || x.name) + '</button>').join('') + '</div>';
+  const r = readiness(sid, it), pid = r.pid, O = ordInfo(pid, r.T);
+  const keys = O.list.map(t => String(t.k)), sel = new Set((view.sel || []).map(String).filter(k => keys.includes(k))), selMode = sel.size > 0;
+  const cur = O.cur ? String(O.cur.k) : null, ciL = O.cur ? O.list.indexOf(O.cur) : -1;
+  let h = '<div class="narrow ordine' + (selMode ? ' selmode' : '') + '"><button class="btn ghost" id="or-back">← ' + (view.from === 'piano' ? 'Il tuo piano' : 'Oggi') + '</button>';
+  h += '<h1>Ordine di studio</h1><p class="muted">Tocca gli argomenti che vuoi spostare, anche più di uno, e scegli dove metterli. Su quello che stai studiando adesso tocca <b>Sono qui</b>: Oggi ti propone soprattutto quello, ti fa ripassare quelli che vengono prima e lascia fuori quelli dopo.</p>';
+  h += '<div class="tabs or-tabs" role="group" aria-label="Materia">' + SUBJS.map(x => '<button data-osid="' + x.id + '" aria-pressed="' + (x.id === sid) + '">' + esc(x.name) + '</button>').join('') + '</div>';
   if (sid === 'chimica') h += '<div class="tabs or-tabs" role="group" aria-label="Itinere">' + [1, 2].map(n => '<button data-oit="' + n + '" aria-pressed="' + (it === n) + '">' + n + '° itinere</button>').join('') + '</div>' + (it !== c.plan.it ? '<p class="muted small or-note">Ora prepari il ' + c.plan.it + '° itinere: quest’ordine conterà quando passerai al ' + it + '°.</p>' : '');
   if (c.sess && c.sess.pos > 0 && c.sess.date === dkey()) h += '<p class="muted small or-note">La sessione di oggi è già cominciata: il nuovo ordine vale dalla prossima.</p>';
   h += '<ol class="or-list" id="or-list">';
-  const ciL = O.cur ? O.list.indexOf(O.cur) : -1;
   O.list.forEach((t, i) => {
-    const exd = O.ex.has(String(t.k)), state = exd ? 'escluso' : ciL < 0 ? '' : i < ciL ? 'prima' : i === ciL ? 'ora' : 'dopo', isOpen = open === String(t.k);
-    const prog = t.seen ? t.seen + ' esercizi su ' + Math.min(60, t.n) + (t.ok + t.bad ? ' · ' + Math.round(100 * t.ok / (t.ok + t.bad)) + '% giusti' : '') : 'non ancora iniziato';
+    const k = String(t.k), exd = O.ex.has(k), on = sel.has(k);
+    const state = exd ? 'escluso' : ciL < 0 ? '' : i < ciL ? 'prima' : i === ciL ? 'ora' : 'dopo';
     const lab = { ora: 'lo stai studiando', dopo: 'più avanti', prima: 'da ripassare', escluso: 'escluso dalla ripetizione' }[state];
-    h += '<li class="or-row' + (state ? ' ' + state : '') + (isOpen ? ' open' : '') + '" data-k="' + t.k + '">' +
-      '<button class="or-grip" data-grip aria-label="Sposta ' + esc(t.title) + ': trascinalo, oppure usa le frecce su e giù">' + ORD_GRIP + '</button>' +
-      '<button class="or-main" data-more aria-expanded="' + isOpen + '"><span class="or-n num">' + (i + 1) + '</span><span class="or-t"><b>' + esc(t.title) + '</b><small>' + (lab ? '<span class="or-lab">' + lab + '</span> · ' : '') + esc(prog) + '</small></span></button>' +
-      (exd ? '<button class="or-here or-back" data-incl>Rimetti</button>' : '<button class="or-here" data-here aria-pressed="' + (state === 'ora') + '">' + (state === 'ora' ? 'Sei qui' : 'Sono qui') + '</button>') +
-      '<div class="or-acts"' + (isOpen ? '' : ' hidden') + '><button class="btn sm" data-mv="top"' + (i ? '' : ' disabled') + '>In cima</button><button class="btn sm" data-mv="-1"' + (i ? '' : ' disabled') + '>Su</button><button class="btn sm" data-mv="1"' + (i < O.list.length - 1 ? '' : ' disabled') + '>Giù</button><button class="btn sm" data-mv="end"' + (i < O.list.length - 1 ? '' : ' disabled') + '>In fondo</button>' + (exd ? '<button class="btn sm" data-incl>Rimetti nella ripetizione</button>' : '<button class="btn sm or-x" data-excl>Escludi dalla ripetizione</button>') + '</div></li>';
-    if (state === 'ora' && O.list.slice(i + 1).some(x => !O.ex.has(String(x.k)))) h += '<li class="or-cut" aria-hidden="true"><span>da qui in poi: più avanti</span></li>';
+    const meta = t.seen ? t.seen + ' su ' + Math.min(60, t.n) + (t.ok + t.bad ? ' · ' + Math.round(100 * t.ok / (t.ok + t.bad)) + '% giusti' : '') : 'da iniziare';
+    let side;
+    if (selMode) side = on ? '' : '<button class="or-here or-put" data-put aria-label="Metti qui, sopra ' + esc(t.title) + '">↑ Qui</button>';
+    else if (exd) side = '<button class="or-here" data-incl>Rimetti</button>';
+    else side = '<button class="or-here" data-here aria-pressed="' + (state === 'ora') + '">' + (state === 'ora' ? 'Sei qui' : 'Sono qui') + '</button>';
+    h += '<li class="or-row' + (state ? ' ' + state : '') + (on ? ' sel' : '') + '" data-k="' + k + '">' +
+      '<button class="or-grip" data-grip aria-label="Trascina ' + esc(t.title) + ', oppure spostalo con le frecce su e giù">' + ORD_GRIP + '</button>' +
+      '<button class="or-main" data-pick aria-pressed="' + on + '" aria-label="' + esc((i + 1) + '. ' + t.title + (lab ? ', ' + lab : '') + '. ' + (on ? 'Selezionato' : 'Tocca per selezionarlo')) + '"><span class="or-ck" aria-hidden="true">' + ORD_CK + '</span><span class="or-n num" aria-hidden="true">' + (i + 1) + '</span><span class="or-t" aria-hidden="true"><b>' + esc(t.title) + '</b><small>' + (lab ? '<span class="or-lab">' + lab + '</span> · ' : '') + esc(meta) + '</small></span></button>' + side + '</li>';
+    if (!selMode && state === 'ora' && O.list.slice(i + 1).some(x => !O.ex.has(String(x.k)))) h += '<li class="or-cut" aria-hidden="true"><span>da qui in poi: più avanti</span></li>';
   });
-  h += '</ol><div class="co-act or-foot">' + (O.ex.size ? '<button class="btn ghost" id="or-allin">Rimetti tutti gli esclusi</button>' : '') + (O.custom ? '<button class="btn ghost" id="or-reset">Torna all’ordine del corso</button>' : '') + '<button class="btn primary" id="or-ok">Fatto</button></div></div>';
+  h += '</ol>';
+  let bar = '';
+  if (selMode) {
+    const n = sel.size, anyIn = [...sel].some(k => !O.ex.has(k)), anyEx = [...sel].some(k => O.ex.has(k));
+    bar = '<div class="or-bar-t"><b>' + n + (n === 1 ? ' selezionato' : ' selezionati') + '</b><small>Tocca «↑ Qui» sull’argomento sopra cui metterli, oppure:</small></div>' +
+      '<div class="or-bar-b"><button class="btn sm primary" data-bmv="top">In cima</button><button class="btn sm primary" data-bmv="end">In fondo</button>' +
+      (anyIn ? '<button class="btn sm" data-bex>Escludi</button>' : '') + (anyEx ? '<button class="btn sm" data-bin>Rimetti</button>' : '') +
+      '<button class="btn sm ghost" data-bx>Annulla</button></div>';
+  } else {
+    h += '<div class="co-act or-foot">' + (O.ex.size ? '<button class="btn ghost" id="or-allin">Rimetti tutti gli esclusi</button>' : '') + (O.custom ? '<button class="btn ghost" id="or-reset">Torna all’ordine del corso</button>' : '') + '<button class="btn primary" id="or-ok">Fatto</button></div>';
+  }
+  h += '</div>';
   main.innerHTML = h;
-  const keys = O.list.map(t => t.k), cur = O.cur ? O.cur.k : null, list = $('#or-list');
-  const redraw = (focusK, sel) => { const y = window.scrollY; renderOrdine(); window.scrollTo(0, y); if (focusK != null) { const b = main.querySelector('.or-row[data-k="' + focusK + '"] ' + (sel || '[data-more]')); if (b) b.focus({ preventScroll: true }); } };
-  const commit = (order, cu, focusK, sel) => { ordSave(pid, { o: order.map(Number), cur: cu == null ? null : +cu }); redraw(focusK, sel); };
-  const move = (k, mv, sel) => {
-    const o = keys.slice(), i = o.findIndex(x => String(x) === String(k)); if (i < 0) return;
-    const [x] = o.splice(i, 1), j = mv === 'top' ? 0 : mv === 'end' ? o.length : Math.max(0, Math.min(o.length, i + mv));
-    o.splice(j, 0, x); if (!sel) view.open = k; commit(o, cur, k, sel);
+  /* la barra sta fuori da main, che durante l'animazione d'entrata ha una trasformazione */
+  const ob = document.getElementById('or-bar'); if (ob) ob.remove();
+  if (bar) { const d = document.createElement('div'); d.id = 'or-bar'; d.className = 'or-bar'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Sposta gli argomenti selezionati'); d.innerHTML = bar; document.body.appendChild(d); }
+  const list = $('#or-list');
+  const redraw = (focusK, selr) => { const y = window.scrollY; renderOrdine(); window.scrollTo(0, y); if (focusK != null) { const b = main.querySelector('.or-row[data-k="' + focusK + '"] ' + (selr || '[data-pick]')); if (b) b.focus({ preventScroll: true }); } };
+  const save = (o, focusK, selr) => { ordSave(pid, o); redraw(focusK, selr); };
+  /* sposta il gruppo selezionato (nel suo ordine) in cima, in fondo o davanti a un argomento */
+  const moveGroup = (ks, where) => {
+    const group = keys.filter(k => ks.has(k)), rest = keys.filter(k => !ks.has(k));
+    const at = where === 'top' ? 0 : where === 'end' ? rest.length : Math.max(0, rest.indexOf(String(where)));
+    rest.splice(at, 0, ...group);
+    view.sel = [];
+    save({ o: rest.map(Number) }, group[0]);
+    G.gtoast(group.length === 1 ? 'Spostato.' : 'Spostati ' + group.length + ' argomenti.');
   };
+  const toggle = k => { const s2 = new Set(sel); if (s2.has(k)) s2.delete(k); else s2.add(k); view.sel = [...s2]; redraw(k); };
   main.querySelectorAll('[data-osid]').forEach(b => b.onclick = () => go({ v: 'ordine', sid: b.dataset.osid, from: view.from, keepScroll: true }));
-  main.querySelectorAll('[data-oit]').forEach(b => b.onclick = () => { view.it = +b.dataset.oit; view.open = null; renderOrdine(); });
+  main.querySelectorAll('[data-oit]').forEach(b => b.onclick = () => { view.it = +b.dataset.oit; view.sel = []; renderOrdine(); });
   list.querySelectorAll('.or-row').forEach(row => {
     const k = row.dataset.k;
-    row.querySelector('[data-more]').onclick = () => { const on = row.classList.toggle('open'); row.querySelector('.or-acts').hidden = !on; row.querySelector('[data-more]').setAttribute('aria-expanded', on); view.open = on ? k : null; };
-    row.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => move(k, isNaN(+b.dataset.mv) ? b.dataset.mv : +b.dataset.mv));
-    row.querySelectorAll('[data-excl]').forEach(b => b.onclick = () => { const x = [...O.ex, k].map(Number); view.open = null; ordSave(pid, { x, cur: String(cur) === k ? null : cur }); redraw(k, '[data-incl]'); G.gtoast('Escluso: non te lo propongo più nella ripetizione.'); });
-    row.querySelectorAll('[data-incl]').forEach(b => b.onclick = () => { const x = [...O.ex].filter(y => y !== k).map(Number); view.open = null; ordSave(pid, { x }); redraw(k, '[data-more]'); G.gtoast('Rimesso nella ripetizione.'); });
-    const hb = row.querySelector('[data-here]'); if (hb) hb.onclick = () => { const off = String(cur) === k; view.open = null; commit(keys, off ? null : k, k, '[data-here]'); G.gtoast(off ? 'Va bene: ti propongo di nuovo tutti gli argomenti.' : 'Fatto: la sessione di Oggi parte da qui.'); };
+    row.querySelector('[data-pick]').onclick = () => toggle(k);
+    const pb = row.querySelector('[data-put]'); if (pb) pb.onclick = () => moveGroup(sel, k);
+    const ib = row.querySelector('[data-incl]'); if (ib) ib.onclick = () => { save({ x: [...O.ex].filter(y => y !== k).map(Number) }, k, '[data-here]'); G.gtoast('Rimesso nella ripetizione.'); };
+    const hb = row.querySelector('[data-here]'); if (hb) hb.onclick = () => { const off = cur === k; save({ o: keys.map(Number), cur: off ? null : +k }, k, '[data-here]'); G.gtoast(off ? 'Va bene: ti propongo di nuovo tutti gli argomenti.' : 'Fatto: la sessione di Oggi parte da qui.'); };
     const g = row.querySelector('[data-grip]');
-    g.onkeydown = e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); move(k, e.key === 'ArrowUp' ? -1 : 1, '[data-grip]'); } };
+    g.onkeydown = e => {
+      if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      const o = keys.slice(), i = o.indexOf(k), j = i + (e.key === 'ArrowUp' ? -1 : 1); if (j < 0 || j >= o.length) return;
+      o.splice(i, 1); o.splice(j, 0, k); save({ o: o.map(Number) }, k, '[data-grip]');
+    };
+    /* trascinare dalla maniglia; un tocco senza trascinare seleziona l'argomento */
     g.onpointerdown = e => {
       if (e.button) return;
       e.preventDefault();
-      const rows = () => [...list.querySelectorAll('.or-row')];
-      list.querySelectorAll('.or-cut').forEach(x => x.remove());
-      row.classList.add('drag'); list.classList.add('dragging');
-      const pidp = e.pointerId;
+      const pidp = e.pointerId, y0 = e.clientY, rows = () => [...list.querySelectorAll('.or-row')];
+      let moved = false;
       const onMove = ev => {
         if (ev.pointerId !== pidp) return;
         ev.preventDefault();
-        const y = ev.clientY; let put = false;
+        const y = ev.clientY;
+        if (!moved) { if (Math.abs(y - y0) < 6) return; moved = true; list.querySelectorAll('.or-cut').forEach(x => x.remove()); row.classList.add('drag'); list.classList.add('dragging'); }
+        let put = false;
         for (const o of rows()) { if (o === row) continue; const b = o.getBoundingClientRect(); if (y < b.top + b.height / 2) { if (row.nextElementSibling !== o) list.insertBefore(row, o); put = true; break; } }
         if (!put && list.lastElementChild !== row) list.appendChild(row);
         if (y < 90) window.scrollBy(0, -14); else if (y > window.innerHeight - 120) window.scrollBy(0, 14);
@@ -4921,16 +4980,27 @@ function renderOrdine() {
         if (ev && ev.pointerId !== pidp) return;
         window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp);
         row.classList.remove('drag'); list.classList.remove('dragging');
+        if (!moved) { if (ev && ev.type === 'pointerup') toggle(k); return; }
         const order = rows().map(x => x.dataset.k);
-        if (order.join() === keys.join()) redraw(); else commit(order, cur, k, '[data-grip]');
+        if (order.join() === keys.join()) redraw(); else save({ o: order.map(Number) }, k, '[data-grip]');
       };
       window.addEventListener('pointermove', onMove, { passive: false }); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onUp);
     };
   });
-  const back = () => go(view.from === 'piano' ? { v: 'piano' } : { v: 'oggi' });
-  $('#or-back').onclick = $('#or-ok').onclick = back;
-  const ai = $('#or-allin'); if (ai) ai.onclick = () => { ordSave(pid, { x: [] }); view.open = null; redraw(); G.gtoast('Tutti gli argomenti sono di nuovo nella ripetizione.'); };
-  const rs = $('#or-reset'); if (rs) rs.onclick = () => { ordSave(pid, { o: null, cur: null }); view.open = null; redraw(); G.gtoast('È tornato l’ordine del corso.'); };
+  if (selMode) {
+    const B = $('#or-bar');
+    B.querySelectorAll('[data-bmv]').forEach(b => b.onclick = () => moveGroup(sel, b.dataset.bmv));
+    const bx = B.querySelector('[data-bex]'); if (bx) bx.onclick = () => { const x = [...new Set([...O.ex, ...sel])].map(Number); const f = keys.find(k => sel.has(k)); view.sel = []; save({ x, cur: cur && sel.has(cur) ? null : cur == null ? null : +cur }, f, '[data-incl]'); G.gtoast(sel.size === 1 ? 'Escluso dalla ripetizione.' : 'Esclusi dalla ripetizione: ' + sel.size + ' argomenti.'); };
+    const bi = B.querySelector('[data-bin]'); if (bi) bi.onclick = () => { const x = [...O.ex].filter(y => !sel.has(y)).map(Number); view.sel = []; save({ x }); G.gtoast('Rimessi nella ripetizione.'); };
+    B.querySelector('[data-bx]').onclick = () => { const f = [...sel][0]; view.sel = []; redraw(f); };
+    document.onkeydown = e => { if (e.key === 'Escape' && view.v === 'ordine' && (view.sel || []).length) { const f = [...sel][0]; view.sel = []; redraw(f); } };
+  } else {
+    const back = () => go(view.from === 'piano' ? { v: 'piano' } : { v: 'oggi' });
+    $('#or-ok').onclick = back;
+    const ai = $('#or-allin'); if (ai) ai.onclick = () => { save({ x: [] }); G.gtoast('Tutti gli argomenti sono di nuovo nella ripetizione.'); };
+    const rs = $('#or-reset'); if (rs) rs.onclick = () => { save({ o: null, cur: null }); G.gtoast('È tornato l’ordine del corso.'); };
+  }
+  $('#or-back').onclick = () => go(view.from === 'piano' ? { v: 'piano' } : { v: 'oggi' });
 }
 
 /* ---------------------------------------------------------------- uso senza rete */
