@@ -1237,6 +1237,9 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .lc-bar .lc-t { color: var(--muted) !important; }
 .lab-tabs button { color: var(--muted); }
 .lab-tabs .ro { color: var(--muted) !important; }
+/* laboratorio: «Esegui» era quasi invisibile (testo scuro su fondo scuro, bianco su bianco) */
+.lab-bar .btn.run { background: var(--ok) !important; color: var(--ok-ink) !important; }
+.lab-bar .btn.run:hover { background: color-mix(in srgb, var(--ok) 88%, var(--ink)) !important; }
 
 /* ===== Lavagna: soluzioni animate ===== */
 :root {

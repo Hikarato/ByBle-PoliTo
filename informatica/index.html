@@ -845,7 +845,7 @@ body.at-home .toast { bottom: calc(104px + env(safe-area-inset-bottom)); }
   --heat1: #d6e6ff; --heat2: #9cc4ff; --heat3: #4b96ff; --heat4: #1659c2;
   --grain-o: .035;
   --code-bg: #f7f9fd; --code-ink: #1b2640; --code-line: rgba(16, 30, 60, .1); --code-gut: #8a96b0; --code-act: rgba(31, 111, 224, .06);
-  --tk-kw: #c2185b; --tk-str: #2e7d32; --tk-com: #7b8aa6; --tk-num: #c25e00; --tk-fn: #1565c0; --tk-def: #8a5a00; --tk-std: #00796b; --tk-op: #4a5573;
+  --tk-kw: #c2185b; --tk-str: #2e7d32; --tk-com: #5f6d88; --tk-num: #c25e00; --tk-fn: #1565c0; --tk-def: #8a5a00; --tk-std: #00796b; --tk-op: #4a5573;
   --term-bg: #0b1220; --term-ink: #d6f5e3; --term-err: #ff8aa0; --term-dim: #7f8fae;
   --paper: #ffffff;
 }
@@ -1302,6 +1302,51 @@ body.trc-open { overflow: hidden; }
   .trc-b[data-a="first"], .trc-b[data-a="last"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .trc-ov, .trc { animation: none; } .trc-hl, .trc-hl2 { transition: none; } .trc-tab tr.chg th, .trc-tab tr.chg td { animation: none; background: color-mix(in srgb, var(--xp) 18%, transparent); } }
+
+/* ------------------------------------------------ tabelle e «riga per riga» nelle lezioni */
+.ltabw { overflow-x: auto; margin: 12px 0 16px; border: 1px solid var(--code-line); border-radius: 14px; }
+.ltab { border-collapse: collapse; width: 100%; font-size: .93rem; line-height: 1.5; }
+.ltab th, .ltab thead td { text-align: left; padding: 9px 14px; font-size: .82rem; color: var(--muted); font-weight: 700; background: var(--code-bg); border-bottom: 1px solid var(--code-line); }
+.ltab td { padding: 9px 14px; vertical-align: top; border-top: 1px solid var(--code-line); }
+.ltab tbody tr:first-child td { border-top: 0; }
+.ltab td:first-child { min-width: 9.5em; }
+.lrig { border-top: 1px solid var(--code-line); background: var(--surface); }
+.lrig > summary { cursor: pointer; padding: 11px 14px; font-weight: 700; font-size: .9rem; color: var(--accent); }
+.lrig > ol { list-style: none; margin: 0; padding: 0 14px 10px; }
+.lrig li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4px 18px; padding: 10px 0; margin: 0; border-top: 1px solid var(--code-line); }
+.lr-n { display: block; font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 3px; }
+.lrig .lr-c { min-width: 0; }
+.lrig .lr-c pre.code { margin: 0; padding: 0 0 0 1px; overflow: visible; border: 0; background: none; font-size: .82rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lr-h { font-size: .93rem; line-height: 1.55; min-width: 0; overflow-wrap: anywhere; }
+.lx .lrig { border: 1px solid var(--code-line); border-radius: 14px; margin: 12px 0; overflow: hidden; }
+.lx .lrig li { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 700px) { .lrig li { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .ltab thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ltab, .ltab tbody, .ltab tr, .ltab td { display: block; }
+  .ltab tr { padding: 10px 12px; border-top: 1px solid var(--code-line); }
+  .ltab tbody tr:first-child { border-top: 0; }
+  .ltab td { padding: 2px 0; border: 0; }
+  .ltab td:first-child { font-weight: 600; }
+  .ltab td:nth-child(n+3)::before { content: attr(data-h) ": "; color: var(--muted); font-size: .82rem; }
+}
+/* verifica: differenze di sola scrittura e «quasi» */
+.diffbox .vres.mid { background: rgba(255, 212, 121, .13); color: #ffdf9e; }
+.diffbox .vcases li.mid { background: rgba(255, 212, 121, .12); color: #ffdf9e; }
+.diffbox .vcases li.mid i { background: rgba(255, 212, 121, .24); }
+.diffbox tr.f td { background: rgba(255, 212, 121, .07); }
+.diffbox .vsoft, .diffbox .vconf p { margin: 0 0 8px; color: var(--term-ink); font-family: var(--font-body); line-height: 1.55; max-width: 68ch; }
+.diffbox .vhint { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(142, 203, 255, .1); color: #d6eaff; font-family: var(--font-body); line-height: 1.55; }
+.diffbox .vhint code { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.14); color: #fff; }
+.diffbox .vnotes { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; font-family: var(--font-body); color: var(--term-ink); }
+.diffbox .vnotes li { padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.05); display: grid; gap: 3px; }
+.diffbox .vnotes li b { font-weight: 600; }
+.diffbox .vnotes li.more { color: var(--term-dim); background: none; padding: 0 12px; }
+.diffbox .vn { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); align-items: baseline; }
+.diffbox .vn em { font-style: normal; font-size: .78rem; color: var(--term-dim); }
+.diffbox .vnotes code { background: none; border: 0; padding: 0; color: #fff; white-space: pre-wrap; overflow-wrap: anywhere; }
+.diffbox .vnotes i.sp { font-style: normal; color: #ffd479; }
+.diffbox .vconf { margin: 4px 0 12px; }
 </style>
 <style>
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -1632,6 +1677,9 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .lc-bar .lc-t { color: var(--muted) !important; }
 .lab-tabs button { color: var(--muted); }
 .lab-tabs .ro { color: var(--muted) !important; }
+/* laboratorio: «Esegui» era quasi invisibile (testo scuro su fondo scuro, bianco su bianco) */
+.lab-bar .btn.run { background: var(--ok) !important; color: var(--ok-ink) !important; }
+.lab-bar .btn.run:hover { background: color-mix(in srgb, var(--ok) 88%, var(--ink)) !important; }
 
 /* ===== Lavagna: soluzioni animate ===== */
 :root {
@@ -3208,6 +3256,163 @@ function LAVR() { try { return matchMedia('(prefers-reduced-motion: reduce)').ma
 const STEP_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h9M5 12h6M5 18h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 9.5l5 2.5-5 2.5z" fill="currentColor"/></svg>';
 </script>
 <script>"use strict";
+/* ===================================================================== Confronto tra output e soluzione
+   Esito: 'ok'    identico (a parte spazi in fondo alle righe)
+          'fmt'   stesso contenuto, cambia solo come è scritto: spazi, righe vuote, maiuscole e punteggiatura delle etichette, decimali in più → superato
+          'quasi' i dati sono giusti ma cambiano le parole, ci sono righe in più o pochi decimali → lo conferma lo studente
+          'no'    il contenuto è diverso
+   Le «etichette» sono le parole scritte tra virgolette nel programma: solo su quelle si perdona la maiuscola.
+   Le mappe di caratteri (*, #, ..) si confrontano sempre esatte: lì gli spazi e i simboli SONO il risultato. */
+const CMP = (function () {
+  const deacc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function norm(s) { return String(s).replace(/\r/g, '').split('\n').map(l => l.replace(/\s+$/, '')).join('\n').replace(/\n+$/, ''); }
+  /* parole tra virgolette nel codice (senza le parti {…} delle f-string e senza commenti) */
+  function labels(code) {
+    const W = new Set(); if (!code) return W;
+    const re = /#[^\n]*|([rRbBfFuU]{0,2})("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')/g; let m;
+    while ((m = re.exec(code))) {
+      if (!m[2]) continue;
+      let t = m[2].replace(/^("""|'''|"|')|("""|'''|"|')$/g, '').replace(/\\[ntr]/g, ' ');
+      if (/f/i.test(m[1])) t = t.replace(/\{\{|\}\}/g, ' ').replace(/\{[^{}]*\}/g, ' ');
+      for (const w of deacc(t).match(/\p{L}+/gu) || []) W.add(w.toLowerCase());
+    }
+    return W;
+  }
+  const TOK = /(?<![\p{L}\d.])[-+\u2212]?\d+(?:\.\d+)?(?:e[-+]?\d+)?(?![\d])|\d+(?:\.\d+)?|\p{L}+|[^\s\p{L}\d]/gu;
+  const IGN = /^[.,;:!?'"’‘“”`´()\[\]{}|\-–—_=\/\\→~…]$/;
+  function toks(line) {
+    const out = [];
+    for (const t of deacc(line.replace(/([eEaAiIoOuU])['’`](?![\p{L}])/gu, '$1')).match(TOK) || []) {
+      if (IGN.test(t)) continue;
+      if (/\d/.test(t)) {
+        const b = t.replace(/^[-+\u2212]/, '');
+        if (/^0\d/.test(b)) { out.push({ k: 'w', s: b, l: b, z: 1 }); continue; }
+        const d = b.match(/\.(\d+)/);
+        out.push({ k: 'n', v: parseFloat(t.replace('\u2212', '-')), d: d ? d[1].length : 0, s: t });
+      } else if (/\p{L}/u.test(t)) out.push({ k: 'w', s: t, l: t.toLowerCase() });
+      else out.push({ k: 's', s: t });
+    }
+    return out;
+  }
+  const isArt = l => { const t = l.trim(); return !!t && !/\p{L}{2,}/u.test(t) && (/[*#@]/.test(t) || /\.{2,}/.test(t) || /_/.test(t) && /[^\s_]/.test(t)) && (!/\s/.test(t) || !/\d/.test(t)); };
+  const isSep = l => /^[\s\-=_~+|]+$/.test(l) && /[\-=_~]{3,}/.test(l);
+  /* a = tuo, b = atteso. Restituisce '' se diversi, altrimenti il tipo di uguaglianza */
+  function eqTok(a, b, lab) {
+    if (a.k !== b.k) return '';
+    if (a.k === 'n') {
+      if (a.v === b.v) return a.d === b.d ? '=' : 'dec';
+      if (b.d >= 1 && a.d > b.d && Math.abs(a.v - b.v) <= 0.5 * Math.pow(10, -b.d) + 1e-9) return 'dec';
+      if (b.d >= 1 && a.d < b.d && a.d >= 1 && a.v !== 0 && Math.abs(a.v - b.v) <= 0.5 * Math.pow(10, -a.d) + 1e-9) return 'poco';
+      return '';
+    }
+    if (a.s === b.s) return '=';
+    if (a.k === 'w' && a.l === b.l) return lab.has(b.l) ? 'mai' : 'maid';
+    return '';
+  }
+  function eqSeq(A, B, lab) {
+    if (A.length === B.length) {
+      let w = '='; 
+      for (let i = 0; i < A.length; i++) { const e = eqTok(A[i], B[i], lab); if (!e) { w = ''; break; } if (e === 'poco' || e === 'maid') w = e; else if (w === '=' && e !== '=') w = e; }
+      if (w) return w;
+    }
+    /* parole attaccate: vale solo tra parole delle etichette, i dati devono restare staccati */
+    const join = S => { let r = '', p = null; for (const t of S) { r += (p && !(p.k === 'w' && t.k === 'w') ? ' ' : '') + (t.k === 'n' ? t.v : t.l || t.s); p = t; } return r; };
+    if (A.length && B.length && join(A) === join(B)) return B.every(t => t.k !== 'w' || lab.has(t.l) || A.some(x => x.k === 'w' && x.s === t.s)) ? 'att' : 'attd';
+    return '';
+  }
+  const soft = e => e === 'poco' || e === 'maid' || e === 'attd';
+  function why(a, b, e) {
+    if (e === 'att' || e === 'attd') return 'parole attaccate';
+    if (a.replace(/\s+/g, ' ').trim() === b.replace(/\s+/g, ' ').trim()) return a.trim() === b.trim() ? 'spazi all’inizio della riga' : 'numero di spazi';
+    if (a.replace(/\s+/g, '') === b.replace(/\s+/g, '')) return 'uno spazio in più o in meno';
+    if (e === 'dec') return 'numero di decimali';
+    if (e === 'poco') return 'troppo pochi decimali';
+    if (a.toLowerCase().replace(/\s+/g, '') === b.toLowerCase().replace(/\s+/g, '')) return 'maiuscole';
+    return 'punteggiatura o simboli';
+  }
+  function compare(mine, exp, o) {
+    o = o || {};
+    const a = norm(mine), b = norm(exp);
+    if (a === b) return { lv: 'ok', notes: [] };
+    const aL = a.split('\n'), bL = b.split('\n');
+    if (o.strict) {
+      const ws = s => s.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').replace(/\n /g, '\n').trim();
+      if (ws(a) === ws(b)) return { lv: 'fmt', notes: [{ t: 'spazi o righe vuote' }] };
+      return { lv: 'no', notes: [], hint: '' };
+    }
+    const lab = labels(o.ref), mlab = labels(o.code);
+    const keep = L => L.map((s, i) => ({ s, i })).filter(x => x.s.trim() && !isSep(x.s)).map(x => Object.assign(x, { t: toks(x.s) }));
+    const A = keep(aL), B = keep(bL), art = B.some(x => isArt(x.s));
+    const lineEq = (x, y) => isArt(y.s) ? (x.s === y.s ? '=' : '') : eqSeq(x.t, y.t, lab);
+    if (!B.length || !A.length) return { lv: !A.length && !B.length ? 'fmt' : 'no', notes: !A.length && !B.length ? [{ t: 'righe vuote' }] : [], hint: !A.length ? 'Il programma non ha stampato niente: controlla di usare <code>print</code> (e di chiamare la funzione principale, se ne hai una).' : 'Qui non andava stampato niente.' };
+    /* 1. riga per riga */
+    if (A.length === B.length) {
+      const E = A.map((x, i) => lineEq(x, B[i]));
+      if (E.every(Boolean)) {
+        const notes = [];
+        A.forEach((x, i) => { if (x.s !== B[i].s) notes.push({ a: x.s, b: B[i].s, t: why(x.s, B[i].s, E[i]), n: x.i + 1 }); });
+        const sA = aL.filter(isSep).length, sB = bL.filter(isSep).length, gap = L => { const q = L.join('\n').trim(); return (q.match(/\n\s*\n/g) || []).length; };
+        if (gap(aL) > gap(bL)) notes.push({ t: gap(aL) - gap(bL) > 1 ? 'righe vuote in più: se stampi righe lette da un file, forse non hai tolto l’a capo con <code>strip()</code>' : 'una riga vuota in più' });
+        else if (gap(aL) < gap(bL)) notes.push({ t: 'una riga vuota in meno' });
+        if (sA < sB) return { lv: 'quasi', notes, why: 'Il contenuto è giusto, ma ' + (sB - sA === 1 ? 'manca una riga di separazione.' : 'mancano ' + (sB - sA) + ' righe di separazione.') };
+        if (!notes.length) notes.push({ t: 'righe di separazione diverse' });
+        const seg = l => (l.match(/[/\-](?=\d)|(?<=\d)[/\-]/g) || []).length;
+        if (A.some((x, i) => !isArt(B[i].s) && x.s !== B[i].s && seg(x.s) > seg(B[i].s))) return { lv: 'quasi', notes, why: 'I numeri sono giusti, ma c’è una barra o un trattino di troppo.' };
+        if (E.some(soft)) return { lv: 'quasi', notes: notes.filter((n, i) => true), why: E.some(e => e === 'poco') ? 'I numeri sono giusti ma con meno decimali di quelli richiesti.' : E.some(e => e === 'maid') ? 'Cambiano solo le maiuscole dei dati.' : 'Due dati sono attaccati senza spazio.' };
+        return { lv: 'fmt', notes };
+      }
+    }
+    /* 2. stesso contenuto, a capo in punti diversi (non per tabelle di numeri e mappe) */
+    const table = B.filter(x => x.t.length >= 2 && x.t.every(t => t.k === 'n')).length > 1;
+    const fa = A.flatMap(x => x.t), fb = B.flatMap(x => x.t), we = art ? '' : eqSeq(fa, fb, lab);
+    if (we && !table && !soft(we)) return { lv: 'fmt', notes: [{ t: 'vai a capo in punti diversi' }] };
+    /* 3. dati giusti, il resto da confermare */
+    const isLab = (t, S) => t.k === 'w' && !t.z && S.has(t.l), W = x => x.t.filter(t => t.k === 'w').map(t => t.l);
+    let hint = '';
+    if (!art && A.length === B.length) {
+      const notes = []; let good = true;
+      for (let i = 0; i < A.length && good; i++) {
+        const e = lineEq(A[i], B[i]); if (e && !soft(e)) continue;
+        const da = A[i].t.filter(t => !isLab(t, mlab)), db = B[i].t.filter(t => !isLab(t, lab));
+        const same = da.length === db.length && da.every((t, k) => { const q = eqTok(t, db[k], lab); return q && q !== 'poco' && q !== 'maid'; });
+        const wa = W(A[i]), wb = W(B[i]), add = wa.filter(w => !wb.includes(w)), miss = wb.filter(w => !wa.includes(w));
+        const swap = add.filter(w => lab.has(w));
+        if (same && swap.length && !hint) hint = 'Alla riga ' + (A[i].i + 1) + ' i dati ci sono ma la risposta è un’altra: hai stampato «' + A[i].s.trim() + '», serviva «' + B[i].s.trim() + '». Controlla la condizione.';
+        if (!same || swap.length || (!add.length && !(miss.length && db.length))) good = false;
+        else notes.push({ a: A[i].s, b: B[i].s, t: 'parole diverse', n: A[i].i + 1 });
+      }
+      if (good && notes.length) return { lv: 'quasi', why: 'I dati sono tutti giusti e nell’ordine giusto: cambiano solo le parole intorno.', notes };
+    }
+    if (!art && A.length > B.length) {
+      let j = 0; const extra = [];
+      for (const x of A) { const e = j < B.length && lineEq(x, B[j]); if (e && !soft(e)) j++; else extra.push(x); }
+      if (j === B.length) {
+        const own = x => W(x).some(w => mlab.has(w) && !lab.has(w));
+        if (extra.every(own)) return { lv: 'quasi', why: extra.length === 1 ? 'C’è tutto quello che serve, più una riga tua che il testo non chiede.' : 'C’è tutto quello che serve, più ' + extra.length + ' righe tue che il testo non chiede.', notes: extra.slice(0, 4).map(x => ({ a: x.s, b: null, t: 'riga in più', n: x.i + 1 })) };
+        hint = extra.length === 1 ? 'Il resto è giusto, ma c’è una riga di troppo: «' + extra[0].s.trim() + '».' : 'Ci sono ' + extra.length + ' righe di troppo, la prima è «' + extra[0].s.trim() + '».';
+      }
+    }
+    if (!hint && A.length < B.length) {
+      let j = 0; const miss = [];
+      for (const y of B) { const e = j < A.length && lineEq(A[j], y); if (e && !soft(e)) j++; else miss.push(y); }
+      if (j === A.length) hint = miss.length === 1 ? 'Il resto è giusto, ma manca una riga: «' + miss[0].s.trim() + '».' : 'Quello che stampi è giusto, ma mancano ' + miss.length + ' righe; la prima è «' + miss[0].s.trim() + '».';
+    }
+    /* 4. sbagliato: che cosa è successo? */
+    const key = x => x.t.map(t => t.k === 'n' ? t.v : t.l || t.s).join(' ');
+    const sa = A.map(key).sort().join('\n'), sb = B.map(key).sort().join('\n');
+    if (hint) { /* già spiegato */ }
+    else if (sa === sb && A.length > 1) hint = 'Le righe sono quelle giuste ma in un ordine diverso: controlla l’ordinamento.';
+    else if (we && table) hint = 'I numeri ci sono tutti, ma le righe della tabella vanno a capo in punti diversi.';
+    else if (art) hint = 'Qui la disposizione dei caratteri fa parte della risposta: ogni simbolo e ogni spazio deve essere al suo posto.';
+    return { lv: 'no', notes: [], hint };
+  }
+  const RANK = { ok: 0, fmt: 1, quasi: 2, no: 3 };
+  const worst = L => L.reduce((w, x) => RANK[x] > RANK[w] ? x : w, 'ok');
+  return { norm, compare, worst, labels, toks };
+})();
+if (typeof module !== 'undefined') module.exports = CMP;
+</script>
+<script>"use strict";
 /* ===================================================================== Impara: percorso guidato di programmazione
    Solo definizioni di funzioni: viene caricato prima di app.js e usa le sue variabili quando le funzioni vengono chiamate. */
 const LXC = {};
@@ -3262,6 +3467,7 @@ function learnBriefHTML(e) {
   h += '<div class="lx-io"><span>Output atteso <small>(solo quello che stampi con <code>print</code>)</small></span><pre class="dati">' + (e.exp0 ? esc(e.exp0.replace(/\n$/, '')) : '<span class="lnull">(nessuna stampa)</span>') + '</pre></div>';
   const ef = Object.entries(e.expf0 || {});
   if (ef.length) h += '<div class="lx-io"><span>File che il programma deve creare</span>' + filesHTML(ef.map(([n, t]) => ({ n, t })), false) + '</div>';
+  h += '<p class="lx-m">' + (e.strict ? 'Qui il testo da stampare è il risultato, quindi conta ogni carattere, maiuscole comprese. Gli spazi in fondo alla riga no.' : 'Spazi, maiuscole e punteggiatura non ti fanno sbagliare: contano i dati e il loro ordine.') + '</p>';
   if (e.cases.length) {
     h += '<h4>La Verifica proverà anche</h4><ul class="lx-cases">' + e.cases.map(c => {
       const xf = Object.entries(c.expf || {});
@@ -3285,7 +3491,7 @@ function bindBrief(id) {
       sb.innerHTML = '<h4>Soluzione spiegata</h4><p class="lx-m">' + (lst(id).ok ? 'Hai già superato l’esercizio: confronta la tua versione con questa.' : 'Prima prova a scriverlo e premi Verifica: anche un programma che supera metà dei casi ti insegna più di una soluzione letta.') + '</p><button class="btn lx-sb">Mostra la soluzione</button>';
       sb.querySelector('.lx-sb').onclick = () => { lstW(id).sol = 1; save(); bindBrief(id); };
     } else {
-      sb.innerHTML = '<h4>Soluzione spiegata</h4><pre class="code py">' + esc(e.sol) + '</pre><button class="btn step lx-st">' + STEP_IC + 'Segui la soluzione passo passo</button><div class="lx-sp">' + e.spiega + '</div>';
+      sb.innerHTML = '<h4>Soluzione spiegata</h4><pre class="code py">' + esc(e.sol) + '</pre><button class="btn step lx-st">' + STEP_IC + 'Segui la soluzione passo passo</button>' + (e.righe ? righeHTML(e.sol, e.righe, true) : '') + '<div class="lx-sp">' + e.spiega + '</div>';
       decorate(sb);
       sb.querySelector('.lx-st').onclick = () => openTracer({ code: e.sol, stdin: e.stdin, files: e.files, title: e.nome + ' · soluzione' });
     }
@@ -3319,7 +3525,18 @@ function lboxHTML(b) {
   const cls = { idea: 'idea', trappola: 'trappola', regola: 'segnali', casi: 'casi' }[b.k] || 'nota';
   return '<div class="box ' + cls + '"><div class="bt">' + b.title + '</div><p>' + b.h + '</p></div>';
 }
-function lcodeHTML(b, i) {
+function ltabHTML(b) {
+  return '<div class="ltabw" tabindex="0" role="region" aria-label="Tabella: ' + esc(b.head.filter(Boolean).join(', ').replace(/<[^>]+>/g, '')) + '"><table class="ltab"><thead><tr>' + b.head.map(x => x ? '<th scope="col">' + x + '</th>' : '<td></td>').join('') + '</tr></thead><tbody>' +
+    b.rows.map(r => '<tr>' + r.map((x, j) => '<td data-h="' + esc(b.head[j].replace(/<[^>]+>/g, '')) + '">' + x + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+/* spiegazione riga per riga: a sinistra il pezzo di codice, a destra che cosa fa */
+function righeHTML(code, R, open) {
+  const L = code.replace(/\n$/, '').split('\n');
+  const ded = a => { const m = Math.min(...a.filter(x => x.trim()).map(x => x.match(/^ */)[0].length)); return a.map(x => x.slice(m)).join('\n').replace(/\n+$/, ''); };
+  return '<details class="lrig"' + (open ? ' open' : '') + '><summary>Riga per riga: che cosa fa</summary><ol>' + R.map(r =>
+    '<li><div class="lr-c"><span class="lr-n">' + (r.a === r.b ? 'riga ' + r.a : 'righe ' + r.a + '–' + r.b) + '</span><pre class="code py">' + esc(ded(L.slice(r.a - 1, r.b))) + '</pre></div><div class="lr-h">' + r.h + '</div></li>').join('') + '</ol></details>';
+}
+function lcodeHTML(b, i, open) {
   let h = '<div class="lcode" data-i="' + i + '"><div class="lc-bar"><span class="lc-t">esercizio.py</span><span class="sp"></span>' +
     '<button class="lnk lc-reset" hidden>' + LICON.undo + 'Ripristina</button><button class="lnk lc-edit">' + LICON.edit + 'Modifica</button><button class="lnk lc-step" title="Esegui una riga alla volta e guarda le variabili">' + STEP_IC + 'Passo passo</button>' +
     '<button class="btn lc-run" title="Esegui">' + LICON.play + '<span>Esegui</span></button></div><div class="lc-ed"><pre class="code py">' + esc(b.code.replace(/\n$/, '')) + '</pre></div>';
@@ -3327,6 +3544,7 @@ function lcodeHTML(b, i) {
   if (b.files.length) h += '<div class="lc-fl">' + b.files.map(f => '<details class="lfile"><summary>' + esc(f.n) + '<small>file nella cartella</small></summary><pre class="dati">' + esc(f.t) + '</pre></details>').join('') + '</div>';
   h += '<pre class="term lc-out">' + lcOutHTML(b.out, b.err) + '</pre>';
   if (b.note) h += '<p class="lc-note">' + b.note + '</p>';
+  if (b.righe) h += righeHTML(b.code, b.righe, open);
   return h + '</div>';
 }
 function lcOutHTML(out, err) {
@@ -3346,13 +3564,15 @@ function renderLesson() {
     '<p class="lgoal"><b>Obiettivo.</b> ' + esc(l.goal) + '</p>' +
     '<div class="gnav" role="navigation" aria-label="Lezioni">' + Ls.map(x => '<button class="chip" data-l="' + x.id + '" aria-pressed="' + (x.id === l.id) + '" title="' + esc(x.title) + '">' + x.n + (lessonDone(x) ? ' ✓' : '') + '</button>').join('') + '</div>' +
     '<article class="gbody glass lbody">';
+  const first = l.body.findIndex(b => b.righe);
   l.body.forEach((b, i) => {
     if (b.t === 'p') h += '<p>' + b.h + '</p>';
-    else if (b.t === 'h') h += '<h3>' + b.h + '</h3>';
+    else if (b.t === 'h') h += '<h3 aria-level="2">' + b.h + '</h3>';
     else if (b.t === 'ul') h += '<ul>' + b.items.map(x => '<li>' + x + '</li>').join('') + '</ul>';
     else if (b.t === 'pre') h += '<pre class="dati">' + esc(b.code.replace(/\n$/, '')) + '</pre>';
     else if (b.t === 'box') h += lboxHTML(b);
-    else if (b.t === 'code') h += lcodeHTML(b, i);
+    else if (b.t === 'code') h += lcodeHTML(b, i, i === first);
+    else if (b.t === 'tab') h += ltabHTML(b);
   });
   h += '</article><h2 class="lexh" id="lex">Esercizi</h2><p class="muted lexp">Ogni esercizio si apre nel laboratorio, con il testo accanto al codice. Scrivi, premi <b>Esegui</b> per provarlo e <b>Verifica</b> per farlo controllare su tutti i casi di prova. Indizi e soluzione spiegata sono nel testo, se servono.</p><div class="trlist">';
   for (const id of l.ex) {
@@ -3498,7 +3718,7 @@ const G = makeGame({
   burst: ['#5cb8ff', '#ffcd4d', '#3ee08f', '#c08cff', '#ff7a59'],
   seedXP: () => xpOfStore(store),
   totals: infoTotals,
-  extraTrophies: T => [['trace1', 'Hello, world', 'Prima traccia verificata nel laboratorio', T.ver >= 1], ['trace10', 'Dieci tracce', '10 tracce con output identico alla soluzione', T.ver >= 10],
+  extraTrophies: T => [['trace1', 'Hello, world', 'Prima traccia verificata nel laboratorio', T.ver >= 1], ['trace10', 'Dieci tracce', '10 tracce verificate con la soluzione', T.ver >= 10],
     ['trace27', 'Tutte le tracce', 'Le 27 tracce verificate', T.ver >= 27], ['promosso', 'Promosso', 'Una simulazione d’esame da 18 in su', T.passed >= 1], ['trenta', 'Trenta', '30 in una simulazione d’esame', T.top >= 1],
     ['learn1', 'Primo programma', 'Primo esercizio del percorso Impara superato su tutti i casi', T.lok >= 1], ['learnall', 'Percorso completo', 'Tutti gli esercizi delle lezioni di Impara superati', T.lall]]
 });
@@ -3891,7 +4111,7 @@ function homeTracce() {
   const f = view.fam || 0, flt = view.filter || 'tutte';
   const ver = DB.tracce.filter(t => (store.tr[t.id] || {}).ok).length;
   let h = '<div class="narrow"><div class="sechead"><h1>Le 27 tracce d’esame</h1><p>Tutte le tracce raccolte, risolte e ordinate per difficoltà. Ogni traccia si apre nel laboratorio con i suoi file, come all’esame: scrivi il programma, eseguilo e premi <b>Verifica</b> per confrontare l’output con quello della soluzione.</p></div>';
-  h += '<div class="summary" style="margin-bottom:14px"><div class="stat"><b class="num">' + ver + '/27</b><span>verificate con output identico</span></div><div class="stat"><b class="num">' + Object.keys(store.tr).length + '</b><span>tracce aperte</span></div><div class="stat"><b class="num">10</b><span>famiglie di pattern</span></div></div>';
+  h += '<div class="summary" style="margin-bottom:14px"><div class="stat"><b class="num">' + ver + '/27</b><span>verificate</span></div><div class="stat"><b class="num">' + Object.keys(store.tr).length + '</b><span>tracce aperte</span></div><div class="stat"><b class="num">10</b><span>famiglie di pattern</span></div></div>';
   h += '<div class="filters" role="group" aria-label="Filtro">' + ['tutte', 'da fare', 'verificate'].map(x => '<button class="chip" data-f="' + x + '" aria-pressed="' + (flt === x) + '">' + x[0].toUpperCase() + x.slice(1) + '</button>').join('') + '</div>';
   h += '<div class="filters" role="group" aria-label="Famiglia" style="margin-top:6px"><button class="chip" data-fam="0" aria-pressed="' + (!f) + '">Tutte le famiglie</button>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(j => '<button class="chip" data-fam="' + j + '" aria-pressed="' + (f === j) + '" title="' + esc(topic(6 + j).title) + '">F' + j + '</button>').join('') + '</div>';
   if (f) h += '<p class="muted small" style="margin:8px 2px 0">' + esc(topic(6 + f).title) + ' · <a href="#" id="famsch">apri lo schema mentale</a></p>';
@@ -3939,7 +4159,7 @@ function renderTrace() {
     if (!view.rev) h += '<div class="reveal"><p>Prima di leggere, prova a riconoscere la famiglia della traccia e a scrivere lo scheletro del programma. Il ragionamento qui sotto segue lo stesso percorso: che cosa chiede, quali strutture dati, in che ordine.</p><button class="btn primary" id="rev">Mostra il ragionamento</button></div>';
     else h += R(t.ragiona) + (t.extra ? t.extra.map(([k, v]) => '<h3>' + R(k) + '</h3>' + R(v)).join('') : '');
   } else {
-    if (!view.rev2) h += '<div class="reveal"><p>La soluzione completa, con l’output atteso e le trappole. Se non l’hai ancora fatto, prova prima nel laboratorio: la verifica automatica ti dice subito se l’output è identico.</p><button class="btn primary" id="rev2">Mostra la soluzione</button></div>';
+    if (!view.rev2) h += '<div class="reveal"><p>La soluzione completa, con l’output atteso e le trappole. Se non l’hai ancora fatto, prova prima nel laboratorio: la verifica automatica ti dice subito se il risultato è giusto.</p><button class="btn primary" id="rev2">Mostra la soluzione</button></div>';
     else h += '<h3>Il codice</h3>' + (t.codnote ? R(t.codnote) : '') + '<pre class="code py">' + esc(t.code) + '</pre><p><button class="btn step" id="tstep">' + STEP_IC + 'Segui la soluzione passo passo</button></p><h3>Che cosa stampa</h3>' + R(t.stampa) + (t.trappole ? '<h3>Trappole e varianti</h3>' + R(t.trappole) : '');
   }
   h += '</article>';
@@ -4020,6 +4240,36 @@ const PY = {
     this.state = 'off'; this.start();
   }
 };
+
+/* errori di Python più comuni, spiegati: [espressione sull'ultima riga del traceback, spiegazione] */
+const PYERR = [
+  [/invalid literal for int\(\) with base 10: ''/, 'Hai chiesto a <code>int()</code> di trasformare una stringa vuota. Di solito è una riga vuota nel file, oppure un campo vuoto dopo <code>split</code>.'],
+  [/invalid literal for int\(\)/, 'Tra le virgolette, in fondo al messaggio, c’è il testo che <code>int()</code> non sa trasformare in numero. Se ha il punto serve <code>float()</code>; se contiene separatori o lettere hai preso il pezzo sbagliato della riga, o è l’intestazione.'],
+  [/could not convert string to float/, 'Il testo in fondo al messaggio non è un numero. Controlla di aver diviso la riga con il separatore giusto; se il numero ha la virgola, prima <code>replace(",", ".")</code>.'],
+  [/not enough values to unpack/, 'A sinistra dell’uguale ci sono più variabili dei pezzi ottenuti da <code>split</code>. Controlla il separatore e le righe vuote: stampa <code>campi</code> per vedere che cosa hai.'],
+  [/too many values to unpack/, 'La riga ha più pezzi delle variabili a sinistra dell’uguale. Metti tutto in <code>campi</code> e prendi quelli che servono, oppure limita i tagli con <code>split(sep, 1)</code>.'],
+  [/list index out of range/, 'Hai chiesto un elemento che la lista non ha. Gli indici vanno da 0 a <code>len(lista) - 1</code>: guarda il limite del <code>range</code>, o se la riga ha meno campi del previsto.'],
+  [/string index out of range/, 'La stringa è più corta dell’indice che hai chiesto, forse perché è vuota.'],
+  [/^KeyError/, 'La chiave scritta nel messaggio non è nel dizionario. Controlla prima con <code>if chiave in d</code>, oppure usa <code>d.get(chiave, 0)</code>.'],
+  [/^FileNotFoundError/, 'Non c’è un file con quel nome nella cartella. Controlla lettere ed estensione, e che non ci siano spazi in più: se il nome arriva da <code>input()</code>, aggiungi <code>.strip()</code>.'],
+  [/not readable/, 'Stai leggendo da un file aperto in scrittura. Per leggere serve <code>"r"</code>.'],
+  [/not writable/, 'Stai scrivendo su un file aperto in lettura. Per scrivere serve <code>"w"</code>.'],
+  [/closed file/, 'Usi il file dopo averlo chiuso. Sposta <code>close()</code> dopo l’ultima lettura, oppure rientra il codice dentro il <code>with</code>.'],
+  [/can only concatenate str|must be str, not|unsupported operand type.*'str'/, 'Stai sommando un testo e un numero. Se vuoi un calcolo converti il testo con <code>int()</code> o <code>float()</code>; se vuoi stampare usa una f-string.'],
+  [/not supported between instances/, 'Stai confrontando un testo con un numero: quello che viene da <code>input()</code> o da un file è testo finché non lo converti.'],
+  [/'NoneType'/, 'Una variabile vale <code>None</code>. Le cause tipiche sono una funzione senza <code>return</code>, oppure <code>lista = lista.sort()</code>: <code>sort</code> riordina la lista e non restituisce niente.'],
+  [/object cannot be interpreted as an integer/, 'A <code>range()</code> serve un intero: forse gli hai passato un testo, un <code>float</code> o la lista invece di <code>len(lista)</code>.'],
+  [/object is not callable/, 'Hai messo le parentesi tonde dopo qualcosa che non è una funzione. Forse hai chiamato una variabile <code>list</code>, <code>sum</code> o <code>max</code>, coprendo la funzione originale.'],
+  [/indices must be integers/, 'L’indice di una lista o di una stringa deve essere un intero. Se scorri con <code>for x in lista</code>, <code>x</code> è già l’elemento: non serve <code>lista[x]</code>.'],
+  [/has no attribute/, 'Quel tipo di dato non ha quel metodo. Per esempio <code>append</code> è delle liste, <code>split</code> e <code>strip</code> sono delle stringhe.'],
+  [/^(NameError|UnboundLocalError)/, 'Usi un nome che in quel punto non esiste. Controlla come è scritto, maiuscole comprese, e che la riga che gli dà un valore venga eseguita prima.'],
+  [/^ZeroDivisionError/, 'Dividi per zero. Succede con le medie quando non c’è nessun elemento: controlla prima con un <code>if</code>.'],
+  [/^EOFError/, 'Il programma chiama <code>input()</code> più volte di quante siano le righe di input.'],
+  [/^IndentationError|^TabError/, 'I rientri non tornano: dopo i due punti il blocco va rientrato, e tutte le sue righe devono avere lo stesso rientro.'],
+  [/^SyntaxError.*never closed|^SyntaxError.*unterminated/, 'C’è una parentesi o una virgoletta aperta e mai chiusa.'],
+  [/^SyntaxError.*expected ':'/, 'Mancano i due punti alla fine della riga con <code>if</code>, <code>for</code>, <code>while</code> o <code>def</code>.'],
+  [/^SyntaxError/, 'Python non riesce a leggere quella riga. Controlla parentesi, virgolette, due punti e che un confronto usi <code>==</code> e non <code>=</code>. A volte l’errore è nella riga prima.']
+];
 
 /* ---------------------------------------------------------------- laboratorio: simulatore dell'ambiente d'esame */
 function labFilesFor(id, fkey) {
@@ -4150,7 +4400,7 @@ function makeLab(box, ctx) {
   function busy(b) { S.running = b; runBtn.hidden = b; stopBtn.hidden = !b; if (verBtn) verBtn.disabled = b; }
   function stdinLines() { const s = getStdin(); if (s === '') return []; const L = s.replace(/\r/g, '').split('\n'); return L; }
   async function exec(code, o) {
-    return PY.run({ code, files: files().map(f => f.b64 ? { n: f.n, b64: f.b64 } : { n: f.n, t: f.t }), stdin: stdinLines(), fname, timeout: o && o.timeout || 20000 }, o && o.onOut);
+    return PY.run({ code, files: files().map(f => f.b64 ? { n: f.n, b64: f.b64 } : { n: f.n, t: f.t }), stdin: stdinLines(), fname, quiet: !!(o && o.quiet), timeout: o && o.timeout || 20000 }, o && o.onOut);
   }
   async function run() {
     if (S.running) return;
@@ -4172,28 +4422,30 @@ function makeLab(box, ctx) {
     if (S.gen.length) toast('Il programma ha creato o modificato: ' + S.gen.map(f => f.n).join(', '));
     if (ctx.onRun) ctx.onRun(r);
   }
-  function normOut(s) { return s.replace(/\r/g, '').split('\n').map(l => l.replace(/\s+$/, '')).join('\n').replace(/\n+$/, ''); }
+  const normOut = CMP.norm;
+  /* confronta i file creati: restituisce [{n, r}] con l'esito di ognuno */
+  function cmpFiles(got, want, o) {
+    return want.map(f => { const g = (got || []).find(x => x.n === f.n); return { n: f.n, r: g ? CMP.compare(g.t, f.t, o) : { lv: 'no', notes: [], miss: true, hint: 'Il file non è stato creato: controlla il nome e di averlo aperto con «w».' } }; });
+  }
   async function verify() {
     if (S.running || !t) return;
     if (learn) return verifyLearn();
     if (matchMedia('(max-width: 820px)').matches) setMp('term');
     busy(true); setTv('ver');
     const db = box.querySelector('#l-diff'); if (db) db.innerHTML = '<p style="color:var(--term-dim)">Eseguo il tuo programma e la soluzione…</p>';
-    let mine = '', ref = '', r1, r2;
+    let mine = '', errs = '', ref = '', r1, r2;
+    const code = ctx.getCode();
     try {
-      r1 = await exec(ctx.getCode(), { onOut: s => { mine += s; } });
-      if (!r1.killed) r2 = await exec(t.code, { onOut: s => { ref += s; } });
+      r1 = await exec(code, { quiet: true, onOut: (s, isErr) => { if (isErr) errs += s; else mine += s; } });
+      if (!r1.killed) r2 = await exec(t.code, { quiet: true, onOut: (s, isErr) => { if (!isErr) ref += s; } });
     } catch (e) { busy(false); S.verify = '<p class="e">Python non disponibile: ' + esc(e.message) + '</p>'; setTv('ver'); return; }
     busy(false);
     let res;
     if (r1.killed) res = { ok: false, why: 'Il tuo programma non è terminato entro 20 secondi.' };
     else {
-      const a = normOut(mine).split('\n'), b = normOut(ref).split('\n');
-      let same = a.length === b.length && a.every((x, j) => x === b[j]);
-      /* file creati dalla soluzione (es. anomalie.txt) */
-      const fdiff = [];
-      for (const f of r2.files || []) { const g = (r1.files || []).find(x => x.n === f.n); if (!g || normOut(g.t) !== normOut(f.t)) fdiff.push(f.n); }
-      res = { ok: same && !fdiff.length && r1.rc === 0, a, b, fdiff, rc: r1.rc };
+      const o = { ref: t.code, code }, r = CMP.compare(mine, ref, o), fc = cmpFiles(r1.files, r2.files || [], o);
+      const lv = r1.rc ? 'no' : CMP.worst([r.lv].concat(fc.map(f => f.r.lv)));
+      res = { ok: lv === 'ok' || lv === 'fmt', lv, r, fc, a: normOut(mine).split('\n'), b: normOut(ref).split('\n'), rc: r1.rc, err: errs };
     }
     S.verify = verifyHTML(res);
     S.lastRes = res;
@@ -4210,41 +4462,70 @@ function makeLab(box, ctx) {
       let out = '', err = '', r;
       try { r = await PY.run({ code, files: (c.files || e.files).map(f => ({ n: f.n, t: f.t })), stdin: c.stdin, fname, quiet: true, timeout: 10000 }, (s, isErr) => { if (isErr) err += s; else out += s; }); }
       catch (x) { busy(false); S.verify = '<p class="e">Python non disponibile: ' + esc(x.message) + '</p>'; setTv('ver'); return; }
-      const a = normOut(out).split('\n'), b = normOut(c.exp).split('\n'), fdiff = [];
-      for (const [n, txt] of Object.entries(c.expf || {})) { const g = (r.files || []).find(x => x.n === n); if (!g || normOut(g.t) !== normOut(txt)) fdiff.push(n); }
-      const ok = !r.killed && !r.rc && a.length === b.length && a.every((x, k) => x === b[k]) && !fdiff.length;
-      res.cases.push({ c, ok, a, b, fdiff, rc: r.rc, killed: r.killed, err, files: r.files || [] });
+      const o = { ref: e.sol, code, strict: !!e.strict }, q = CMP.compare(out, c.exp, o), fc = cmpFiles(r.files, Object.entries(c.expf || {}).map(([n, t]) => ({ n, t })), o);
+      const lv = r.killed || r.rc ? 'no' : CMP.worst([q.lv].concat(fc.map(f => f.r.lv)));
+      res.cases.push({ c, lv, ok: lv === 'ok' || lv === 'fmt', q, fc, a: normOut(out).split('\n'), b: normOut(c.exp).split('\n'), rc: r.rc, killed: r.killed, err, files: r.files || [] });
       if (r.killed) break;
     }
-    res.ok = res.cases.length === cases.length && res.cases.every(x => x.ok);
+    res.lv = res.cases.length === cases.length ? CMP.worst(res.cases.map(x => x.lv)) : 'no';
+    res.ok = res.lv === 'ok' || res.lv === 'fmt';
     busy(false);
     S.verify = verifyLearnHTML(res);
     S.lastRes = res;
     setTv('ver');
     if (ctx.onVerify) ctx.onVerify(res);
   }
+  /* ---- pezzi comuni ai due pannelli di verifica */
+  const hintHTML = h => esc(h || '').replace(/&lt;(\/?code)&gt;/g, '<$1>');
+  const CHK = IC.check.replace('<svg', '<svg width="22" height="22"');
+  function visSp(s) { return esc(s).replace(/^ +| {2,}/g, m => '<i class="sp">' + '·'.repeat(m.length) + '</i>') || '<i class="sp">(riga vuota)</i>'; }
+  function notesHTML(L, max) {
+    const seen = new Set(), P = L.filter(n => { const k = n.t + '|' + (n.a || '').replace(/\d+([.,]\d+)?/g, '0'); if (seen.has(k)) return false; seen.add(k); return true; }), show = P.slice(0, max || 4);
+    if (!P.length) return '';
+    return '<ul class="vnotes">' + show.map(n => '<li><b>' + n.t + '</b>' + (n.a != null ? '<span class="vn"><em>tuo</em><code>' + visSp(n.a) + '</code></span>' : '') + (n.b != null ? '<span class="vn"><em>soluzione</em><code>' + visSp(n.b) + '</code></span>' : '') + '</li>').join('') + (P.length > show.length ? '<li class="more">' + (P.length - show.length === 1 ? 'e un’altra differenza simile' : 'e altre ' + (P.length - show.length) + ' differenze simili') + '</li>' : '') + '</ul>';
+  }
+  function allNotes(r, fc) { return (r.notes || []).concat((fc || []).flatMap(f => (f.r.notes || []).map(n => Object.assign({}, n, { t: '<code>' + esc(f.n) + '</code>: ' + n.t })))); }
+  function diffTable(a, b, max) {
+    /* evidenzia solo le righe che cambiano davvero, non quelle con uno spazio diverso */
+    const n = Math.max(a.length, b.length), o = { ref: t.learn ? t.e.sol : t.code, code: ctx.getCode(), strict: !!(t.learn && t.e.strict) };
+    const st = j => { const x = a[j], y = b[j]; if (x === y) return ''; if (x == null || y == null) return 'x'; const q = CMP.compare(x, y, o).lv; return q === 'ok' || q === 'fmt' ? 'f' : 'x'; };
+    let first = -1; for (let j = 0; j < n; j++) if (st(j) === 'x') { first = j; break; }
+    if (first < 0) for (let j = 0; j < n; j++) if (a[j] !== b[j]) { first = j; break; }
+    if (first < 0) return '';
+    const from = Math.max(0, first - 3), to = Math.min(n, from + (max || 40));
+    let h = '<table><tr><th class="n">#</th><th>Il tuo output</th><th>Atteso</th></tr>';
+    for (let j = from; j < to; j++) { const x = a[j], y = b[j], d = st(j); h += '<tr' + (d ? ' class="' + d + '"' : '') + '><td class="n">' + (j + 1) + '</td><td class="mine">' + (x == null ? '<i style="opacity:.5">(manca)</i>' : esc(x) || '&nbsp;') + '</td><td class="ref">' + (y == null ? '<i style="opacity:.5">(niente)</i>' : esc(y) || '&nbsp;') + '</td></tr>'; }
+    if (to < n) h += '<tr><td></td><td colspan="2" style="color:var(--term-dim)">… altre ' + (n - to) + ' righe</td></tr>';
+    return h + '</table>';
+  }
+  function errHTML(err) {
+    const L = err.replace(/\s+$/, '').split('\n'), last = L[L.length - 1] || '', ln = (err.match(/line (\d+)(?![\s\S]*line \d+)/) || [])[1], x = PYERR.find(e => e[0].test(last));
+    return '<p class="e">Il programma si è fermato con un errore' + (ln ? ' alla riga ' + ln : '') + ':</p><pre class="e vc-err">' + esc(L.slice(-4).join('\n')) + '</pre>' + (x ? '<p class="vhint"><b>Che cosa vuol dire.</b> ' + x[1] + '</p>' : '');
+  }
+  function filesDiffHTML(fc, got, want) {
+    return fc.filter(f => f.r.lv === 'no').map(f => { const g = (got || []).find(x => x.n === f.n); return '<p>Il file <b>' + esc(f.n) + '</b> ' + (g ? 'è diverso da quello atteso.' : 'non è stato creato.') + (f.r.hint && g ? ' ' + hintHTML(f.r.hint) : '') + '</p>' + (want ? '<table><tr><th>Il tuo ' + esc(f.n) + '</th><th>Atteso</th></tr><tr><td class="mine"><pre>' + (g ? esc(g.t) : '') + '</pre></td><td class="ref"><pre>' + esc(want[f.n]) + '</pre></td></tr></table>' : ''); }).join('');
+  }
+  const FMTP = '<p class="vsoft">Il risultato è giusto e l’esercizio conta come superato. Sono solo differenze di scrittura rispetto alla soluzione: guardale, perché se la traccia chiede un formato preciso all’esame conviene rispettarlo.</p>';
   function verifyLearnHTML(res) {
-    const passed = res.cases.filter(x => x.ok).length;
-    let h = res.ok ? '<div class="vres ok">' + IC.check.replace('<svg', '<svg width="22" height="22"') + '<span><b>Tutti e ' + res.n + ' i casi superati.</b> Il programma dà l’output atteso anche nei casi limite.</span></div>'
-      : '<div class="vres bad"><span><b>' + passed + (passed === 1 ? ' caso superato' : ' casi superati') + ' su ' + res.n + '.</b> Qui sotto il primo caso che non torna, con i dati usati.</span></div>';
-    h += '<ul class="vcases">' + res.cases.map(x => '<li class="' + (x.ok ? 'ok' : 'bad') + '"><i>' + (x.ok ? '✓' : '✗') + '</i>' + esc(x.c.label) + '</li>').join('') + (res.cases.length < res.n ? '<li class="skip"><i>·</i>altri ' + (res.n - res.cases.length) + ' non provati</li>' : '') + '</ul>';
-    const f = res.cases.find(x => !x.ok);
+    const passed = res.cases.filter(x => x.ok).length, f = res.cases.find(x => x.lv === 'no'), qs = res.cases.filter(x => x.lv === 'quasi');
+    let h;
+    if (res.lv === 'ok') h = '<div class="vres ok">' + CHK + '<span><b>Tutti e ' + res.n + ' i casi superati.</b> Il programma dà l’output atteso anche nei casi limite.</span></div>';
+    else if (res.lv === 'fmt') h = '<div class="vres ok">' + CHK + '<span><b>Superato: tutti e ' + res.n + ' i casi danno il risultato giusto.</b> Cambia solo come è scritto.</span></div>';
+    else if (res.lv === 'quasi') h = '<div class="vres mid"><span><b>Ci sei quasi: il risultato è giusto, le parole no.</b> ' + esc(qs[0].q.why || (qs[0].fc.find(x => x.r.why) || { r: {} }).r.why || '') + '</span></div>';
+    else h = '<div class="vres bad"><span><b>' + passed + (passed === 1 ? ' caso superato' : ' casi superati') + ' su ' + res.n + (qs.length ? ', ' + qs.length + ' quasi' : '') + '.</b> Qui sotto il primo caso che non torna, con i dati usati.</span></div>';
+    const ic = { ok: '✓', fmt: '✓', quasi: '≈', no: '✗' };
+    h += '<ul class="vcases">' + res.cases.map(x => '<li class="' + ({ ok: 'ok', fmt: 'ok', quasi: 'mid', no: 'bad' })[x.lv] + '"><i>' + ic[x.lv] + '</i>' + esc(x.c.label) + '</li>').join('') + (res.cases.length < res.n ? '<li class="skip"><i>·</i>altri ' + (res.n - res.cases.length) + ' non provati</li>' : '') + '</ul>';
+    if (res.lv === 'fmt') h += FMTP + notesHTML(res.cases.filter(x => x.lv === 'fmt').flatMap(x => allNotes(x.q, x.fc)));
+    if (res.lv === 'quasi') h += '<div class="vconf"><p>Il controllo automatico non può sapere se la tua frase vuol dire la stessa cosa. Se per te è solo questione di parole, conferma tu.</p><button class="btn primary" data-lsame>È giusto, segna come superato</button></div>' + notesHTML(qs.flatMap(x => allNotes(x.q, x.fc)));
     if (f) {
       h += '<div class="vcase"><p class="vc-h">Il caso che non torna: ' + esc(f.c.label) + '</p><p class="vc-in">' + caseInputHTML(f.c, t.e) + '</p>';
       if (f.c.files && f.c.files.length) h += f.c.files.map(fl => '<details class="vfile"><summary>' + esc(fl.n) + '</summary><pre>' + esc(fl.t) + '</pre></details>').join('');
       if (f.killed) h += '<p class="e">Il programma non è terminato entro 10 secondi: forse un ciclo infinito, oppure chiede un input() in più di quelli previsti.</p>';
-      else if (f.rc) h += '<p class="e">Il programma si è fermato con un errore:</p><pre class="e vc-err">' + esc(f.err.replace(/\s+$/, '').split('\n').slice(-4).join('\n')) + '</pre>';
+      else if (f.rc) h += errHTML(f.err);
       if (!f.killed) {
-        const n = Math.max(f.a.length, f.b.length); let first = -1;
-        for (let j = 0; j < n; j++) if (f.a[j] !== f.b[j]) { first = j; break; }
-        if (first >= 0) {
-          h += '<table><tr><th class="n">#</th><th>Il tuo output</th><th>Atteso</th></tr>';
-          const from = Math.max(0, first - 3), to = Math.min(n, from + 40);
-          for (let j = from; j < to; j++) { const x = f.a[j], y = f.b[j], d = x !== y; h += '<tr' + (d ? ' class="x"' : '') + '><td class="n">' + (j + 1) + '</td><td class="mine">' + (x == null ? '<i style="opacity:.5">(manca)</i>' : esc(x) || '&nbsp;') + '</td><td class="ref">' + (y == null ? '<i style="opacity:.5">(niente)</i>' : esc(y) || '&nbsp;') + '</td></tr>'; }
-          if (to < n) h += '<tr><td></td><td colspan="2" style="color:var(--term-dim)">… altre ' + (n - to) + ' righe</td></tr>';
-          h += '</table>';
-        }
-        for (const nm of f.fdiff) { const g = f.files.find(x => x.n === nm); h += '<p>Il file <b>' + esc(nm) + '</b> ' + (g ? 'è diverso da quello atteso.' : 'non è stato creato.') + '</p><table><tr><th>Il tuo ' + esc(nm) + '</th><th>Atteso</th></tr><tr><td class="mine"><pre>' + (g ? esc(g.t) : '') + '</pre></td><td class="ref"><pre>' + esc(f.c.expf[nm]) + '</pre></td></tr></table>'; }
+        if (!f.rc && f.q.lv === 'no' && f.q.hint) h += '<p class="vhint">' + hintHTML(f.q.hint) + '</p>';
+        if (f.q.lv !== 'ok' && !(f.rc && f.a.join('') === '')) h += diffTable(f.a, f.b);
+        h += filesDiffHTML(f.fc, f.files, f.c.expf);
       }
       h += '</div>';
     }
@@ -4253,19 +4534,26 @@ function makeLab(box, ctx) {
   }
   function verifyHTML(res) {
     if (res.why) return '<div class="vres bad"><b>Non verificato.</b> ' + esc(res.why) + '</div>';
-    if (res.ok) return '<div class="vres ok">' + IC.check.replace('<svg', '<svg width="22" height="22"') + '<span><b>Output identico alla soluzione.</b> ' + res.a.length + (res.a.length === 1 ? ' riga' : ' righe') + ', tutte uguali' + (res.fdiff && !res.fdiff.length ? '' : '') + '.</span></div>';
-    let firstBad = -1; const n = Math.max(res.a.length, res.b.length);
-    for (let j = 0; j < n; j++) if (res.a[j] !== res.b[j]) { firstBad = j; break; }
-    let h = '<div class="vres bad"><span><b>L’output è diverso.</b> ' + (res.rc ? 'Il programma è terminato con un errore. ' : '') + (firstBad >= 0 ? 'Prima differenza alla riga ' + (firstBad + 1) + '.' : '') + (res.fdiff.length ? ' File diversi o mancanti: ' + res.fdiff.map(esc).join(', ') + '.' : '') + '</span></div>';
-    h += '<table><tr><th class="n">#</th><th>Il tuo output</th><th>Atteso (soluzione)</th></tr>';
-    const from = Math.max(0, firstBad - 3), to = Math.min(n, from + 60);
-    for (let j = from; j < to; j++) { const x = res.a[j], y = res.b[j], d = x !== y; h += '<tr' + (d ? ' class="x"' : '') + '><td class="n">' + (j + 1) + '</td><td class="mine">' + (x == null ? '<i style="opacity:.5">(manca)</i>' : esc(x) || '&nbsp;') + '</td><td class="ref">' + (y == null ? '<i style="opacity:.5">(niente)</i>' : esc(y) || '&nbsp;') + '</td></tr>'; }
-    if (to < n) h += '<tr><td></td><td colspan="2" style="color:var(--term-dim)">… altre ' + (n - to) + ' righe</td></tr>';
-    h += '</table>';
-    if (ctx.mode !== 'sim') { const st = trState(t.id) || {}; h += '<div class="selfrow"><span>Differenze solo di formato? Autovalutati:</span>' + [[2, 'Quasi giusto'], [1, 'Parziale'], [0, 'Da rifare']].map(([v, l]) => '<button data-sv="' + v + '" aria-pressed="' + (st.st === v && !st.ok) + '">' + l + '</button>').join('') + '</div>'; }
+    if (res.lv === 'ok') return '<div class="vres ok">' + CHK + '<span><b>Output identico alla soluzione.</b> ' + res.a.length + (res.a.length === 1 ? ' riga' : ' righe') + ', tutte uguali.</span></div>';
+    if (res.lv === 'fmt') return '<div class="vres ok">' + CHK + '<span><b>Superata: il risultato è giusto.</b> Cambia solo come è scritto.</span></div>' + FMTP.replace('l’esercizio conta come superato', 'la traccia conta come superata') + notesHTML(allNotes(res.r, res.fc));
+    if (res.lv === 'quasi') return '<div class="vres mid"><span><b>Ci sei quasi: il risultato è giusto, le parole no.</b> ' + esc(res.r.why || (res.fc.find(x => x.r.why) || { r: {} }).r.why || '') + '</span></div>' +
+      (ctx.mode !== 'sim' ? '<div class="vconf"><p>Se per te è solo questione di parole, conferma tu.</p><button class="btn primary" data-lsame>È giusto, segna come superata</button></div>' : '') + notesHTML(allNotes(res.r, res.fc), 6);
+    let h = '<div class="vres bad"><span><b>Il risultato è diverso.</b> ' + (res.rc ? 'Il programma è terminato con un errore.' : 'In rosso le righe che cambiano davvero; quelle in giallo differiscono solo per spazi o maiuscole.') + '</span></div>';
+    if (res.rc) h += errHTML(res.err || '');
+    else if (res.r.hint) h += '<p class="vhint">' + hintHTML(res.r.hint) + '</p>';
+    if (!(res.rc && res.a.join('') === '')) h += diffTable(res.a, res.b, 60);
+    h += filesDiffHTML(res.fc);
+    if (ctx.mode !== 'sim') { const st = trState(t.id) || {}; h += '<div class="selfrow"><span>Come lo valuti?</span>' + [[2, 'Quasi giusto'], [1, 'Parziale'], [0, 'Da rifare']].map(([v, l]) => '<button data-sv="' + v + '" aria-pressed="' + (st.st === v && !st.ok) + '">' + l + '</button>').join('') + '</div>'; }
     return h;
   }
-  function bindSelf() { box.querySelectorAll('[data-sv]').forEach(b => b.onclick = () => { if (ctx.onSelf) ctx.onSelf(+b.dataset.sv); box.querySelectorAll('[data-sv]').forEach(x => x.setAttribute('aria-pressed', x === b)); }); }
+  /* «è solo questione di parole»: lo studente conferma e il risultato vale come superato */
+  function confirmSame() {
+    const res = S.lastRes; if (!res) return;
+    res.ok = true; res.lv = 'fmt'; res.self = true; (res.cases || []).forEach(x => { if (x.lv === 'quasi') { x.lv = 'fmt'; x.ok = true; } });
+    S.verify = learn ? verifyLearnHTML(res) : verifyHTML(res); setTv('ver');
+    if (ctx.onVerify) ctx.onVerify(res);
+  }
+  function bindSelf() { const sm = box.querySelector('[data-lsame]'); if (sm) sm.onclick = confirmSame; box.querySelectorAll('[data-sv]').forEach(b => b.onclick = () => { if (ctx.onSelf) ctx.onSelf(+b.dataset.sv); box.querySelectorAll('[data-sv]').forEach(x => x.setAttribute('aria-pressed', x === b)); }); }
   runBtn.onclick = run;
   const stepBtn = box.querySelector('#l-step'); if (stepBtn) stepBtn.onclick = () => { if (S.running) return; openTracer({ code: ctx.getCode(), stdin: stdinLines(), files: files().filter(f => !f.b64), title: fname }); };
   stopBtn.onclick = () => { PY.kill('stop'); };
@@ -4492,11 +4780,13 @@ async function handIn(auto) {
       try {
         const files = t.files.map(f => f.b64 ? { n: f.n, b64: f.b64 } : { n: f.n, t: f.t });
         let a = '', b = '';
-        const r1 = await PY.run({ code, files, stdin: t.stdin, fname: 'esercizio.py', timeout: 20000 }, x => { a += x; });
-        const r2 = r1.killed ? null : await PY.run({ code: t.code, files, stdin: t.stdin, fname: 'esercizio.py', timeout: 30000 }, x => { b += x; });
-        const norm = s => s.replace(/\r/g, '').split('\n').map(l => l.replace(/\s+$/, '')).join('\n').replace(/\n+$/, '');
-        pr.mine = a.slice(0, 20000); pr.ref = b.slice(0, 20000); pr.rc = r1.rc; pr.killed = !!r1.killed;
-        pr.ok = !!r2 && norm(a) === norm(b) && r1.rc === 0;
+        let ea = '';
+        const r1 = await PY.run({ code, files, stdin: t.stdin, fname: 'esercizio.py', quiet: true, timeout: 20000 }, (x, isErr) => { if (isErr) ea += x; else a += x; });
+        const r2 = r1.killed ? null : await PY.run({ code: t.code, files, stdin: t.stdin, fname: 'esercizio.py', quiet: true, timeout: 30000 }, (x, isErr) => { if (!isErr) b += x; });
+        pr.mine = (a + ea).slice(0, 20000); pr.ref = b.slice(0, 20000); pr.rc = r1.rc; pr.killed = !!r1.killed;
+        const o = { ref: t.code, code }, L = r2 && !r1.rc ? [CMP.compare(a, b, o)].concat((r2.files || []).map(f => { const g = (r1.files || []).find(x => x.n === f.n); return g ? CMP.compare(g.t, f.t, o) : { lv: 'no' }; })) : [{ lv: 'no' }];
+        pr.lv = CMP.worst(L.map(x => x.lv)); pr.ok = pr.lv === 'ok' || pr.lv === 'fmt';
+        pr.why = (L.find(x => x.lv === pr.lv) || {}).why || '';
       } catch (e) { pr.err = String(e.message || e); }
     }
     res.progs.push(pr);
@@ -4510,7 +4800,7 @@ function gradeOf(res) {
   const tq = 10 / res.theory.length, pq = 20 / res.progs.length;
   let g = 0;
   res.theory.forEach(t => { if (t.ok === 1) g += tq; else if (t.ok === 0.5) g += tq / 2; });
-  res.progs.forEach(p => { if (p.ok) g += pq; else if (p.self != null) g += pq * [0, .4, .75][p.self]; });
+  res.progs.forEach(p => { if (p.ok) g += pq; else if (p.self != null) g += pq * [0, .4, .75, 1][p.self]; });
   return Math.round(g * 10) / 10;
 }
 function renderResult() {
@@ -4532,11 +4822,12 @@ function renderResult() {
   h += '</div><h2 class="sh" style="margin-top:18px">Programmi</h2><div class="reslist">';
   res.progs.forEach((p, j) => {
     const t = TR(p.id), pq = 20 / res.progs.length;
-    const pts = p.ok ? pq : p.self != null ? pq * [0, .4, .75][p.self] : 0;
-    h += '<article class="resq glass"><div class="rh"><b>' + p.id + ' · ' + R(t.title) + '</b>' + (p.ok ? '<span class="pill ok">Output identico</span>' : p.manual ? '<span class="pill n">Da confrontare a occhio</span>' : '<span class="pill bad">Output diverso' + (p.killed ? ' (non termina)' : p.rc ? ' (errore)' : '') + '</span>') + '<span class="pts">' + fmtGrade(pts) + '/' + fmtGrade(pq) + '</span></div>';
+    const pts = p.ok ? pq : p.self != null ? pq * [0, .4, .75, 1][p.self] : 0;
+    h += '<article class="resq glass"><div class="rh"><b>' + p.id + ' · ' + R(t.title) + '</b>' + (p.ok ? '<span class="pill ok">' + (p.lv === 'fmt' ? 'Giusto, scritto un po’ diverso' : 'Output identico') + '</span>' : p.lv === 'quasi' ? '<span class="pill mid">Dati giusti, parole diverse</span>' : p.manual ? '<span class="pill n">Da confrontare a occhio</span>' : '<span class="pill bad">Output diverso' + (p.killed ? ' (non termina)' : p.rc ? ' (errore)' : '') + '</span>') + '<span class="pts">' + fmtGrade(pts) + '/' + fmtGrade(pq) + '</span></div>';
     if (!p.ok) {
       if (p.mine != null) h += '<div class="tbw" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px"><div><p class="muted small">Il tuo output</p><pre class="out" style="max-height:260px;overflow:auto">' + esc(p.mine || '(vuoto)') + '</pre></div><div><p class="muted small">Output atteso</p><pre class="out" style="max-height:260px;overflow:auto">' + esc(p.ref) + '</pre></div></div>';
-      h += '<div class="self"><span>Come valuti il programma?</span>' + [[2, 'Quasi giusto'], [1, 'Parziale'], [0, 'Non funziona']].map(([v, l]) => '<button class="' + (v === 2 ? 'g' : 'b') + '" data-pp="' + j + '" data-v="' + v + '" aria-pressed="' + (p.self === v) + '">' + l + '</button>').join('') + '</div>';
+      if (p.lv === 'quasi') h += '<p class="muted small">' + esc(p.why || '') + ' Se per te è solo questione di parole, scegli «È giusto».</p>';
+      h += '<div class="self"><span>Come valuti il programma?</span>' + (p.lv === 'quasi' ? '<button class="g" data-pp="' + j + '" data-v="3" aria-pressed="' + (p.self === 3) + '">È giusto</button>' : '') + [[2, 'Quasi giusto'], [1, 'Parziale'], [0, 'Non funziona']].map(([v, l]) => '<button class="' + (v === 2 ? 'g' : 'b') + '" data-pp="' + j + '" data-v="' + v + '" aria-pressed="' + (p.self === v) + '">' + l + '</button>').join('') + '</div>';
     }
     h += '<details class="xs"><summary>Il tuo codice</summary><pre class="code py">' + esc(p.code) + '</pre></details><details class="xs"><summary>Soluzione e ragionamento</summary>' + R(t.ragiona) + '<pre class="code py">' + esc(t.code) + '</pre></details>' +
       '<div class="row" style="margin-top:8px"><button class="btn" data-open="' + p.id + '">Riprova nel laboratorio</button></div></article>';
@@ -5216,7 +5507,7 @@ const LAV = (() => {
 
 </script>
 <script>
-const BIBDATA = {"t": "La Bibbia di Informatica", "sets": [{"it": 0, "lab": "", "files": [{"k": "teoria", "href": "bibbia-teoria.pdf", "name": "Bibbia di Informatica - solo teoria.pdf", "pages": 55, "mb": 0.7}, {"k": "completa", "href": "bibbia-completa.pdf", "name": "Bibbia di Informatica - teoria ed esercizi guidati.pdf", "pages": 161, "mb": 1.8}]}]};
+const BIBDATA = {"t": "La Bibbia di Informatica", "sets": [{"it": 0, "lab": "", "files": [{"k": "teoria", "href": "bibbia-teoria.pdf", "name": "Bibbia di Informatica - solo teoria.pdf", "pages": 63, "mb": 0.8}, {"k": "completa", "href": "bibbia-completa.pdf", "name": "Bibbia di Informatica - teoria ed esercizi guidati.pdf", "pages": 177, "mb": 2.0}]}]};
 /* ===== La Bibbia della materia: scarica il PDF (solo teoria, oppure teoria + esercizi guidati) =====
    Inserisce una scheda nella pagina iniziale di Impara. BIBDATA è generato dal build: per ogni volume
    { t: titolo, sets: [{ lab, files: [{ k: 'teoria' | 'completa', href, name, pages, mb }] }] } */
