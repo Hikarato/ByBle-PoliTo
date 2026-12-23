@@ -1345,6 +1345,18 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .bib-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 520px) { .bib-card { grid-template-columns: 1fr; } .bib-b { flex: 1 1 100%; } }
 
+/* collegamenti alle videolezioni */
+.vlk{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.vlk svg{width:19px;height:19px;flex:none;color:var(--accent)}
+.vlk-p{margin:14px 0 4px}
+.vcard{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .12s}
+.vcard:hover{border-color:var(--accent)}.vcard:active{transform:scale(.99)}
+.vcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vcard>span:nth-child(2){flex:1;min-width:0}
+.vcard b{display:block;font-weight:650}.vcard small{display:block;margin-top:2px;color:var(--muted);font-size:.875rem;line-height:1.45;text-wrap:pretty}
+.vc-i{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;border:1px solid var(--accent);color:var(--accent)}.vc-i svg{width:21px;height:21px}
+.vc-g{color:var(--muted)}
+
 /* ByBle: barra della sincronizzazione e scheda dell'accesso con Google */
 .syncbar {
   position: fixed; left: 50%; transform: translateX(-50%);
@@ -6614,6 +6626,35 @@ const BIBDATA = {"t": "La Bibbia di Analisi 1", "sets": [{"it": 0, "lab": "", "f
     });
   }
 })();
+</script>
+<script>
+/* collegamenti alle videolezioni: nella pagina di ogni argomento, nelle lezioni e nell'elenco Impara */
+(() => {
+  const ID = 'analisi', VL = {"a1": ["Equazioni e disequazioni", 15], "a2": ["Logica e insiemi", 9], "a3": ["Induzione, sup e inf", 9], "a4": ["Complessi: forme e operazioni", 10], "a5": ["Complessi: radici, equazioni, luoghi", 9], "a6": ["Funzioni: dominio e proprietà", 10], "a7": ["Funzioni elementari e grafici", 8], "a8": ["Successioni", 9], "a9": ["Limiti di funzioni", 8], "a10": ["Continuità", 9], "a11": ["Funzioni continue su intervalli", 7], "a12": ["Simboli di Landau e ordini", 7], "a13": ["Derivate", 9], "a14": ["Teoremi e De l'Hôpital", 7], "a15": ["Monotonia, massimi e minimi", 7], "a16": ["Taylor e sviluppi", 7], "a17": ["Limiti con Taylor", 7], "a18": ["Convessità e studio di funzione", 10], "a19": ["Integrali: primitive e calcolo", 9], "a20": ["Aree, impropri, funzioni integrali", 14]}, main = document.getElementById('main'); if (!main) return;
+  const PL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2v5.6l4.5-2.8z" fill="currentColor"/></svg>';
+  const it = () => { try { return (0, eval)('IT') === 2 ? 2 : 1; } catch (e) { return 1; } };
+  const vid = k => ID === 'analisi' ? 'a' + k : ID === 'chimica' ? (it() === 2 ? 'd' : 'c') + k : k <= 6 ? 'i' + k : 'f' + (k - 6);
+  const seen = () => { try { return JSON.parse(localStorage.getItem('byble-video') || '{}').done || {}; } catch (e) { return {}; } };
+  const btn = (id, txt) => { const a = document.createElement('a'); a.className = 'btn vlk'; a.href = '../video/#' + id; a.innerHTML = PL + '<span>' + txt + '</span>'; a.title = VL[id][0]; return a; };
+  function deco() {
+    let v; try { v = (0, eval)('view'); } catch (e) { return; }
+    if (!v || main.querySelector('.vlk,.vcard')) return;
+    if (v.v === 'topic') {
+      const id = vid(+v.k), b = [...main.querySelectorAll('button')].find(x => /^(Teoria|Schema mentale)/.test(x.textContent.trim())); if (!VL[id]) return;
+      if (b) b.parentNode.insertBefore(btn(id, 'Videolezione'), b);
+      else { const h = main.querySelector('h1'); if (h) { const p = document.createElement('p'); p.className = 'vlk-p'; p.appendChild(btn(id, 'Videolezione')); h.after(p); } }
+    } else if (v.v === 'lesson' || (v.v === 'imp' && v.l)) {
+      let id = null; if (v.v === 'lesson') id = 'p' + +String(v.id).slice(1); else { const t = main.querySelector('[data-topic]'); if (t) id = vid(+t.dataset.topic); }
+      const g = main.querySelector('.lgoal') || main.querySelector('h1'); if (!id || !VL[id] || !g) return;
+      const p = document.createElement('p'); p.className = 'vlk-p'; p.appendChild(btn(id, 'Guarda la videolezione · ' + VL[id][1] + ' min')); g.after(p);
+    } else if (v.v === 'imp' || (v.v === 'home' && v.tab === 'impara')) {
+      const h = main.querySelector('.sechead'); if (!h) return; const K = Object.keys(VL), S = seen(), n = K.filter(x => S[x]).length;
+      const a = document.createElement('a'); a.className = 'vcard'; a.href = '../video/#' + ID; a.innerHTML = '<span class="vc-i">' + PL + '</span><span><b>Videolezioni animate</b><small>' + (n ? n + ' viste su ' + K.length + '. ' : '') + 'Ogni argomento spiegato da zero alla lavagna, con un esercizio svolto per ogni tipo.</small></span><span class="vc-g" aria-hidden="true">→</span>'; h.after(a);
+    }
+  }
+  let q = 0; new MutationObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(deco); }).observe(main, { childList: true }); deco();
+})();
+
 </script>
 </body>
 </html>

@@ -1785,6 +1785,18 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .bib-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 520px) { .bib-card { grid-template-columns: 1fr; } .bib-b { flex: 1 1 100%; } }
 
+/* collegamenti alle videolezioni */
+.vlk{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.vlk svg{width:19px;height:19px;flex:none;color:var(--accent)}
+.vlk-p{margin:14px 0 4px}
+.vcard{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .12s}
+.vcard:hover{border-color:var(--accent)}.vcard:active{transform:scale(.99)}
+.vcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vcard>span:nth-child(2){flex:1;min-width:0}
+.vcard b{display:block;font-weight:650}.vcard small{display:block;margin-top:2px;color:var(--muted);font-size:.875rem;line-height:1.45;text-wrap:pretty}
+.vc-i{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;border:1px solid var(--accent);color:var(--accent)}.vc-i svg{width:21px;height:21px}
+.vc-g{color:var(--muted)}
+
 /* ByBle: barra della sincronizzazione e scheda dell'accesso con Google */
 .syncbar {
   position: fixed; left: 50%; transform: translateX(-50%);
@@ -5667,6 +5679,35 @@ const BIBDATA = {"t": "La Bibbia di Informatica", "sets": [{"it": 0, "lab": "", 
     });
   }
 })();
+</script>
+<script>
+/* collegamenti alle videolezioni: nella pagina di ogni argomento, nelle lezioni e nell'elenco Impara */
+(() => {
+  const ID = 'informatica', VL = {"f1": ["F1 · Raggruppa e accumula", 26], "f2": ["F2 · Classifica e ordinamento", 21], "f3": ["F3 · Filtra con condizioni", 23], "f4": ["F4 · Tabella di traduzione", 22], "f5": ["F5 · Griglia", 21], "f6": ["F6 · Simulazione passo dopo passo", 21], "f7": ["F7 · Catena: segui il successivo", 10], "f8": ["F8 · File con formati speciali", 17], "f9": ["F9 · Orari e date", 15], "f10": ["F10 · Liste e funzioni", 12], "i1": ["Basi e conversioni", 9], "i2": ["Interi con segno", 9], "i3": ["Somme e overflow", 5], "i4": ["Quanti bit: codifiche, memorie e bus", 6], "i5": ["CPU, memoria e software", 7], "i6": ["Python: che cosa stampa?", 12], "p1": ["Il primo programma", 7], "p2": ["Variabili, numeri e input", 11], "p3": ["Stringhe e stampe ordinate", 9], "p4": ["Decisioni: if, elif, else", 13], "p5": ["Ripetere: il ciclo while", 20], "p6": ["Ripetere: il ciclo for e range", 15], "p7": ["Funzioni", 20], "p8": ["Liste", 19], "p9": ["Tabelle: liste di liste", 25], "p10": ["Leggere e scrivere file", 28], "p11": ["Errori ed eccezioni", 23], "p12": ["Dizionari", 25], "p13": ["Insiemi, tuple e ordinamento", 21], "p14": ["Dalla traccia al programma", 34]}, main = document.getElementById('main'); if (!main) return;
+  const PL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2v5.6l4.5-2.8z" fill="currentColor"/></svg>';
+  const it = () => { try { return (0, eval)('IT') === 2 ? 2 : 1; } catch (e) { return 1; } };
+  const vid = k => ID === 'analisi' ? 'a' + k : ID === 'chimica' ? (it() === 2 ? 'd' : 'c') + k : k <= 6 ? 'i' + k : 'f' + (k - 6);
+  const seen = () => { try { return JSON.parse(localStorage.getItem('byble-video') || '{}').done || {}; } catch (e) { return {}; } };
+  const btn = (id, txt) => { const a = document.createElement('a'); a.className = 'btn vlk'; a.href = '../video/#' + id; a.innerHTML = PL + '<span>' + txt + '</span>'; a.title = VL[id][0]; return a; };
+  function deco() {
+    let v; try { v = (0, eval)('view'); } catch (e) { return; }
+    if (!v || main.querySelector('.vlk,.vcard')) return;
+    if (v.v === 'topic') {
+      const id = vid(+v.k), b = [...main.querySelectorAll('button')].find(x => /^(Teoria|Schema mentale)/.test(x.textContent.trim())); if (!VL[id]) return;
+      if (b) b.parentNode.insertBefore(btn(id, 'Videolezione'), b);
+      else { const h = main.querySelector('h1'); if (h) { const p = document.createElement('p'); p.className = 'vlk-p'; p.appendChild(btn(id, 'Videolezione')); h.after(p); } }
+    } else if (v.v === 'lesson' || (v.v === 'imp' && v.l)) {
+      let id = null; if (v.v === 'lesson') id = 'p' + +String(v.id).slice(1); else { const t = main.querySelector('[data-topic]'); if (t) id = vid(+t.dataset.topic); }
+      const g = main.querySelector('.lgoal') || main.querySelector('h1'); if (!id || !VL[id] || !g) return;
+      const p = document.createElement('p'); p.className = 'vlk-p'; p.appendChild(btn(id, 'Guarda la videolezione · ' + VL[id][1] + ' min')); g.after(p);
+    } else if (v.v === 'imp' || (v.v === 'home' && v.tab === 'impara')) {
+      const h = main.querySelector('.sechead'); if (!h) return; const K = Object.keys(VL), S = seen(), n = K.filter(x => S[x]).length;
+      const a = document.createElement('a'); a.className = 'vcard'; a.href = '../video/#' + ID; a.innerHTML = '<span class="vc-i">' + PL + '</span><span><b>Videolezioni animate</b><small>' + (n ? n + ' viste su ' + K.length + '. ' : '') + 'Ogni argomento spiegato da zero alla lavagna, con un esercizio svolto per ogni tipo.</small></span><span class="vc-g" aria-hidden="true">→</span>'; h.after(a);
+    }
+  }
+  let q = 0; new MutationObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(deco); }).observe(main, { childList: true }); deco();
+})();
+
 </script>
 </body>
 </html>

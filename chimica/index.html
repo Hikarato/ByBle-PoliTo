@@ -1274,6 +1274,18 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .bib-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 520px) { .bib-card { grid-template-columns: 1fr; } .bib-b { flex: 1 1 100%; } }
 
+/* collegamenti alle videolezioni */
+.vlk{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
+.vlk svg{width:19px;height:19px;flex:none;color:var(--accent)}
+.vlk-p{margin:14px 0 4px}
+.vcard{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .12s}
+.vcard:hover{border-color:var(--accent)}.vcard:active{transform:scale(.99)}
+.vcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vcard>span:nth-child(2){flex:1;min-width:0}
+.vcard b{display:block;font-weight:650}.vcard small{display:block;margin-top:2px;color:var(--muted);font-size:.875rem;line-height:1.45;text-wrap:pretty}
+.vc-i{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;border:1px solid var(--accent);color:var(--accent)}.vc-i svg{width:21px;height:21px}
+.vc-g{color:var(--muted)}
+
 /* ByBle: barra della sincronizzazione e scheda dell'accesso con Google */
 .syncbar {
   position: fixed; left: 50%; transform: translateX(-50%);
@@ -5991,6 +6003,35 @@ const BIBDATA = {"t": "La Bibbia di Chimica", "sets": [{"it": 1, "lab": "1° iti
     });
   }
 })();
+</script>
+<script>
+/* collegamenti alle videolezioni: nella pagina di ogni argomento, nelle lezioni e nell'elenco Impara */
+(() => {
+  const ID = 'chimica', VL = {"c1": ["Struttura dell'atomo: particelle, isotopi, ioni", 12], "c2": ["Massa atomica, isotopi e reazioni nucleari", 13], "c3": ["Radiazione, atomo di Bohr e meccanica quantistica", 13], "c4": ["Numeri quantici e orbitali", 9], "c5": ["Configurazione elettronica", 20], "c6": ["Proprietà periodiche", 13], "c7": ["Numero di ossidazione", 10], "c8": ["Nomenclatura: dalla formula al nome", 8], "c9": ["Nomenclatura: dal nome alla formula e reazioni di formazione", 12], "c10": ["Legame ionico e covalente: polarità ed energia reticolare", 15], "c11": ["Strutture di Lewis, cariche formali e risonanza", 14], "c12": ["Geometria molecolare (VSEPR) e polarità", 14], "c13": ["Ibridazione, legami sigma e pi greco, orbitali molecolari", 11], "c14": ["Forze intermolecolari e solidi", 12], "c15": ["La mole: massa molare, moli e numero di particelle", 12], "c16": ["Composizione percentuale, formula minima e molecolare", 13], "c17": ["Bilanciamento delle reazioni e redox", 15], "c18": ["Stechiometria: relazioni ponderali, limitante, resa e purezza", 10], "c19": ["Soluzioni: concentrazioni, diluizioni, neutralizzazione e precipitazione", 20], "c20": ["I gas: leggi, equazione di stato, miscele, teoria cinetica e gas reali", 25], "d1": ["Idrocarburi: formule, isomeria e nomenclatura", 12], "d2": ["Gruppi funzionali e reazioni organiche", 8], "d3": ["Combustione e analisi elementare", 9], "d4": ["Liquidi, forze intermolecolari e tensione di vapore", 12], "d5": ["Solidi cristallini", 11], "d6": ["Passaggi di stato e diagrammi di stato", 12], "d7": ["Calore, lavoro e calorimetria", 15], "d8": ["Termochimica: legge di Hess, entalpie di formazione, Born-Haber", 27], "d9": ["Entropia ed energia libera", 11], "d10": ["Soluzioni: concentrazioni, Raoult, liquidi volatili, Henry", 10], "d11": ["Proprietà colligative ed elettroliti", 16], "d12": ["Velocità e leggi cinetiche", 12], "d13": ["Primo ordine, Arrhenius e catalisi", 10], "d14": ["Costante di equilibrio e tabelle ICE", 14], "d15": ["Quoziente di reazione, Le Châtelier ed equilibri eterogenei", 12], "d16": ["Acidi e basi: il pH", 16], "d17": ["Sali, neutralizzazione e idrolisi", 9], "d18": ["Tamponi e titolazioni", 16], "d19": ["Solubilità e prodotto di solubilità", 8], "d20": ["Elettrochimica: pile, Nernst, elettrolisi", 20]}, main = document.getElementById('main'); if (!main) return;
+  const PL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2v5.6l4.5-2.8z" fill="currentColor"/></svg>';
+  const it = () => { try { return (0, eval)('IT') === 2 ? 2 : 1; } catch (e) { return 1; } };
+  const vid = k => ID === 'analisi' ? 'a' + k : ID === 'chimica' ? (it() === 2 ? 'd' : 'c') + k : k <= 6 ? 'i' + k : 'f' + (k - 6);
+  const seen = () => { try { return JSON.parse(localStorage.getItem('byble-video') || '{}').done || {}; } catch (e) { return {}; } };
+  const btn = (id, txt) => { const a = document.createElement('a'); a.className = 'btn vlk'; a.href = '../video/#' + id; a.innerHTML = PL + '<span>' + txt + '</span>'; a.title = VL[id][0]; return a; };
+  function deco() {
+    let v; try { v = (0, eval)('view'); } catch (e) { return; }
+    if (!v || main.querySelector('.vlk,.vcard')) return;
+    if (v.v === 'topic') {
+      const id = vid(+v.k), b = [...main.querySelectorAll('button')].find(x => /^(Teoria|Schema mentale)/.test(x.textContent.trim())); if (!VL[id]) return;
+      if (b) b.parentNode.insertBefore(btn(id, 'Videolezione'), b);
+      else { const h = main.querySelector('h1'); if (h) { const p = document.createElement('p'); p.className = 'vlk-p'; p.appendChild(btn(id, 'Videolezione')); h.after(p); } }
+    } else if (v.v === 'lesson' || (v.v === 'imp' && v.l)) {
+      let id = null; if (v.v === 'lesson') id = 'p' + +String(v.id).slice(1); else { const t = main.querySelector('[data-topic]'); if (t) id = vid(+t.dataset.topic); }
+      const g = main.querySelector('.lgoal') || main.querySelector('h1'); if (!id || !VL[id] || !g) return;
+      const p = document.createElement('p'); p.className = 'vlk-p'; p.appendChild(btn(id, 'Guarda la videolezione · ' + VL[id][1] + ' min')); g.after(p);
+    } else if (v.v === 'imp' || (v.v === 'home' && v.tab === 'impara')) {
+      const h = main.querySelector('.sechead'); if (!h) return; const K = Object.keys(VL), S = seen(), n = K.filter(x => S[x]).length;
+      const a = document.createElement('a'); a.className = 'vcard'; a.href = '../video/#' + ID; a.innerHTML = '<span class="vc-i">' + PL + '</span><span><b>Videolezioni animate</b><small>' + (n ? n + ' viste su ' + K.length + '. ' : '') + 'Ogni argomento spiegato da zero alla lavagna, con un esercizio svolto per ogni tipo.</small></span><span class="vc-g" aria-hidden="true">→</span>'; h.after(a);
+    }
+  }
+  let q = 0; new MutationObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(deco); }).observe(main, { childList: true }); deco();
+})();
+
 </script>
 </body>
 </html>
