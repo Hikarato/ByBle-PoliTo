@@ -5667,11 +5667,11 @@ const BIBDATA = {"t": "La Bibbia di Informatica", "sets": [{"it": 0, "lab": "", 
     });
     return;
   }
-  if (/^#solo$/.test(h) && ID === 'chimica') {
+  if (/^#(solo|auto)$/.test(h) && ID === 'chimica') {
     clear();
     when(function () { return has('selectIt') && has('T270') && document.querySelector('.itcard'); }, function () {
-      var want = +(localStorage.getItem('chimica-itinere') || 0) || 1;
-      Promise.resolve(eval('selectIt')(want)).then(function () { when(function () { return !busy() && has('DB'); }, function () { eval('go')({ v: 't270', s: 'solo', it: want }); }); });
+      var au = h === '#auto', want = au ? 2 : +(localStorage.getItem('chimica-itinere') || 0) || 1;
+      Promise.resolve(eval('selectIt')(want)).then(function () { when(function () { return !busy() && has('DB'); }, function () { eval('go')(au ? { v: 't270', s: 'auto' } : { v: 't270', s: 'solo', it: want }); }); });
     });
     return;
   }
