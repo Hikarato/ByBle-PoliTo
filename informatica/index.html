@@ -1832,6 +1832,14 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .spg-f { border-top: 1px solid var(--line); margin-top: 30px; } .spg .no, .spg .ck { list-style: none; padding: 0; } .spg .no li, .spg .ck li { padding-left: 26px; position: relative; } .spg .no li::before, .spg .ck li::before { position: absolute; left: 2px; content: '✗'; color: var(--bad); font-weight: 700; } .spg .ck li::before { content: '✓'; color: var(--ok); }
 .spg-e { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 30px; }
 
+.polc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; border: 1px solid var(--line2); border-radius: 14px; padding: 14px 16px; margin: 14px 0; background: var(--surface); }
+.polc div { display: grid; gap: 4px; flex: 1 1 200px; } .polc div > span:not(.qbar) { color: var(--muted); font-size: .92rem; } .polc .btn { min-height: 46px; padding: 0 20px; }
+.polc .qbar, .polm .qbar { display: block; height: 5px; border-radius: 3px; background: var(--track); overflow: hidden; } .polc .qbar i, .polm .qbar i { display: block; height: 100%; background: var(--accent); }
+.polm { margin: 14px 0 0; font-size: .92rem; color: var(--muted); } .polm b { color: var(--ink); margin-right: 4px; } .polm .qbar { margin-top: 6px; }
+.flow .sol ol.how li b { display: inline; }
+.polm b { display: inline; }
+.flow .expl, .flow .qtext { overflow-x: auto; overflow-y: hidden; } .flow .qtext { padding-bottom: 2px; }
+
 .vb-fig { display: grid; place-items: center; padding: 18px; min-height: 0; min-width: 0; border-right: 1px solid var(--line); background: var(--stagebg); }
 .vb-fig[hidden] { display: none; }
 .vb-fig svg { width: 100%; height: 100%; max-height: 100%; max-width: 620px; }
@@ -6076,14 +6084,14 @@ const FLOW = (() => {
   const baseT = k => (CH ? DB.topics[k - 1] : AN && k === 21 ? ODE : base0(k));
   if (AN) { GROUPS.push(['Equazioni differenziali', [21], '--g1']); TSYM[21] = "y'"; }
   const MET = {}; if (T2) T2.AUTO.forEach(q => q.types.forEach(t => { if (!MET[t]) MET[t] = { met: q.met, trap: q.trap }; }));
-  function fromQ(q, S) { const a = T2.AUTO.find(x => x.id === q.id); return { t: q.q, o: q.o, c: q.c, m: q.e, S, I: q.id, Q: q, ty: q.g && q.g !== 'conc' ? q.g : null, met: a ? { met: a.met, trap: a.trap } : MET[q.g] || null, cat: q.src === 'real' ? 'v' : 's' }; }
+  function fromQ(q, S) { const a = T2.AUTO.find(x => x.id === q.id); return { t: q.q, o: q.o, c: q.c, m: q.e, S, I: q.id, Q: q, ty: q.g && q.g !== 'conc' ? q.g : null, met: a ? { met: a.met, trap: a.trap } : q.src === 'poli' ? null : MET[q.g] || null, cat: q.src === 'real' ? 'v' : q.src === 'poli' ? 'p' : 's', pf: q.f, pn: q.pq || q.n || 0 }; }
   function U(k) {
     const key = it_() + ':' + k; if (cache[key]) return cache[key];
     const b = baseT(k); if (!b) return null;
     const seen = new Set(), items = [];
     b.items.forEach((x, i) => { const cat = CH ? (x.x === 1 ? 'v' : x.x ? 's' : 'd') : INF ? (x.x ? 'v' : 'd') : x.x ? 's' : 'd'; seen.add(plain(x.t)); items.push(Object.assign({}, x, { S: 'b', I: i, cat })); });
     if (CH && ADV && ADV.T[k]) ADV.T[k].items.forEach((x, i) => { items.push(Object.assign({}, x, { S: 'a', I: i, cat: 'd', dup: x.x ? seen.has(plain(x.t)) : false })); });
-    if (T2) T2.REAL.concat(T2.TWIN).forEach(q => { if (q.k !== k || (CH && q.it !== it_())) return; const p = plain(q.q); items.push(fromQ(q, 'r')); if (q.src === 'real') items.forEach(y => { if (y.S === 'b' && y.x && plain(y.t) === p) y.dup = true; }); });
+    if (T2) T2.REAL.concat(T2.TWIN, T2.POLI).forEach(q => { if (q.k !== k || (CH && q.it !== it_())) return; const p = plain(q.q); items.push(fromQ(q, 'r')); if (q.src === 'real') items.forEach(y => { if (y.S === 'b' && y.x && plain(y.t) === p) y.dup = true; }); });
     return (cache[key] = Object.assign({}, b, { items, gens: T2 && T2.GEN() ? T2.GEN().list().filter(t => { const g = T2.GEN().G[t]; return g.k === k && (!CH || g.it === it_()); }) : [], n0: items.length }));
   }
   if (CH) topicData = function (k, lv) { return lv ? base0(k, lv) : U(k); }; else topic = U;
@@ -6093,7 +6101,7 @@ const FLOW = (() => {
   function status(k, x, s) {
     if (x.S === 'b' || x.S === 'a') { const d = store.done[dkey(k, x.S)]; return d ? d[x.I] : undefined; }
     if (x.S === 'g') return x.res;
-    const r = (s || T2.st()).q[x.I]; return r ? (T2.lastOk({ q: { z: r } }, 'z') ? 2 : 3) : undefined;
+    const r = (s || T2.st()).q[x.I]; if (!r && x.Q && x.Q.ai != null && s !== 0) { const d = store.done['a' + k]; return d ? d[x.Q.ai] : undefined; } return r ? (T2.lastOk({ q: { z: r } }, 'z') ? 2 : 3) : undefined;
   }
   function setSt(k, x, v) {
     if (x.S === 'b' || x.S === 'a') { const key = dkey(k, x.S); store.done[key] = store.done[key] || {}; if (!(v === 1 && store.done[key][x.I])) store.done[key][x.I] = v; save(); return; }
@@ -6103,13 +6111,13 @@ const FLOW = (() => {
   topicStats = function (k, lv) {
     let seen = 0, ok = 0, bad = 0; const t = U(k); if (!t) return { seen, ok, bad };
     for (const S of CH ? ['b', 'a'] : ['b']) for (const v of Object.values(store.done[dkey(k, S)] || {})) { seen++; if (v === 2) ok++; if (v === 3) bad++; }
-    if (T2) { const s = T2.st(); t.items.forEach(x => { if (x.S !== 'r') return; const v = status(k, x, s); if (v) { seen++; v === 2 ? ok++ : bad++; } }); t.gens.forEach(g => { const r = s.g[g]; if (r) { seen += r[1]; ok += r[0]; bad += r[1] - r[0]; } }); }
+    if (T2) { const s = T2.st(); t.items.forEach(x => { if (x.S !== 'r') return; const v = s.q[x.I] ? status(k, x, s) : 0; if (v) { seen++; v === 2 ? ok++ : bad++; } }); t.gens.forEach(g => { const r = s.g[g]; if (r) { seen += r[1]; ok += r[0]; bad += r[1] - r[0]; } }); }
     return { seen, ok, bad };
   };
 
   /* ---------------------------------------------------------------- la prossima domanda */
   const SES = {};
-  const PATT = ['v', 's', 'd', 'v', 's', 'd', 'd'];
+  const PATT = ['v', 's', 'd', 'v', 's', 'd', 'd'], PATP = ['p', 'v', 'p', 's', 'p', 'd', 'p', 's', 'p', 'd'];      /* con il Poliquiz metà delle domande viene da lì */
   const ses = k => SES[it_() + ':' + k] || (SES[it_() + ':' + k] = { n: 0, last: [], back: [] });
   function push(k, x) { const t = U(k); t.items.push(x); return t.items.length - 1; }
   function genItem(k, ty) { const x = T2.gem(ty); if (!x) return -1; return push(k, fromQ(x, 'g')); }
@@ -6121,19 +6129,32 @@ const FLOW = (() => {
     const sc = e => e.n + (e.adv ? (pronto < .6 ? 3 : .5) : 0) + Math.random() * .8 - (e.n && e.ok / e.n < .5 ? .7 : 0);
     return rand(L.map(e => [sc(e), e]).sort((a, b) => a[0] - b[0])[0][1].free);
   }
+  /* dal Poliquiz: prima quelle che nella raccolta tornano più volte, poi le altre, per ultima la banca generale */
+  function bestP(items, L) { if (!L.length) return -1; const w = i => (items[i].pf === 'pq' ? 1 + (items[i].pn - 1) * 1.5 : -1) + Math.random() * 1.4; return L.map(i => [w(i), i]).sort((a, b) => b[0] - a[0])[0][1]; }
+  const POL = T2 && CH ? T2.POLI : [], polOn = () => POL.length > 0 && it_() === 2;
+  const stP = (q, s) => { const r = s[q.id]; if (r) return T2.lastOk({ q: { z: r } }, 'z') ? 2 : 3; const d = store.done['a' + q.k]; return d ? d[q.ai] : undefined; };      /* le stesse domande fatte nel Megaquiz o nella sessione di Oggi valgono anche qui */
+  function polStat() { const s = T2.st().q; let fatte = 0, ok = 0; POL.forEach(q => { const v = stP(q, s); if (v) { fatte++; if (v === 2) ok++; } }); return { tot: POL.length, fatte, ok }; }
+  const PS = { n: 0, last: [] };
+  function nextPoli() {
+    const s = T2.st().q, nuove = [], perse = []; PS.n++;
+    POL.forEach(q => { const v = stP(q, s); if (PS.last.includes(q.id)) return; if (!v) nuove.push(q); else if (v !== 2) perse.push(q); });
+    let q; if (perse.length && (PS.n % 6 === 0 || !nuove.length)) q = rand(perse); else if (nuove.length) q = nuove[bestP(nuove.map(y => ({ pf: y.f, pn: y.n })), nuove.map((_, i) => i))]; else q = rand(POL);
+    PS.last = PS.last.concat(q.id).slice(-12); const i = U(q.k).items.findIndex(y => y.I === q.id); go(Object.assign(blank(q.k, i, []), { poli: 1 }));
+  }
   function pickNext(k) {
     const t = U(k), S = ses(k), rec = new Set(S.last.slice(-12)); S.n++;
     const due = S.back.findIndex(b => b.at <= S.n); if (due >= 0) { const b = S.back.splice(due, 1)[0]; if (b.ty) { const i = genItem(k, b.ty); if (i >= 0) return i; } if (!rec.has(b.i) || S.last.slice(-2).indexOf(b.i) < 0) return b.i; }
-    const s = T2 ? T2.st() : null, free = new Set(), wrong = [], by = { v: [], s: [] };
+    const s = T2 ? T2.st() : null, free = new Set(), wrong = [], by = { v: [], s: [], p: [] };
     for (let i = 0; i < t.n0; i++) { const x = t.items[i]; if (x.dup || rec.has(i)) continue; const v = status(k, x, s); if (v === 3) wrong.push(i); if (!v) { free.add(i); if (x.cat !== 'd') by[x.cat].push(i); } }
     if (S.n % 6 === 0 && wrong.length) return rand(wrong);
-    const want = PATT[(S.n - 1) % PATT.length];
+    const pol = by.p.length > 0, want = pol ? PATP[(S.n - 1) % PATP.length] : PATT[(S.n - 1) % PATT.length];
     const F = {
       v: () => (by.v.length ? rand(by.v) : -1),
+      p: () => bestP(t.items, by.p),
       s: () => { if (t.gens.length && (!by.s.length || Math.random() < .55)) { const c = s ? s.g : {}, g = t.gens.map(y => [((c[y] || [0, 0])[1]) + Math.random() * 1.5, y]).sort((a, b) => a[0] - b[0])[0][1]; const i = genItem(k, g); if (i >= 0) return i; } return by.s.length ? rand(by.s) : -1; },
       d: () => byType(k, free)
     };
-    for (const c of [want, 's', 'd', 'v']) { const i = F[c](); if (i >= 0) return i; }
+    for (const c of pol ? [want, 'p', 's', 'd'] : [want, 's', 'd', 'v']) { const i = F[c](); if (i >= 0) return i; }
     const all = []; for (let i = 0; i < t.n0; i++) if (!t.items[i].dup && !rec.has(i)) all.push(i);
     return all.length ? rand(all) : 0;
   }
@@ -6150,7 +6171,7 @@ const FLOW = (() => {
   openTopic = function (k) { if (CH) { store.last = store.last || {}; store.last.base = k; } else if (AN) store.lastK = k; else store.last = k; save(); go(blank(k, pickNext(k), [])); };
 
   /* ---------------------------------------------------------------- pagina dell'argomento */
-  const CATL = { v: ['Uscita all’esame', 'cv'], s: ['Come all’esame', 'cs'], d: ['Da sapere', 'cd'] };
+  const CATL = { v: ['Uscita all’esame', 'cv'], p: ['Dal Poliquiz', 'cv'], s: ['Come all’esame', 'cs'], d: ['Da sapere', 'cd'] };
   const IMPL = k => (typeof IMP !== 'undefined' ? IMP.list().filter(l => +l.topic === k && (!CH || l.it === it_())) : []);
   const vidOf = k => { const id = AN ? 'a' + k : CH ? (it_() === 2 ? 'd' : 'c') + k : k <= 6 ? 'i' + k : 'f' + (k - 6); return window.VLK && VLK[id] ? [id, VLK[id][1]] : null; };
   const bibOf = k => (typeof BIBDATA !== 'undefined' && BIBDATA.topics ? BIBDATA.topics[(CH ? it_() + ':' : '') + k] : null);
@@ -6191,10 +6212,11 @@ const FLOW = (() => {
     const k = view.k, t = U(k); let i = view.i; if (!t.items[i]) i = view.i = pickNext(k);
     const x = t.items[i], s = topicStats(k), S = ses(k), hist = view.hist || [], shown = view.shown, isQ = !!x.o, isN = AN && !isQ && x.n != null, isI = INF && !isQ && !!x.k, last = S.last[S.last.length - 1];
     if (last !== i) S.last.push(i); if (CH) store.lvl = 'base';
-    const st0 = G.stars(s.seen, s.ok, s.bad, 500), need = [20, 80, 200][Math.min(2, st0)], cat = CATL[x.cat], prev = status(k, x);
+    const st0 = G.stars(s.seen, s.ok, s.bad, 500), need = [20, 80, 200][Math.min(2, st0)], cat = x.pf === 'q6' ? ['Dai quiz di Chimica', 'cs'] : CATL[x.cat], prev = status(k, x);
     let h = '<div class="narrow flow"><div class="tophead"><button class="btn ghost" id="back">← Argomenti</button>' + G.xpill() + '</div><h1>' + esc(t.title) + '</h1>' +
       '<div class="tstat">' + G.starsHTML(st0, 'sm') + '<span class="num">' + (s.seen ? s.seen + ' fatti' + (s.ok + s.bad ? ', ' + Math.round(100 * s.ok / (s.ok + s.bad)) + '% giusti' : '') : 'Si parte') + '</span>' + (st0 < 3 ? '<span class="nx">' + G.nextStar(s.seen, s.ok, s.bad, 500) + '</span><span class="qbar"><i style="width:' + Math.min(100, 100 * s.seen / need).toFixed(1) + '%"></i></span>' : '') + '</div>' + mezzi(k);
-    h += '<article class="card"><div class="lab"><span class="xbadge ' + cat[1] + '">' + cat[0] + '</span><span class="kind">' + kind(x) + (x.tag ? ' · ' + esc(x.tag) : '') + '</span>' + (prev && !shown ? '<span class="kind">· già fatto</span>' : '') + '</div><div class="qtext">' + R(x.t) + (INF && x.f ? '<p class="muted small" style="margin:8px 0 0">' + esc(x.f) + '</p>' : '') + '</div>';
+    if (view.poli) { const z = polStat(); h += '<p class="polm"><b>Raccolta</b> ' + z.fatte + ' di ' + z.tot + ' fatte<span class="qbar"><i style="width:' + (100 * z.fatte / z.tot).toFixed(1) + '%"></i></span></p>'; }
+    h += '<article class="card"><div class="lab"><span class="xbadge ' + cat[1] + '">' + cat[0] + '</span><span class="kind">' + kind(x) + (x.tag ? ' · ' + esc(x.tag) : '') + '</span>' + (x.pn > 1 ? '<span class="kind">' + x.pn + ' volte nella raccolta</span>' : '') + (prev && !shown ? '<span class="kind">· già fatto</span>' : '') + '</div><div class="qtext">' + R(x.t) + (INF && x.f ? '<p class="muted small" style="margin:8px 0 0">' + esc(x.f) + '</p>' : '') + '</div>';
     if (isQ) h += '<div class="opts">' + x.o.map((o, j) => '<button class="opt' + (shown ? (j === x.c ? ' ok' : j === view.sel ? ' bad' : '') : '') + '" data-j="' + j + '" aria-pressed="' + (view.sel === j) + '"' + (shown ? ' disabled' : '') + '><span class="L">' + LET[j] + '</span><span>' + R(o) + '</span></button>').join('') + '</div>';
     else if (isN) h += '<div class="numin"><label for="ans">La tua risposta</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="es. -2/3, 1,5, sqrt(2), pi/4, e^2" value="' + esc(view.val || '') + '"' + (shown ? ' disabled' : '') + '><span class="muted small" id="prevw"></span></div>';
     else if (isI) h += '<div class="numin"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="La tua risposta" placeholder="' + ({ bin: 'es. 1010 0110', hex: 'es. 5F5', int: 'un numero intero', float: 'es. 3,375', txt: 'la tua risposta' }[x.k] || '') + '" value="' + esc(view.inp || '') + '"' + (shown ? ' disabled' : '') + ' class="' + (shown && view.res ? (view.res.ok ? 'ok' : view.res.empty ? '' : 'bad') : '') + '">' + (x.h ? '<span class="hint">' + esc(x.h) + '</span>' : '') + (x.w && x.g !== 'minbits' ? '<span class="hint">Scrivi il numero su ' + x.w + ' bit (gli spazi non contano).</span>' : '') + '</div>';
@@ -6222,7 +6244,7 @@ const FLOW = (() => {
     $$('[data-lz]').forEach(b => b.onclick = () => go({ v: 'lesson', id: b.dataset.lz }));
     $$('[data-pr]').forEach(b => b.onclick = () => go({ v: 'home', tab: 'tracce', fam: k - 6 }));
     $('#prev').onclick = () => { if (hist.length) gotoEx(k, hist[hist.length - 1], true); };
-    const sk = $('#skip'); if (sk) sk.onclick = () => gotoEx(k, pickNext(k));
+    const sk = $('#skip'); if (sk) sk.onclick = () => (view.poli ? nextPoli() : gotoEx(k, pickNext(k)));
     const sa = $('#same'); if (sa) sa.onclick = () => gotoEx(k, same(k, x));
     $$('.opt').forEach(b => b.onclick = () => { const y = window.scrollY; view.sel = +b.dataset.j; renderTopic(); window.scrollTo(0, y); });
     const wrongBack = () => { if (!S.back.some(b => b.i === i)) S.back.push({ i, ty: x.ty && T2.GEN().G[x.ty] ? x.ty : null, at: S.n + 4 }); };
@@ -6239,7 +6261,7 @@ const FLOW = (() => {
       if (window.matchMedia('(pointer: fine)').matches) ans.focus();
     }
     $('#act').onclick = () => {
-      if (shown) { gotoEx(k, pickNext(k)); return; }
+      if (shown) { view.poli ? nextPoli() : gotoEx(k, pickNext(k)); return; }
       view.shown = true; const s0 = stars(); let v = 1;
       if (isQ) v = view.sel == null ? 1 : view.sel === x.c ? 2 : 3;
       else if (isN) { const y = parseNum(view.val || ''); v = !view.val ? 1 : !isNaN(y) && numOk(x, y) ? 2 : 3; }
@@ -6259,7 +6281,7 @@ const FLOW = (() => {
     let h = '<div class="narrow simh"><div class="sechead"><h1>Simulazione d’esame</h1></div>';
     if (CH && store.run) { if (store.run.end < Date.now()) { delete store.run; save(); } else h += '<div class="resume"><p><b>Hai una vecchia simulazione in corso</b></p><button class="btn primary" id="sim-old">Riprendi</button></div>'; }
     if (run) h += '<div class="resume"><p><b>Hai una simulazione in corso</b> · ' + min + (min === 1 ? ' minuto rimasto' : ' minuti rimasti') + '</p><button class="btn primary" id="sim-re">Riprendi</button></div>';
-    if (CH) h += '<section class="scard"><h2 class="sh">Chimica, ' + it_() + '° itinere</h2>' + regole(['15 domande a risposta multipla, 25 minuti', '+0,6 per ogni giusta, −0,12 per ogni sbagliata, 0 in bianco', 'Si passa con 6 su 9', 'Domande uscite davvero e domande nuove dello stesso tipo, sempre diverse']) + START + 'Inizia</button></section>' + storia(T2.st().sims.filter(x => !x.it || x.it === it_()), 9, 6, T2.fmtScore);
+    if (CH) h += '<section class="scard"><h2 class="sh">Chimica, ' + it_() + '° itinere</h2>' + regole(['15 domande a risposta multipla, 25 minuti', '+0,6 per ogni giusta, −0,12 per ogni sbagliata, 0 in bianco', 'Si passa con 6 su 9', it_() === 2 ? 'Metà dal Poliquiz, le altre uscite all’esame o nuove dello stesso tipo' : 'Domande uscite davvero e domande nuove dello stesso tipo, sempre diverse']) + START + 'Inizia</button></section>' + storia(T2.st().sims.filter(x => !x.it || x.it === it_()), 9, 6, T2.fmtScore);
     else if (AN) {
       const done = EX.filter(t => { const e = exScore(t); return e && e.n === e.all; }).map(t => ({ t: (store.ex[t.id] || {}).at || Date.now(), p: exScore(t).tot }));
       h += '<section class="scard"><h2 class="sh">Analisi 1</h2>' + regole(['<b>Prima il test:</b> 15 domande a risposta multipla in 45 minuti, una per ogni posizione del test vero', '<b>Poi lo scritto:</b> 2 esercizi, 15 punti, si passa con 8; studio di funzione e teoria, con la soluzione da confrontare', 'Domande e tracce uscite davvero, e altre dello stesso tipo']) + START + 'Inizia dal test</button><button class="btn big" id="sim-sc">Solo lo scritto</button></section>' + storia(T2.st().sims, 15, 9, T2.fmtScore).replace('Le tue ultime', 'I tuoi ultimi test') + storia(done, 15, 8, T2.fmtScore).replace('Le tue ultime', 'I tuoi ultimi scritti');
@@ -6292,7 +6314,7 @@ const FLOW = (() => {
   function redo(qs) { const q = qs.shift(); if (!q) { go({ v: 'home', tab: AN ? 'exam' : 'sims' }); return; } const k = q.k, x = q.src === 'bank' ? null : T2.twinOf(q); qs.forEach(z => { if (z.g && T2.GEN().G[z.g]) ses(T2.GEN().G[z.g].k).back.push({ i: -1, ty: z.g, at: 0 }); }); if (x && U(x.k)) go(blank(x.k, push(x.k, fromQ(x, 'g')), [])); else openTopic(k); }
 
   /* ---------------------------------------------------------------- pagina degli argomenti */
-  const FQ = {}; if (T2) T2.REAL.forEach(q => { const key = (CH ? q.it + ':' : '') + q.k; FQ[key] = (FQ[key] || 0) + Math.max(1, (q.nums || []).length); });
+  const FQ = {}; if (T2) T2.REAL.forEach(q => { const key = (CH ? q.it + ':' : '') + q.k; FQ[key] = (FQ[key] || 0) + Math.max(1, (q.nums || []).length); }); POL.forEach(q => { if (q.f === 'pq') FQ['2:' + q.k] = (FQ['2:' + q.k] || 0) + q.n * .12; });
   function freq(k) { if (INF) { if (k <= 6) return U(k).items.filter(x => x.cat === 'v').length; return DB.tracce.filter(t => (t.fams || []).indexOf(k - 6) >= 0).length; } return FQ[(CH ? it_() + ':' : '') + k] || 0; }
   function decoHome() {
     const L = [...main.querySelectorAll('.rrow[data-k]')]; if (!L.length || main.querySelector('.fq')) return;
@@ -6300,6 +6322,7 @@ const FLOW = (() => {
     L.forEach((b, j) => { const n = b.querySelector('.rm .num'); if (n) n.textContent = n.textContent.replace(/^(\d+)\/\d+/, '$1 fatti').replace(/^0 fatti$/, 'da iniziare'); const m = b.querySelector('.rm'); if (m && f[j] >= Math.max(2, hi)) m.insertAdjacentHTML('beforeend', '<span class="fq">esce spesso</span>'); });
     const p = main.querySelector('.pick-m .num'); if (p) p.textContent = p.textContent.replace(/^(\d+)\/\d+/, '$1 fatti');
     const hw = main.querySelector('.howto'); if (hw) hw.remove(); const vf = main.querySelector('.vfoot'); if (vf) vf.remove(); const rs = main.querySelector('.route-h span'); if (rs) rs.textContent = 'tocca e fai esercizi'; const rh = main.querySelector('.route-h h2'); if (rh) rh.textContent = 'Argomenti';
+    if (polOn()) { const at = main.querySelector('.route-h') || main.querySelector('.reg'), z = polStat(); if (at) { const d = document.createElement('section'); d.className = 'polc'; d.innerHTML = '<div><b>Tutte le domande della raccolta</b><span>' + (z.fatte ? z.fatte + ' di ' + z.tot + ' fatte, ' + z.ok + ' giuste' : z.tot + ' domande, prima quelle del Poliquiz che tornano più spesso') + '</span><span class="qbar"><i style="width:' + (100 * z.fatte / z.tot).toFixed(1) + '%"></i></span></div><button class="btn primary">' + (z.fatte ? 'Continua' : 'Inizia') + '</button>'; d.querySelector('button').onclick = nextPoli; at.before(d); } }
     if (INF && DB.learn) { const regs = main.querySelectorAll('.reg'), at = regs[regs.length - 1]; const ls = DB.learn.lessons || []; const box = document.createElement('div'); box.className = 'reg'; box.innerHTML = '<div class="reg-h"><i></i><h3>Python da zero</h3></div><div class="pyl">' + ls.map(l => '<button class="chip" data-lz="' + l.id + '">' + (+l.id.slice(1)) + '. ' + esc(l.title) + '</button>').join('') + '</div>'; at.before(box); box.querySelectorAll('[data-lz]').forEach(b => b.onclick = () => go({ v: 'lesson', id: b.dataset.lz })); }
   }
   const HT = CH ? 'homeTopics' : AN ? 'homeQuiz' : 'homeTopics';
@@ -6322,7 +6345,7 @@ const FLOW = (() => {
     if (v && v.v === 'topic') FLOW.from = true; else if (v && v.v === 'home') FLOW.from = false;
     return go1.call(this, v);
   };
-  return { U, pickNext, simHome, simStart, nextTrace, redo, bankQ, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => x.S === 'a' && x.I === i), clear: () => { for (const k in cache) delete cache[k]; } };
+  return { U, pickNext, nextPoli, polStat, simHome, simStart, nextTrace, redo, bankQ, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => (x.S === 'a' && x.I === i) || (x.Q && x.Q.ai === i && x.S === 'r')), clear: () => { for (const k in cache) delete cache[k]; } };
 })();
 
 </script>
