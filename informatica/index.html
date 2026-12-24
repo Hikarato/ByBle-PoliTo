@@ -1767,23 +1767,10 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .lav rect.lv-orb { fill: none; stroke: var(--lv-ink); stroke-width: 1.2; opacity: .75; }
 .lav .lv-el .lv-stroke, .lav .lv-el .lv-head { stroke-width: 1.8; }
 
-/* scheda «La Bibbia» nella pagina di Impara */
-.bib-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; margin: 18px 0 6px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
-.bib-ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
-.bib-tx h2 { margin: 2px 0 4px; font-size: 1.08rem; color: var(--ink); }
-.bib-tx p { margin: 0 0 12px; color: var(--muted); font-size: .9rem; line-height: 1.45; text-wrap: pretty; }
-.bib-tx p b { color: var(--ink); font-weight: 600; }
-.bib-lab { margin: 10px 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-.bib-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.bib-b { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px; border-radius: 11px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; background: transparent; transition-property: background-color, border-color, transform; transition-duration: 150ms; }
-.bib-b span { display: grid; line-height: 1.2; }
-.bib-b b { font-weight: 600; font-size: .92rem; }
-.bib-b small { color: var(--muted); font-size: .76rem; font-variant-numeric: tabular-nums; }
-.bib-b.main { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.bib-b:hover { border-color: var(--accent); }
-.bib-b:active { transform: scale(.98); }
-.bib-b:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 520px) { .bib-card { grid-template-columns: 1fr; } .bib-b { flex: 1 1 100%; } }
+.btn.bib-one { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; padding: 10px 16px; margin: 0 0 16px; text-align: left; text-decoration: none; min-height: 56px; }
+.bib-one svg { color: var(--accent); flex: none; }
+.bib-one span { display: grid; line-height: 1.3; }
+.bib-one b { font-weight: 600; } .bib-one small { font-weight: 400; color: var(--muted); font-size: .82rem; }
 
 /* collegamenti alle videolezioni */
 .vlk{display:inline-flex;align-items:center;gap:9px;text-decoration:none}
@@ -1796,6 +1783,43 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .vcard b{display:block;font-weight:650}.vcard small{display:block;margin-top:2px;color:var(--muted);font-size:.875rem;line-height:1.45;text-wrap:pretty}
 .vc-i{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:10px;border:1px solid var(--accent);color:var(--accent)}.vc-i svg{width:21px;height:21px}
 .vc-g{color:var(--muted)}
+
+/* argomento unico e simulazione */
+.tabs.lvl { display: none !important; }
+#tab-impara, #tab-tracce, #tab-imp, [data-dock="impara"], [data-dock="tracce"], [data-dock="imp"] { display: none !important; }
+.mezzi { display: flex; gap: 8px; margin: 12px calc(50% - 50vw) 0; padding: 0 calc(50vw - 50%) 6px; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 16px; scroll-snap-type: x proximity; }
+.mezzi::-webkit-scrollbar { display: none; }
+.btn.mz { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px 6px 12px; text-align: left; scroll-snap-align: start; text-decoration: none; }
+.btn.mz svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
+.btn.mz span { display: grid; line-height: 1.2; white-space: nowrap; font-weight: 600; }
+.btn.mz small { font-weight: 400; font-size: .78rem; color: var(--muted); max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 900px) { .mezzi { flex-wrap: wrap; margin: 12px 0 0; padding: 0; overflow: visible; } }
+.flow .card { margin-top: 12px; }
+.flow .lab { gap: 8px; flex-wrap: wrap; }
+.xbadge.cv { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+.xbadge.cs { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+.xbadge.cd { color: var(--muted); background: var(--track, var(--line)); border-color: transparent; }
+.flow .sol ol.how { list-style: none; margin: 6px 0 12px; padding: 0; line-height: 1.5; }
+@media (max-width: 560px) {
+  .flow .actions.fb #prev, .flow .actions.fb .spacer { display: none; }
+  .flow .actions #same, .flow .actions.fb #act { flex: 1 1 0; }
+}
+.fq { font-size: .74rem; font-weight: 600; color: var(--ok); background: var(--ok-soft); border-radius: 7px; padding: 1px 7px; white-space: nowrap; }
+.pyl { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 8px; }
+.pyl .chip { text-align: left; min-height: 40px; }
+.simr { margin: 6px 0 16px; padding-left: 1.2em; display: grid; gap: 7px; line-height: 1.5; }
+.simr li::marker { color: var(--accent); }
+.simh .btn.big { min-height: 52px; font-size: 1.05rem; padding: 0 24px; margin: 0 8px 8px 0; }
+.simh .btn.primary.big { min-width: 180px; }
+.simh .scard { margin-top: 14px; }
+.simh .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.bib-row { margin-top: 14px; }
+@media (max-width: 480px) { .simh .btn.big { width: 100%; margin-right: 0; } }
+.t2-sims { display: flex; gap: 8px; flex-wrap: wrap; }
+.t2-simr { display: grid; justify-items: center; gap: 2px; min-width: 64px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-m, 8px); }
+.t2-simr b { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--bad); }
+.t2-simr.ok b { color: var(--ok); }
+.t2-simr span { color: var(--muted); font-size: .76rem; }
 
 /* ByBle: barra della sincronizzazione e scheda dell'accesso con Google */
 .syncbar {
@@ -2082,7 +2106,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
     <div class="brand"><span class="tile-mini" aria-hidden="true">&gt;_</span><span class="bt">Eserciziario di Informatica</span></div>
     <span class="spacer-m"></span>
     <button class="itsw" id="crown" title="CrownLabs e simulazioni d'esame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/><path d="M9.5 14l1.8-1.6-1.8-1.6M13 15h2.5"/></svg><span>CrownLabs</span></button>
-    <div class="tabs main-tabs" role="tablist" aria-label="Sezioni"><button id="tab-topics" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/><path d="M5 8l7 4 7-4M12 12v8"/></svg>Mappa</button><button id="tab-impara" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.3 2.5 3 5.5 3s5.5-1.7 5.5-3V11M21.5 9v5.5"/></svg>Impara</button><button id="tab-tracce" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5L5 12l3.5 3.5M15.5 8.5L19 12l-3.5 3.5M13.5 5.5l-3 13"/></svg>Tracce</button><button id="tab-esame" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 2.2M9.5 2.5h5M12 2.5V6M18.5 6.5l1.3-1.3"/></svg>Esame</button><button id="tab-stats" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M10.5 20V5M16 20v-6M20.5 20h-18"/></svg>Progressi</button></div>
+    <div class="tabs main-tabs" role="tablist" aria-label="Sezioni"><button id="tab-topics" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/><path d="M5 8l7 4 7-4M12 12v8"/></svg>Argomenti</button><button id="tab-impara" hidden role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.3 2.5 3 5.5 3s5.5-1.7 5.5-3V11M21.5 9v5.5"/></svg>Impara</button><button id="tab-tracce" hidden role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5L5 12l3.5 3.5M15.5 8.5L19 12l-3.5 3.5M13.5 5.5l-3 13"/></svg>Tracce</button><button id="tab-esame" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 2.2M9.5 2.5h5M12 2.5V6M18.5 6.5l1.3-1.3"/></svg>Simulazione</button><button id="tab-stats" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M10.5 20V5M16 20v-6M20.5 20h-18"/></svg>Progressi</button></div>
     <button class="icobtn" id="theme" aria-label="Tema"></button>
   </div>
   <div class="top-in" id="hdr-run" hidden>
@@ -2091,7 +2115,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
   </div>
 </header>
 <main id="main"><p class="muted">Caricamento degli esercizi…</p></main>
-<nav class="dock" id="dock" aria-label="Sezioni"><button data-dock="topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/><path d="M5 8l7 4 7-4M12 12v8"/></svg><span>Mappa</span></button><button data-dock="impara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.3 2.5 3 5.5 3s5.5-1.7 5.5-3V11M21.5 9v5.5"/></svg><span>Impara</span></button><button data-dock="tracce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5L5 12l3.5 3.5M15.5 8.5L19 12l-3.5 3.5M13.5 5.5l-3 13"/></svg><span>Tracce</span></button><button data-dock="esame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 2.2M9.5 2.5h5M12 2.5V6M18.5 6.5l1.3-1.3"/></svg><span>Esame</span></button><button data-dock="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M10.5 20V5M16 20v-6M20.5 20h-18"/></svg><span>Progressi</span></button></nav>
+<nav class="dock" id="dock" aria-label="Sezioni"><button data-dock="topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/><path d="M5 8l7 4 7-4M12 12v8"/></svg><span>Argomenti</span></button><button data-dock="impara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.3 2.5 3 5.5 3s5.5-1.7 5.5-3V11M21.5 9v5.5"/></svg><span>Impara</span></button><button data-dock="tracce" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5L5 12l3.5 3.5M15.5 8.5L19 12l-3.5 3.5M13.5 5.5l-3 13"/></svg><span>Tracce</span></button><button data-dock="esame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 2.2M9.5 2.5h5M12 2.5V6M18.5 6.5l1.3-1.3"/></svg><span>Simulazione</span></button><button data-dock="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M10.5 20V5M16 20v-6M20.5 20h-18"/></svg><span>Progressi</span></button></nav>
 <div id="layer"></div>
 
 <script type="text/plain" id="pyworker-src">/* Worker con Pyodide (CPython 3 compilato in WebAssembly): esegue i programmi dello studente in una cartella pulita */
@@ -5548,38 +5572,269 @@ const LAV = (() => {
 </script>
 <script>
 const BIBDATA = {"t": "La Bibbia di Informatica", "sets": [{"it": 0, "lab": "", "files": [{"k": "teoria", "href": "bibbia-teoria.pdf", "name": "Bibbia di Informatica - solo teoria.pdf", "pages": 63, "mb": 0.8}, {"k": "completa", "href": "bibbia-completa.pdf", "name": "Bibbia di Informatica - teoria ed esercizi guidati.pdf", "pages": 177, "mb": 2.0}]}]};
-/* ===== La Bibbia della materia: scarica il PDF (solo teoria, oppure teoria + esercizi guidati) =====
-   Inserisce una scheda nella pagina iniziale di Impara. BIBDATA è generato dal build: per ogni volume
-   { t: titolo, sets: [{ lab, files: [{ k: 'teoria' | 'completa', href, name, pages, mb }] }] } */
+/* ===== La Bibbia della materia: un solo libro in PDF per materia (in Chimica uno per itinere), dalla pagina degli argomenti.
+   I PDF dei singoli argomenti stanno in BIBDATA.topics e si scaricano dalla pagina dell'argomento. */
 (function () {
-  const D = BIBDATA;
-  const IC = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5z"/><path d="M6 21h13"/><path d="M9 7h6M9 11h6"/></svg>';
-  const DL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>';
-  const fmt = f => f.pages + ' pagine · ' + String(f.mb).replace('.', ',') + ' MB';
-  function card() {
-    let cur = 1; try { cur = +(localStorage.getItem('chimica-itinere') || 1) || 1; } catch (e) {}
-    const sets = D.sets.length > 1 ? D.sets.slice().sort((a, b) => (b.it === cur) - (a.it === cur)) : D.sets;
-    let h = '<section class="bib-card" aria-labelledby="bib-h"><div class="bib-ic">' + IC + '</div><div class="bib-tx"><h2 id="bib-h">' + D.t + '</h2>' +
-      '<p>Il libro della materia in PDF, da tenere sul telefono o da stampare. <b>Solo teoria</b> è il volume di consultazione; <b>teoria + esercizi guidati</b> aggiunge una seconda parte con un esercizio svolto passo passo per ogni tipo che trovi nell’app.</p>';
-    for (const s of sets) {
-      h += (s.lab ? '<div class="bib-lab">' + s.lab + '</div>' : '') + '<div class="bib-btns">' +
-        s.files.map(f => '<a class="bib-b' + (f.k === 'completa' ? ' main' : '') + '" href="' + f.href + '" download="' + f.name + '">' + DL + '<span><b>' + (f.k === 'completa' ? 'Teoria + esercizi guidati' : 'Solo teoria') + '</b><small>' + fmt(f) + '</small></span></a>').join('') + '</div>';
-    }
-    return h + '</div></section>';
-  }
+  const D = BIBDATA, DL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>';
   function place() {
-    const home = document.querySelector('#main .impara');
-    if (!home || home.querySelector('.bib-card')) return;
-    const anchor = home.querySelector('.summary') || home.querySelector('.sechead');
-    if (!anchor) return;
-    anchor.insertAdjacentHTML('afterend', card());
+    const main = document.getElementById('main'), h = main && main.querySelector('.homegrid .route-h'); if (!h || main.querySelector('.bib-one')) return;
+    let it = 0; try { it = (0, eval)('IT') || 0; } catch (e) {}
+    const s = D.sets.find(x => x.it === it) || D.sets[0], f = s && (s.files.find(x => x.k === 'completa') || s.files[0]); if (!f) return;
+    h.insertAdjacentHTML('beforebegin', '<a class="btn bib-one" href="' + f.href + '" download="' + f.name + '">' + DL + '<span><b>' + D.t + (it ? ', ' + it + '° itinere' : '') + '</b><small>Tutto il libro in PDF · ' + f.pages + ' pagine, ' + String(f.mb).replace('.', ',') + ' MB</small></span></a>');
   }
-  const start = () => {
-    const main = document.getElementById('main') || document.body;
-    new MutationObserver(place).observe(main, { childList: true, subtree: true });
-    place();
+  const main = document.getElementById('main'); new MutationObserver(place).observe(main, { childList: true, subtree: true }); place();
+})();
+
+</script>
+<script>
+/* ===== ByBle: un argomento = un solo flusso di esercizi; una materia = una sola simulazione =====
+   Dentro ogni argomento finiscono tutte le fonti (domande uscite all'esame, prove dei prof e della tutor, domande
+   generate dello stesso tipo, esercizi della banca di base e avanzata) e l'app decide da sola la prossima:
+   prima quelle uscite e simili, in mezzo un esercizio per ogni tipo da sapere, e quelle sbagliate ritornano. */
+const FLOW = (() => {
+  const SID = 'informatica', CH = SID === 'chimica', AN = SID === 'analisi', INF = SID === 'informatica';
+  const T2 = typeof T270 !== 'undefined' ? T270 : null;
+  const it_ = () => (CH ? (IT || 1) : 0), plain = s => String(s || '').replace(/<[^>]+>|\$|\\[a-zA-Z]+|[^a-zA-Z0-9àèéìòù]/g, '').toLowerCase().slice(0, 70);
+  const rand = a => a[Math.floor(Math.random() * a.length)];
+  const LSS = { 6: ['L01', 'L02', 'L03', 'L04', 'L05', 'L06', 'L07', 'L08', 'L09', 'L10', 'L11', 'L12', 'L13', 'L14'], 7: ['L12', 'L10', 'L14'], 8: ['L13', 'L10', 'L14'], 9: ['L04', 'L10', 'L14'], 10: ['L12', 'L10', 'L14'], 11: ['L09', 'L06', 'L14'], 12: ['L05', 'L09', 'L14'], 13: ['L12', 'L05', 'L14'], 14: ['L10', 'L03', 'L14'], 15: ['L03', 'L07', 'L14'], 16: ['L07', 'L08', 'L14'] };
+
+  /* ---------------------------------------------------------------- argomento unico: tutte le fonti in una lista */
+  const cache = {}, base0 = CH ? topicData : topic;
+  const ODE = { k: 21, title: 'Equazioni differenziali', items: [], nx: 0 };
+  const baseT = k => (CH ? DB.topics[k - 1] : AN && k === 21 ? ODE : base0(k));
+  if (AN) { GROUPS.push(['Equazioni differenziali', [21], '--g1']); TSYM[21] = "y'"; }
+  const MET = {}; if (T2) T2.AUTO.forEach(q => q.types.forEach(t => { if (!MET[t]) MET[t] = { met: q.met, trap: q.trap }; }));
+  function fromQ(q, S) { const a = T2.AUTO.find(x => x.id === q.id); return { t: q.q, o: q.o, c: q.c, m: q.e, S, I: q.id, Q: q, ty: q.g && q.g !== 'conc' ? q.g : null, met: a ? { met: a.met, trap: a.trap } : MET[q.g] || null, cat: q.src === 'real' ? 'v' : 's' }; }
+  function U(k) {
+    const key = it_() + ':' + k; if (cache[key]) return cache[key];
+    const b = baseT(k); if (!b) return null;
+    const seen = new Set(), items = [];
+    b.items.forEach((x, i) => { const cat = CH ? (x.x === 1 ? 'v' : x.x ? 's' : 'd') : INF ? (x.x ? 'v' : 'd') : x.x ? 's' : 'd'; seen.add(plain(x.t)); items.push(Object.assign({}, x, { S: 'b', I: i, cat })); });
+    if (CH && ADV && ADV.T[k]) ADV.T[k].items.forEach((x, i) => { items.push(Object.assign({}, x, { S: 'a', I: i, cat: 'd', dup: x.x ? seen.has(plain(x.t)) : false })); });
+    if (T2) T2.REAL.concat(T2.TWIN).forEach(q => { if (q.k !== k || (CH && q.it !== it_())) return; const p = plain(q.q); items.push(fromQ(q, 'r')); if (q.src === 'real') items.forEach(y => { if (y.S === 'b' && y.x && plain(y.t) === p) y.dup = true; }); });
+    return (cache[key] = Object.assign({}, b, { items, gens: T2 && T2.GEN() ? T2.GEN().list().filter(t => { const g = T2.GEN().G[t]; return g.k === k && (!CH || g.it === it_()); }) : [], n0: items.length }));
+  }
+  if (CH) topicData = function (k, lv) { return lv ? base0(k, lv) : U(k); }; else topic = U;
+
+  /* ---------------------------------------------------------------- com'è andata: si legge e si scrive nei progressi di sempre */
+  const dkey = (k, S) => (S === 'a' ? 'a' : '') + k;
+  function status(k, x, s) {
+    if (x.S === 'b' || x.S === 'a') { const d = store.done[dkey(k, x.S)]; return d ? d[x.I] : undefined; }
+    if (x.S === 'g') return x.res;
+    const r = (s || T2.st()).q[x.I]; return r ? (T2.lastOk({ q: { z: r } }, 'z') ? 2 : 3) : undefined;
+  }
+  function setSt(k, x, v) {
+    if (x.S === 'b' || x.S === 'a') { const key = dkey(k, x.S); store.done[key] = store.done[key] || {}; if (!(v === 1 && store.done[key][x.I])) store.done[key][x.I] = v; save(); return; }
+    x.res = v; if (v !== 1) T2.record(x.Q, v === 2);
+  }
+  mark = function (k, i, v) { setSt(k, U(k).items[i], v); };
+  topicStats = function (k, lv) {
+    let seen = 0, ok = 0, bad = 0; const t = U(k); if (!t) return { seen, ok, bad };
+    for (const S of CH ? ['b', 'a'] : ['b']) for (const v of Object.values(store.done[dkey(k, S)] || {})) { seen++; if (v === 2) ok++; if (v === 3) bad++; }
+    if (T2) { const s = T2.st(); t.items.forEach(x => { if (x.S !== 'r') return; const v = status(k, x, s); if (v) { seen++; v === 2 ? ok++ : bad++; } }); t.gens.forEach(g => { const r = s.g[g]; if (r) { seen += r[1]; ok += r[0]; bad += r[1] - r[0]; } }); }
+    return { seen, ok, bad };
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+
+  /* ---------------------------------------------------------------- la prossima domanda */
+  const SES = {};
+  const PATT = ['v', 's', 'd', 'v', 's', 'd', 'd'];
+  const ses = k => SES[it_() + ':' + k] || (SES[it_() + ':' + k] = { n: 0, last: [], back: [] });
+  function push(k, x) { const t = U(k); t.items.push(x); return t.items.length - 1; }
+  function genItem(k, ty) { const x = T2.gem(ty); if (!x) return -1; return push(k, fromQ(x, 'g')); }
+  function byType(k, free) {                                    /* da sapere: il tipo visto meno volte; prima la versione base, poi quella difficile */
+    const t = U(k), T = new Map();
+    t.items.forEach((x, i) => { if (x.cat !== 'd' || x.dup || (x.S !== 'b' && x.S !== 'a')) return; const g = (x.S === 'a' ? 'a' : 'b') + (x.g != null ? x.g : 'x' + x.S), v = status(k, x); let e = T.get(g); if (!e) T.set(g, e = { n: 0, ok: 0, free: [], adv: x.S === 'a' }); if (v) { e.n++; if (v === 2) e.ok++; } else if (free.has(i)) e.free.push(i); });
+    const L = [...T.values()].filter(e => e.free.length); if (!L.length) return -1;
+    const baseN = [...T.values()].filter(e => !e.adv), pronto = baseN.length ? baseN.filter(e => e.n).length / baseN.length : 1;
+    const sc = e => e.n + (e.adv ? (pronto < .6 ? 3 : .5) : 0) + Math.random() * .8 - (e.n && e.ok / e.n < .5 ? .7 : 0);
+    return rand(L.map(e => [sc(e), e]).sort((a, b) => a[0] - b[0])[0][1].free);
+  }
+  function pickNext(k) {
+    const t = U(k), S = ses(k), rec = new Set(S.last.slice(-12)); S.n++;
+    const due = S.back.findIndex(b => b.at <= S.n); if (due >= 0) { const b = S.back.splice(due, 1)[0]; if (b.ty) { const i = genItem(k, b.ty); if (i >= 0) return i; } if (!rec.has(b.i) || S.last.slice(-2).indexOf(b.i) < 0) return b.i; }
+    const s = T2 ? T2.st() : null, free = new Set(), wrong = [], by = { v: [], s: [] };
+    for (let i = 0; i < t.n0; i++) { const x = t.items[i]; if (x.dup || rec.has(i)) continue; const v = status(k, x, s); if (v === 3) wrong.push(i); if (!v) { free.add(i); if (x.cat !== 'd') by[x.cat].push(i); } }
+    if (S.n % 6 === 0 && wrong.length) return rand(wrong);
+    const want = PATT[(S.n - 1) % PATT.length];
+    const F = {
+      v: () => (by.v.length ? rand(by.v) : -1),
+      s: () => { if (t.gens.length && (!by.s.length || Math.random() < .55)) { const c = s ? s.g : {}, g = t.gens.map(y => [((c[y] || [0, 0])[1]) + Math.random() * 1.5, y]).sort((a, b) => a[0] - b[0])[0][1]; const i = genItem(k, g); if (i >= 0) return i; } return by.s.length ? rand(by.s) : -1; },
+      d: () => byType(k, free)
+    };
+    for (const c of [want, 's', 'd', 'v']) { const i = F[c](); if (i >= 0) return i; }
+    const all = []; for (let i = 0; i < t.n0; i++) if (!t.items[i].dup && !rec.has(i)) all.push(i);
+    return all.length ? rand(all) : 0;
+  }
+  /* un altro dello stesso tipo */
+  function same(k, x) {
+    if (x.ty && T2.GEN().G[x.ty]) { const i = genItem(k, x.ty); if (i >= 0) return i; }
+    if (x.S === 'b' || x.S === 'a') { const t = U(k), L = [], D = []; t.items.forEach((y, i) => { if (y.S === x.S && y.g === x.g && y.I !== x.I && y.cat === x.cat && x.g != null) (status(k, y) ? D : L).push(i); }); if (L.length) return rand(L); if (D.length) return rand(D); }
+    if (x.Q) { const q = T2.twinOf(x.Q); if (q && q.k === k) { const t = U(k), j = t.items.findIndex(y => y.I === q.id); return j >= 0 ? j : push(k, fromQ(q, 'g')); } }
+    return pickNext(k);
+  }
+  nextIndex = function (k) { return pickNext(k); };
+  const blank = (k, i, hist) => ({ v: 'topic', k, i, shown: false, sel: null, val: '', inp: '', hist });
+  gotoEx = function (k, i, back) { const hist = (view.hist || []).slice(); if (back) hist.pop(); else if (i !== view.i) hist.push(view.i); go(blank(k, i, hist.slice(-300))); };
+  openTopic = function (k) { if (CH) { store.last = store.last || {}; store.last.base = k; } else if (AN) store.lastK = k; else store.last = k; save(); go(blank(k, pickNext(k), [])); };
+
+  /* ---------------------------------------------------------------- pagina dell'argomento */
+  const CATL = { v: ['Uscita all’esame', 'cv'], s: ['Come all’esame', 'cs'], d: ['Da sapere', 'cd'] };
+  const IMPL = k => (typeof IMP !== 'undefined' ? IMP.list().filter(l => +l.topic === k && (!CH || l.it === it_())) : []);
+  const vidOf = k => { const id = AN ? 'a' + k : CH ? (it_() === 2 ? 'd' : 'c') + k : k <= 6 ? 'i' + k : 'f' + (k - 6); return window.VLK && VLK[id] ? [id, VLK[id][1]] : null; };
+  const bibOf = k => (typeof BIBDATA !== 'undefined' && BIBDATA.topics ? BIBDATA.topics[(CH ? it_() + ':' : '') + k] : null);
+  const SV = { play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2v5.6l4.5-2.8z" fill="currentColor"/></svg>', book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>', cap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.3 2.5 3 5.5 3s5.5-1.7 5.5-3V11"/></svg>', dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>', term: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M12 18h7"/></svg>' };
+  function mezzi(k) {
+    const t = U(k), v = vidOf(k), b = bibOf(k), L = [];
+    if (v) L.push('<a class="btn mz" href="../video/#' + v[0] + '">' + SV.play + '<span>Videolezione<small>' + v[1] + ' min</small></span></a>');
+    if (INF) L.push('<button class="btn mz" data-th>' + SV.book + '<span>Spiegazione<small>' + (t.sheet ? 'scheda di teoria' : 'come si affronta') + '</small></span></button>');
+    else if (CH ? ADV.pages && ADV.pages[k] : t.pages) L.push('<button class="btn mz" data-th>' + SV.book + '<span>Spiegazione<small>teoria, da leggere qui</small></span></button>');
+    if (b) L.push('<a class="btn mz" href="' + b.href + '" download="' + b.name + '">' + SV.dl + '<span>Bibbia dell’argomento<small>PDF, ' + b.pages + ' pagine</small></span></a>');
+    IMPL(k).forEach(l => L.push('<button class="btn mz" data-l="' + l.id + '">' + SV.cap + '<span>Passo passo<small>' + R(l.title) + '</small></span></button>'));
+    if (INF && LSS[k] && DB.learn) LSS[k].forEach(id => { const l = (DB.learn.lessons || []).find(y => y.id === id); if (l) L.push('<button class="btn mz" data-lz="' + id + '">' + SV.cap + '<span>Python ' + (+id.slice(1)) + '<small>' + esc(l.title) + '</small></span></button>'); });
+    if (INF && t.guide) L.unshift('<button class="btn mz pr" data-pr>' + SV.term + '<span>Programmi da scrivere<small>tracce d’esame di questo tipo</small></span></button>');
+    return L.length ? '<div class="mezzi" role="group" aria-label="Per imparare questo argomento">' + L.join('') + '</div>' : '';
+  }
+  const kind = x => (x.o ? (x.o.length === 2 && x.o[0] === 'Vero' ? 'Vero o falso' : 'Risposta multipla') : INF ? kindLabel(x) : x.n != null ? 'Risposta numerica' : 'Esercizio svolto');
+  function soluz(x) {
+    if (x.S === 'r' || x.S === 'g') return '<h3>Perché</h3><div class="expl">' + R(x.m) + '</div>' + (x.met ? '<h3>Come si ragiona ogni volta</h3><ol class="how">' + x.met.met.map(y => '<li><div>' + R(y) + '</div></li>').join('') + '</ol><div class="tip warn"><b>L’errore tipico.</b> ' + R(x.met.trap) + '</div>' : '');
+    return CH ? solHTML(x, x.S === 'a' ? 'adv' : 'base') : solHTML(x);
+  }
+  renderTopic = function () {
+    const k = view.k, t = U(k); let i = view.i; if (!t.items[i]) i = view.i = pickNext(k);
+    const x = t.items[i], s = topicStats(k), S = ses(k), hist = view.hist || [], shown = view.shown, isQ = !!x.o, isN = AN && !isQ && x.n != null, isI = INF && !isQ && !!x.k, last = S.last[S.last.length - 1];
+    if (last !== i) S.last.push(i); if (CH) store.lvl = 'base';
+    const st0 = G.stars(s.seen, s.ok, s.bad, 500), need = [20, 80, 200][Math.min(2, st0)], cat = CATL[x.cat], prev = status(k, x);
+    let h = '<div class="narrow flow"><div class="tophead"><button class="btn ghost" id="back">← Argomenti</button>' + G.xpill() + '</div><h1>' + esc(t.title) + '</h1>' +
+      '<div class="tstat">' + G.starsHTML(st0, 'sm') + '<span class="num">' + (s.seen ? s.seen + ' fatti' + (s.ok + s.bad ? ', ' + Math.round(100 * s.ok / (s.ok + s.bad)) + '% giusti' : '') : 'Si parte') + '</span>' + (st0 < 3 ? '<span class="nx">' + G.nextStar(s.seen, s.ok, s.bad, 500) + '</span><span class="qbar"><i style="width:' + Math.min(100, 100 * s.seen / need).toFixed(1) + '%"></i></span>' : '') + '</div>' + mezzi(k);
+    h += '<article class="card"><div class="lab"><span class="xbadge ' + cat[1] + '">' + cat[0] + '</span><span class="kind">' + kind(x) + (x.tag ? ' · ' + esc(x.tag) : '') + '</span>' + (prev && !shown ? '<span class="kind">· già fatto</span>' : '') + '</div><div class="qtext">' + R(x.t) + (INF && x.f ? '<p class="muted small" style="margin:8px 0 0">' + esc(x.f) + '</p>' : '') + '</div>';
+    if (isQ) h += '<div class="opts">' + x.o.map((o, j) => '<button class="opt' + (shown ? (j === x.c ? ' ok' : j === view.sel ? ' bad' : '') : '') + '" data-j="' + j + '" aria-pressed="' + (view.sel === j) + '"' + (shown ? ' disabled' : '') + '><span class="L">' + LET[j] + '</span><span>' + R(o) + '</span></button>').join('') + '</div>';
+    else if (isN) h += '<div class="numin"><label for="ans">La tua risposta</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="es. -2/3, 1,5, sqrt(2), pi/4, e^2" value="' + esc(view.val || '') + '"' + (shown ? ' disabled' : '') + '><span class="muted small" id="prevw"></span></div>';
+    else if (isI) h += '<div class="numin"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="La tua risposta" placeholder="' + ({ bin: 'es. 1010 0110', hex: 'es. 5F5', int: 'un numero intero', float: 'es. 3,375', txt: 'la tua risposta' }[x.k] || '') + '" value="' + esc(view.inp || '') + '"' + (shown ? ' disabled' : '') + ' class="' + (shown && view.res ? (view.res.ok ? 'ok' : view.res.empty ? '' : 'bad') : '') + '">' + (x.h ? '<span class="hint">' + esc(x.h) + '</span>' : '') + (x.w && x.g !== 'minbits' ? '<span class="hint">Scrivi il numero su ' + x.w + ' bit (gli spazi non contano).</span>' : '') + '</div>';
+    if (shown) {
+      h += '<div class="sol">';
+      if (isQ) h += view.sel == null ? '<p class="verdict">Risposta esatta: ' + LET[x.c] + '</p>' : view.sel === x.c ? '<p class="verdict ok">Esatto: ' + LET[x.c] + '</p>' : '<p class="verdict bad">Sbagliato: la risposta esatta è ' + LET[x.c] + '</p>';
+      else if (isN) { const v = parseNum(view.val || ''); h += !view.val ? '<p class="verdict">Risposta esatta: ' + R(x.a) + '</p>' : isNaN(v) ? '<p class="verdict bad">Non riesco a leggere la tua risposta. Quella esatta è ' + R(x.a) + '</p>' : numOk(x, v) ? '<p class="verdict ok">Esatto: ' + R(x.a) + '</p>' : '<p class="verdict bad">Sbagliato: hai scritto ' + esc(view.val) + ' (≈ ' + fmtN(v) + '), la risposta esatta è ' + R(x.a) + (Math.abs(x.n) < 1e6 ? ' ≈ ' + fmtN(x.n) : '') + '</p>'; }
+      else if (isI) { const r = view.res || {}; h += '<p class="verdict' + (r.ok ? ' ok' : r.empty ? '' : ' bad') + '">' + (r.ok ? 'Esatto' : r.empty ? 'Risposta' : 'Non è giusto') + ': ' + R(x.a) + '</p>' + (r.msg ? '<div class="tip warn">' + esc(r.msg) + '</div>' : ''); }
+      else h += '<h3>Soluzione</h3><div class="ans">' + R(x.a) + '</div>';
+      h += soluz(x) + '</div>';
+    }
+    h += '</article><div class="actions' + (shown && view.fb ? ' ' + G.fbClass(view.fb) : '') + '">';
+    if (!shown) h += '<button class="btn ghost" id="prev"' + (hist.length ? '' : ' hidden') + '>← Prima</button><span class="spacer"></span><button class="btn" id="skip">Salta</button><button class="btn primary" id="act">' + ((isQ && view.sel != null) || (isN && view.val) || (isI && (view.inp || '').trim()) ? 'Verifica' : 'Mostra la soluzione') + '</button>';
+    else {
+      if (view.fb) h += G.fbHead(view.fb, isQ ? (view.sel == null ? 'La risposta esatta è ' + LET[x.c] : view.sel === x.c ? 'Risposta ' + LET[x.c] : 'La risposta giusta è ' + LET[x.c]) : (view.fb.res === 'ok' ? 'Risposta corretta' : view.fb.res === 'self' ? 'Segnato come giusto' : view.fb.res === 'bad' ? 'Guarda lo svolgimento' : 'Leggi lo svolgimento e valutati'));
+      if (!isQ && !isN && !isI) h += '<div class="self"><span>Ti era venuto?</span><button class="g" data-v="2" aria-pressed="' + (prev === 2) + '">Sì</button><button class="b" data-v="3" aria-pressed="' + (prev === 3) + '">No</button></div>';
+      h += '<button class="btn ghost" id="prev"' + (hist.length ? '' : ' hidden') + '>← Prima</button><span class="spacer"></span><button class="btn" id="same">Un altro così</button><button class="btn primary" id="act">Avanti →</button>';
+    }
+    main.innerHTML = h + '</div></div>';
+    if (INF) decorate(main);
+    const $$ = q => main.querySelectorAll(q), stars = () => { const y = topicStats(k); return G.stars(y.seen, y.ok, y.bad, 500); };
+    $('#back').onclick = () => go({ v: 'home', tab: AN ? 'quiz' : 'topics' }); bindGo();
+    $$('[data-th]').forEach(b => b.onclick = () => go(INF ? { v: 'guide', id: t.sheet ? 'S' + t.sheet : t.guide, from: 'topics', back: Object.assign({}, view) } : { v: 'theory', k, back: Object.assign({}, view) }));
+    $$('[data-l]').forEach(b => b.onclick = () => go({ v: 'imp', l: b.dataset.l }));
+    $$('[data-lz]').forEach(b => b.onclick = () => go({ v: 'lesson', id: b.dataset.lz }));
+    $$('[data-pr]').forEach(b => b.onclick = () => go({ v: 'home', tab: 'tracce', fam: k - 6 }));
+    $('#prev').onclick = () => { if (hist.length) gotoEx(k, hist[hist.length - 1], true); };
+    const sk = $('#skip'); if (sk) sk.onclick = () => gotoEx(k, pickNext(k));
+    const sa = $('#same'); if (sa) sa.onclick = () => gotoEx(k, same(k, x));
+    $$('.opt').forEach(b => b.onclick = () => { const y = window.scrollY; view.sel = +b.dataset.j; renderTopic(); window.scrollTo(0, y); });
+    const wrongBack = () => { if (!S.back.some(b => b.i === i)) S.back.push({ i, ty: x.ty && T2.GEN().G[x.ty] ? x.ty : null, at: S.n + 4 }); };
+    $$('.self button').forEach(b => b.onclick = () => {
+      const v = +b.dataset.v, old = status(k, x), s0 = stars(); setSt(k, x, v); if (v === 3) wrongBack();
+      const r = v === 2 && old !== 2 ? G.answer('self') : null; if (r) view.fb = r; const y = window.scrollY; renderTopic(); window.scrollTo(0, y);
+      if (r) G.react(r, { anchor: main.querySelector('.self button.g'), s0, s1: stars(), name: t.title });
+      const sh = main.querySelector('.actions.fb'); if (sh) sh.style.animation = 'none';
+    });
+    const ans = $('#ans');
+    if (ans && !shown) {
+      const upd = () => { if (isN) { view.val = ans.value; const v = parseNum(ans.value); $('#prevw').textContent = ans.value ? (isNaN(v) ? 'non riesco a leggerla' : '≈ ' + fmtN(v)) : ''; } else view.inp = ans.value; const a = $('#act'); if (a) a.textContent = ans.value.trim() ? 'Verifica' : 'Mostra la soluzione'; };
+      ans.oninput = upd; upd(); ans.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#act').click(); } };
+      if (window.matchMedia('(pointer: fine)').matches) ans.focus();
+    }
+    $('#act').onclick = () => {
+      if (shown) { gotoEx(k, pickNext(k)); return; }
+      view.shown = true; const s0 = stars(); let v = 1;
+      if (isQ) v = view.sel == null ? 1 : view.sel === x.c ? 2 : 3;
+      else if (isN) { const y = parseNum(view.val || ''); v = !view.val ? 1 : !isNaN(y) && numOk(x, y) ? 2 : 3; }
+      else if (isI) { const r = checkAns(x, view.inp); view.res = r; v = r.empty ? 1 : r.ok ? 2 : 3; }
+      setSt(k, x, v); if (v === 3) wrongBack();
+      const r = G.answer(v === 2 ? 'ok' : v === 3 ? 'bad' : 'seen'), y = window.scrollY; view.fb = r; renderTopic(); window.scrollTo(0, y);
+      G.react(r, { anchor: main.querySelector('.opt.ok') || main.querySelector('#ans') || main.querySelector('.verdict'), wrong: main.querySelector('.opt.bad') || main.querySelector('#ans.bad'), verdict: main.querySelector('.verdict'), s0, s1: stars(), name: t.title });
+    };
+  };
+
+  /* ---------------------------------------------------------------- simulazione: un solo pulsante */
+  const START = '<button class="btn primary big" id="sim-go">';
+  const storia = (L, max, pass, f) => (L.length ? '<section class="scard"><h2 class="sh">Le tue ultime</h2><div class="t2-sims">' + L.slice(-8).map(x => '<div class="t2-simr' + (x.p >= pass ? ' ok' : '') + '"><b class="num">' + f(x.p) + '</b><span>' + new Date(x.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + '</span></div>').join('') + '</div></section>' : '');
+  const regole = L => '<ul class="simr">' + L.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+  function simHome() {
+    const run = T2 ? T2.running : store.run && store.run.end > Date.now() ? store.run : null, min = run ? Math.max(1, Math.ceil((run.end - Date.now()) / 60000)) : 0;
+    let h = '<div class="narrow simh"><div class="sechead"><h1>Simulazione d’esame</h1></div>';
+    if (CH && store.run) { if (store.run.end < Date.now()) { delete store.run; save(); } else h += '<div class="resume"><p><b>Hai una vecchia simulazione in corso</b></p><button class="btn primary" id="sim-old">Riprendi</button></div>'; }
+    if (run) h += '<div class="resume"><p><b>Hai una simulazione in corso</b> · ' + min + (min === 1 ? ' minuto rimasto' : ' minuti rimasti') + '</p><button class="btn primary" id="sim-re">Riprendi</button></div>';
+    if (CH) h += '<section class="scard"><h2 class="sh">Chimica, ' + it_() + '° itinere</h2>' + regole(['15 domande a risposta multipla, 25 minuti', '+0,6 per ogni giusta, −0,12 per ogni sbagliata, 0 in bianco', 'Si passa con 6 su 9', 'Domande uscite davvero e domande nuove dello stesso tipo, sempre diverse']) + START + 'Inizia</button></section>' + storia(T2.st().sims.filter(x => !x.it || x.it === it_()), 9, 6, T2.fmtScore);
+    else if (AN) {
+      const done = EX.filter(t => { const e = exScore(t); return e && e.n === e.all; }).map(t => ({ t: (store.ex[t.id] || {}).at || Date.now(), p: exScore(t).tot }));
+      h += '<section class="scard"><h2 class="sh">Analisi 1</h2>' + regole(['<b>Prima il test:</b> 15 domande a risposta multipla in 45 minuti, una per ogni posizione del test vero', '<b>Poi lo scritto:</b> 2 esercizi, 15 punti, si passa con 8; studio di funzione e teoria, con la soluzione da confrontare', 'Domande e tracce uscite davvero, e altre dello stesso tipo']) + START + 'Inizia dal test</button><button class="btn big" id="sim-sc">Solo lo scritto</button></section>' + storia(T2.st().sims, 15, 9, T2.fmtScore).replace('Le tue ultime', 'I tuoi ultimi test') + storia(done, 15, 8, T2.fmtScore).replace('Le tue ultime', 'I tuoi ultimi scritti');
+    } else {
+      const L = Object.values(store.sims || {}).filter(x => x && x.last != null).map(x => ({ t: x.at || Date.now(), p: x.last }));
+      h += '<section class="scard"><h2 class="sh">Informatica</h2>' + regole(['90 minuti, senza materiale, come su CrownLabs', '4 domande di teoria e i programmi in Python da scrivere ed eseguire', 'La teoria si corregge da sola, il programma viene provato sui file della traccia']) + START + 'Inizia</button></section>' + storia(L, 30, 18, x => fmtGrade(x)) +
+        '<section class="scard"><h2 class="sh">Prima dell’esame</h2><p class="muted">Entra almeno una volta in CrownLabs con le credenziali del Politecnico: all’esame lavorerai lì.</p><div class="row"><a class="btn" href="' + CROWN_URL + '" target="_blank" rel="noopener">Apri CrownLabs</a><button class="btn" id="freelab">Laboratorio libero</button><button class="btn" id="strat">Strategia per i 90 minuti</button></div></section>';
+    }
+    main.innerHTML = h + '</div>';
+    const on = (q, f) => { const b = main.querySelector(q); if (b) b.onclick = f; };
+    on('#sim-go', () => simStart()); on('#sim-re', () => go(T2 ? { v: 't270', s: 'sim', i: 0 } : { v: 'run' })); on('#sim-sc', () => nextTrace()); on('#sim-old', () => go({ v: 'run' }));
+    on('#freelab', () => go({ v: 'lab', id: 'free', from: 'esame' })); on('#strat', () => go({ v: 'guide', id: 'strategia', from: 'esame', back: { v: 'home', tab: 'esame' } }));
+  }
+  async function simStart() {
+    const run = T2 ? T2.running : store.run;
+    if (run) { const ok = await dialog('Ne hai già una in corso', 'Se ne inizi una nuova, quella non consegnata va persa.', [{ label: 'Annulla', value: false }, { label: 'Inizia la nuova', value: true, primary: true }]); if (!ok) return; }
+    if (T2) { T2.startSim(CH ? it_() : 0); return; }
+    const N = DB.sims.length, al = Array.from({ length: N }, (_, j) => j + 1), free = al.filter(n => !store.sims[n]), veri = free.filter(n => DB.sims[n - 1].real);
+    const n = veri.length ? veri[0] : free.length ? rand(free) : al.sort((a, b) => (store.sims[a].best || 0) - (store.sims[b].best || 0))[0];
+    store.run = { n, start: Date.now(), end: Date.now() + SIM_MIN * 60000, ans: [null, null, null, null], code: {}, sec: 'teoria' }; save(); go({ v: 'run' });
+  }
+  function nextTrace() {
+    const ix = EX.map((t, i) => i), left = ix.filter(i => { const e = exScore(EX[i]); return !e || e.n < e.all; }), pool = left.length ? left : ix, veri = pool.filter(i => EX[i].k === 'real' && i !== view.i), altri = pool.filter(i => i !== view.i);
+    go({ v: 'trace', i: rand(veri.length && (Math.random() < .7 || veri.length === altri.length) ? veri : altri.length ? altri : pool) });
+  }
+  if (CH) homeSims = simHome; else if (AN) homeExam = simHome; else homeEsame = simHome;
+  if (AN) { const rt = renderTrace; renderTrace = function () { rt(); const b = $('#back'); b.textContent = '← Simulazione'; ['#tprev', '#tnext'].forEach(q => { const y = $(q); if (y) y.hidden = true; }); const n = $('#tnext2'); n.disabled = false; n.textContent = 'Un’altra traccia →'; n.onclick = nextTrace; const e = store.ex[EX[view.i].id], sc = exScore(EX[view.i]); if (e && sc && sc.n === sc.all && !e.at) { e.at = Date.now(); save(); } }; }
+  /* domanda di riserva per la simulazione di chimica, dagli argomenti senza domande vere */
+  function bankQ(k) { const L = ADV && ADV.T[k] ? ADV.T[k].items : null; if (!L) return null; const i = Math.floor(Math.random() * L.length), x = L[i]; if (!x.o || x.o.length !== 5) return null; const M = x.g != null && ADV.M ? ADV.M[x.g] : null; return { id: 'b' + it_() + '.' + k + '.' + i, it: it_(), k, src: 'bank', q: x.t, o: x.o, c: x.c, e: (M ? M[0] + '<br>' : '') + (Array.isArray(x.m) ? x.m.join('<br>') : x.m) }; }
+  function redo(qs) { const q = qs.shift(); if (!q) { go({ v: 'home', tab: AN ? 'exam' : 'sims' }); return; } const k = q.k, x = q.src === 'bank' ? null : T2.twinOf(q); qs.forEach(z => { if (z.g && T2.GEN().G[z.g]) ses(T2.GEN().G[z.g].k).back.push({ i: -1, ty: z.g, at: 0 }); }); if (x && U(x.k)) go(blank(x.k, push(x.k, fromQ(x, 'g')), [])); else openTopic(k); }
+
+  /* ---------------------------------------------------------------- pagina degli argomenti */
+  const FQ = {}; if (T2) T2.REAL.forEach(q => { const key = (CH ? q.it + ':' : '') + q.k; FQ[key] = (FQ[key] || 0) + Math.max(1, (q.nums || []).length); });
+  function freq(k) { if (INF) { if (k <= 6) return U(k).items.filter(x => x.cat === 'v').length; return DB.tracce.filter(t => (t.fams || []).indexOf(k - 6) >= 0).length; } return FQ[(CH ? it_() + ':' : '') + k] || 0; }
+  function decoHome() {
+    const L = [...main.querySelectorAll('.rrow[data-k]')]; if (!L.length || main.querySelector('.fq')) return;
+    const f = L.map(b => freq(+b.dataset.k)), hi = f.slice().sort((a, b) => b - a)[Math.floor(L.length / 3)] || 1;
+    L.forEach((b, j) => { const n = b.querySelector('.rm .num'); if (n) n.textContent = n.textContent.replace(/^(\d+)\/\d+/, '$1 fatti').replace(/^0 fatti$/, 'da iniziare'); const m = b.querySelector('.rm'); if (m && f[j] >= Math.max(2, hi)) m.insertAdjacentHTML('beforeend', '<span class="fq">esce spesso</span>'); });
+    const p = main.querySelector('.pick-m .num'); if (p) p.textContent = p.textContent.replace(/^(\d+)\/\d+/, '$1 fatti');
+    const hw = main.querySelector('.howto'); if (hw) hw.remove(); const vf = main.querySelector('.vfoot'); if (vf) vf.remove(); const rs = main.querySelector('.route-h span'); if (rs) rs.textContent = 'tocca e fai esercizi'; const rh = main.querySelector('.route-h h2'); if (rh) rh.textContent = 'Argomenti';
+    if (INF && DB.learn) { const regs = main.querySelectorAll('.reg'), at = regs[regs.length - 1]; const ls = DB.learn.lessons || []; const box = document.createElement('div'); box.className = 'reg'; box.innerHTML = '<div class="reg-h"><i></i><h3>Python da zero</h3></div><div class="pyl">' + ls.map(l => '<button class="chip" data-lz="' + l.id + '">' + (+l.id.slice(1)) + '. ' + esc(l.title) + '</button>').join('') + '</div>'; at.before(box); box.querySelectorAll('[data-lz]').forEach(b => b.onclick = () => go({ v: 'lesson', id: b.dataset.lz })); }
+  }
+  const HT = CH ? 'homeTopics' : AN ? 'homeQuiz' : 'homeTopics';
+  if (AN) { const h0 = homeQuiz; homeQuiz = function () { h0(); decoHome(); }; } else { const h0 = homeTopics; homeTopics = function () { if (CH) store.lvl = 'base'; h0(); decoHome(); }; }
+
+  welcomeHTML = () => '';
+  if (INF) {
+    const ht = homeTracce; homeTracce = function () { ht(); const f = view.fam, n = main.querySelector('.narrow'); const b = document.createElement('button'); b.className = 'btn ghost'; b.textContent = f ? '← ' + topic(6 + f).title : '← Argomenti'; b.onclick = () => (f ? openTopic(6 + f) : go({ v: 'home', tab: 'topics' })); n.prepend(b); };
+    const rl = renderLesson; renderLesson = function () { rl.apply(this, arguments); const b = $('#back'); if (b) b.textContent = FLOW.from && store.last ? '← Torna agli esercizi' : '← Argomenti'; };
+  }
+  /* le vecchie sezioni portano alla pagina giusta */
+  const go1 = go;
+  go = function (v) {
+    const T = { v: 'home', tab: AN ? 'quiz' : 'topics' };
+    if (v && ((v.v === 'home' && (v.tab === 'imp' || v.tab === 'impara')) || (v.v === 'imp' && !v.l))) {
+      let k = 0; if (view.v === 'imp' && view.l) { const l = IMP.list().find(y => y.id === view.l); k = l ? +l.topic : 0; } else if (view.v === 'lesson' && FLOW.from) k = store.last;
+      if (k && U(k)) { openTopic(k); return; } v = T;
+    }
+    if (INF && v && v.v === 'home' && v.tab === 'tracce' && !v.fam && FLOW.fam) v = Object.assign({}, v, { fam: FLOW.fam }); if (v && v.v === 'home' && v.fam != null) FLOW.fam = v.fam;
+    if (v && v.v === 'topic') FLOW.from = true; else if (v && v.v === 'home') FLOW.from = false;
+    return go1.call(this, v);
+  };
+  return { U, pickNext, simHome, simStart, nextTrace, redo, bankQ, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => x.S === 'a' && x.I === i), clear: () => { for (const k in cache) delete cache[k]; } };
 })();
 
 </script>
@@ -5620,11 +5875,11 @@ const BIBDATA = {"t": "La Bibbia di Informatica", "sets": [{"it": 0, "lab": "", 
     clear();
     var part = m[1], k = +m[2], i = +m[3];
     if (ID === 'chimica') {
-      var it = +part[1] || 1, lv = /a$/.test(part) ? 'adv' : 'base';
+      var it = +part[1] || 1, adv = /a$/.test(part);
       when(function () { return has('selectIt') && document.querySelector('.itcard'); }, function () {
         Promise.resolve(eval('selectIt')(it)).then(function () {
           when(function () { return !busy() && has('DB'); }, function () {
-            var st = eval('store'); st.lvl = lv; eval('save')(); if (has('setLvlUI')) eval('setLvlUI')();
+            if (adv) i = Math.max(0, eval('FLOW').advIndex(k, i));
             eval('go')({ v: 'topic', k: k, i: i, shown: true, sel: null, hist: [] });
           });
         });
@@ -5639,21 +5894,18 @@ const BIBDATA = {"t": "La Bibbia di Informatica", "sets": [{"it": 0, "lab": "", 
   if ((m = /^#arg=([a-z0-9]+)\.(\d+)$/.exec(h))) {
     clear();
     var pa = m[1], kk = +m[2];
-    var firstFree = function (key) { var st = eval('store'), d = (st.done || {})[key] || {}, i = 0; while (d[i] != null && i < 2000) i++; var tp = (eval('DB').topics || []).find(function (t) { return String(t.k) === key; }); return tp && i < tp.items.length ? i : 0; };
     if (ID === 'chimica') {
       var it2 = +pa[1] || 1;
       when(function () { return has('selectIt') && document.querySelector('.itcard'); }, function () {
         Promise.resolve(eval('selectIt')(it2)).then(function () {
           when(function () { return !busy() && has('DB'); }, function () {
-            var st = eval('store'); st.lvl = 'base'; eval('save')(); if (has('setLvlUI')) eval('setLvlUI')();
-            eval('go')({ v: 'topic', k: kk, i: firstFree(String(kk)), shown: false, sel: null, hist: [] });
+            eval('openTopic')(kk);
           });
         });
       });
     } else {
       when(function () { return has('DB') && !busy(); }, function () {
-        var i0 = firstFree(String(kk));
-        eval('go')(ID === 'analisi' ? { v: 'topic', k: kk, i: i0, shown: false, sel: null, val: '', hist: [] } : { v: 'topic', k: kk, i: i0, shown: false, sel: null, inp: '', hist: [] });
+        eval('openTopic')(kk);
       });
     }
     return;
@@ -5667,21 +5919,17 @@ const BIBDATA = {"t": "La Bibbia di Informatica", "sets": [{"it": 0, "lab": "", 
     });
     return;
   }
-  if (/^#(solo|auto)$/.test(h) && ID === 'chimica') {
+  /* #sim apre la pagina della simulazione, #sim=1 la fa partire; i vecchi #solo, #auto e #t270 portano lì */
+  if ((m = /^#(?:sim|solo|auto|t270)(=1)?$/.exec(h))) {
     clear();
-    when(function () { return has('selectIt') && has('T270') && document.querySelector('.itcard'); }, function () {
-      var au = h === '#auto', want = au ? 2 : +(localStorage.getItem('chimica-itinere') || 0) || 1;
-      Promise.resolve(eval('selectIt')(want)).then(function () { when(function () { return !busy() && has('DB'); }, function () { eval('go')(au ? { v: 't270', s: 'auto' } : { v: 't270', s: 'solo', it: want }); }); });
+    var begin = !!m[1], tb = { chimica: 'sims', analisi: 'exam', informatica: 'esame' }[ID];
+    var opens = function () { eval('go')({ v: 'home', tab: tb }); if (begin) { var F = eval('FLOW'); if (!document.getElementById('sim-re')) F.simStart(); } };
+    if (ID === 'chimica') when(function () { return has('selectIt') && has('FLOW') && document.querySelector('.itcard'); }, function () {
+      var want = 0; try { want = (JSON.parse(localStorage.getItem('byble-coach') || '{}').plan || {}).it || 0; } catch (e) {}
+      want = want || +(localStorage.getItem('chimica-itinere') || 0) || 1;
+      Promise.resolve(eval('selectIt')(want)).then(function () { when(function () { return !busy() && has('DB'); }, opens); });
     });
-    return;
-  }
-  if (/^#t270$/.test(h)) {
-    clear();
-    if (ID === 'chimica') when(function () { return has('selectIt') && has('T270') && document.querySelector('.itcard'); }, function () {
-      var want = +(localStorage.getItem('chimica-itinere') || 0) || 1;
-      Promise.resolve(eval('selectIt')(want)).then(function () { when(function () { return !busy() && has('DB'); }, function () { eval('go')({ v: 't270' }); }); });
-    });
-    else when(function () { return has('T270') && has('DB') && !busy(); }, function () { eval('go')({ v: 't270' }); });
+    else when(function () { return has('FLOW') && has('DB') && !busy(); }, opens);
     return;
   }
   if ((m = /^#imp(?:=([a-z]\d+))?$/.exec(h))) {
@@ -5710,7 +5958,7 @@ const BIBDATA = {"t": "La Bibbia di Informatica", "sets": [{"it": 0, "lab": "", 
 <script>
 /* collegamenti alle videolezioni: nella pagina di ogni argomento, nelle lezioni e nell'elenco Impara */
 (() => {
-  const ID = 'informatica', VL = {"f1": ["F1 · Raggruppa e accumula", 26], "f2": ["F2 · Classifica e ordinamento", 21], "f3": ["F3 · Filtra con condizioni", 23], "f4": ["F4 · Tabella di traduzione", 22], "f5": ["F5 · Griglia", 21], "f6": ["F6 · Simulazione passo dopo passo", 21], "f7": ["F7 · Catena: segui il successivo", 10], "f8": ["F8 · File con formati speciali", 17], "f9": ["F9 · Orari e date", 15], "f10": ["F10 · Liste e funzioni", 12], "i1": ["Basi e conversioni", 9], "i2": ["Interi con segno", 9], "i3": ["Somme e overflow", 5], "i4": ["Quanti bit: codifiche, memorie e bus", 6], "i5": ["CPU, memoria e software", 7], "i6": ["Python: che cosa stampa?", 12], "p1": ["Il primo programma", 7], "p2": ["Variabili, numeri e input", 11], "p3": ["Stringhe e stampe ordinate", 9], "p4": ["Decisioni: if, elif, else", 13], "p5": ["Ripetere: il ciclo while", 20], "p6": ["Ripetere: il ciclo for e range", 15], "p7": ["Funzioni", 20], "p8": ["Liste", 19], "p9": ["Tabelle: liste di liste", 25], "p10": ["Leggere e scrivere file", 28], "p11": ["Errori ed eccezioni", 23], "p12": ["Dizionari", 25], "p13": ["Insiemi, tuple e ordinamento", 21], "p14": ["Dalla traccia al programma", 34]}, main = document.getElementById('main'); if (!main) return;
+  const ID = 'informatica', VL = window.VLK = {"f1": ["F1 · Raggruppa e accumula", 26], "f2": ["F2 · Classifica e ordinamento", 21], "f3": ["F3 · Filtra con condizioni", 23], "f4": ["F4 · Tabella di traduzione", 22], "f5": ["F5 · Griglia", 21], "f6": ["F6 · Simulazione passo dopo passo", 21], "f7": ["F7 · Catena: segui il successivo", 10], "f8": ["F8 · File con formati speciali", 17], "f9": ["F9 · Orari e date", 15], "f10": ["F10 · Liste e funzioni", 12], "i1": ["Basi e conversioni", 9], "i2": ["Interi con segno", 9], "i3": ["Somme e overflow", 5], "i4": ["Quanti bit: codifiche, memorie e bus", 6], "i5": ["CPU, memoria e software", 7], "i6": ["Python: che cosa stampa?", 12], "p1": ["Il primo programma", 7], "p2": ["Variabili, numeri e input", 11], "p3": ["Stringhe e stampe ordinate", 9], "p4": ["Decisioni: if, elif, else", 13], "p5": ["Ripetere: il ciclo while", 20], "p6": ["Ripetere: il ciclo for e range", 15], "p7": ["Funzioni", 20], "p8": ["Liste", 19], "p9": ["Tabelle: liste di liste", 25], "p10": ["Leggere e scrivere file", 28], "p11": ["Errori ed eccezioni", 23], "p12": ["Dizionari", 25], "p13": ["Insiemi, tuple e ordinamento", 21], "p14": ["Dalla traccia al programma", 34]}, main = document.getElementById('main'); if (!main) return;
   const PL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2v5.6l4.5-2.8z" fill="currentColor"/></svg>';
   const it = () => { try { return (0, eval)('IT') === 2 ? 2 : 1; } catch (e) { return 1; } };
   const vid = k => ID === 'analisi' ? 'a' + k : ID === 'chimica' ? (it() === 2 ? 'd' : 'c') + k : k <= 6 ? 'i' + k : 'f' + (k - 6);
@@ -5719,17 +5967,11 @@ const BIBDATA = {"t": "La Bibbia di Informatica", "sets": [{"it": 0, "lab": "", 
   function deco() {
     let v; try { v = (0, eval)('view'); } catch (e) { return; }
     if (!v || main.querySelector('.vlk,.vcard')) return;
-    if (v.v === 'topic') {
-      const id = vid(+v.k), b = [...main.querySelectorAll('button')].find(x => /^(Teoria|Schema mentale)/.test(x.textContent.trim())); if (!VL[id]) return;
-      if (b) b.parentNode.insertBefore(btn(id, 'Videolezione'), b);
-      else { const h = main.querySelector('h1'); if (h) { const p = document.createElement('p'); p.className = 'vlk-p'; p.appendChild(btn(id, 'Videolezione')); h.after(p); } }
+    if (v.v === 'topic') { return;
     } else if (v.v === 'lesson' || (v.v === 'imp' && v.l)) {
       let id = null; if (v.v === 'lesson') id = 'p' + +String(v.id).slice(1); else { const t = main.querySelector('[data-topic]'); if (t) id = vid(+t.dataset.topic); }
       const g = main.querySelector('.lgoal') || main.querySelector('h1'); if (!id || !VL[id] || !g) return;
       const p = document.createElement('p'); p.className = 'vlk-p'; p.appendChild(btn(id, 'Guarda la videolezione · ' + VL[id][1] + ' min')); g.after(p);
-    } else if (v.v === 'imp' || (v.v === 'home' && v.tab === 'impara')) {
-      const h = main.querySelector('.sechead'); if (!h) return; const K = Object.keys(VL), S = seen(), n = K.filter(x => S[x]).length;
-      const a = document.createElement('a'); a.className = 'vcard'; a.href = '../video/#' + ID; a.innerHTML = '<span class="vc-i">' + PL + '</span><span><b>Videolezioni animate</b><small>' + (n ? n + ' viste su ' + K.length + '. ' : '') + 'Ogni argomento spiegato da zero alla lavagna, con un esercizio svolto per ogni tipo.</small></span><span class="vc-g" aria-hidden="true">→</span>'; h.after(a);
     }
   }
   let q = 0; new MutationObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(deco); }).observe(main, { childList: true }); deco();
