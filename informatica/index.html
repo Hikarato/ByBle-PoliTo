@@ -1854,6 +1854,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
   const RANK = { 2: 3, 3: 2, 1: 1 };                                    /* esercizi: giusto > sbagliato > visto */
   const LS = window.localStorage, rawSet = Storage.prototype.setItem;
   const S = { uid: null, fb: null, busy: null, again: false, timer: 0, dirty: false, touched: false, status: 'off', err: '', at: 0, bar: null };
+  const VK = 'byble-video';
   const syncable = k => RE.test(k) && !NOSYNC[k];
 
   function meta() { try { return JSON.parse(LS.getItem(SK)) || {}; } catch (e) { return {}; } }
@@ -1865,6 +1866,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
     return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
   }
   const same = (x, y) => x === y || (x != null && y != null && canon(parse(x)) === canon(parse(y)));
+  function hash(s) { let h = 5381, g = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h = (h * 33) ^ c; g = (g * 31) ^ c; } return (h >>> 0).toString(36) + (g >>> 0).toString(36); }
   function levelOf(xp) { let L = 1; while (100 * L + 20 * L * (L - 1) <= xp) L++; return L; }
 
   /* ------------------------------------------------------------ unione */
@@ -1901,12 +1903,25 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
     for (const k of Object.keys(b)) if (!(k in a)) o[k] = b[k];
     return o;
   }
+  /* videolezioni: le finite si uniscono; la posizione è quella salvata per ultima (mai il massimo); il resto è del dispositivo */
+  function mergeVideo(a, b) {
+    const pos = (e, done) => !e ? null : Array.isArray(e) ? (done ? null : { c: e[0] || 0, b: e[1] || 0, p: e[2] || 0, t: 0 }) : e;
+    const o = Object.assign({}, b, a), at = {}, A = a.at || {}, B = b.at || {};
+    o.done = Object.assign({}, b.done, a.done);
+    for (const id of Object.keys(Object.assign({}, B, A))) {
+      const x = pos(A[id], o.done[id]), y = pos(B[id], o.done[id]), w = x && y ? ((y.t || 0) > (x.t || 0) ? y : x) : x || y;
+      if (w) at[id] = w;
+    }
+    o.at = at;
+    return o;
+  }
   /* ls, rs: le stringhe salvate qui e nel cloud; base: gli XP di questo dispositivo già contati nel cloud */
   function mergeKey(k, ls, rs, base) {
     if (rs == null) return ls;
     if (ls == null || ls === rs) return rs;
     const a = parse(ls), b = parse(rs);
-    const m = mergeVal(a, b, [k]);
+    const obj = x => x && typeof x === 'object' && !Array.isArray(x);
+    const m = k === VK && obj(a) && obj(b) ? mergeVideo(a, b) : mergeVal(a, b, [k]);
     if (/-gioco$/.test(k) && m && typeof m === 'object' && a && b && typeof a === 'object' && typeof b === 'object') {
       const la = +a.xp || 0, rb = +b.xp || 0;
       m.xp = base == null || rb < base ? Math.max(la, rb) : rb + Math.max(0, la - base);
@@ -1916,18 +1931,21 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
   }
   function localData() { const o = {}; for (let i = 0; i < LS.length; i++) { const k = LS.key(i); if (syncable(k)) o[k] = LS.getItem(k); } return o; }
   function plan(remote) {
-    const loc = localData(), R = remote || {}, base = meta().base || {}, data = {}, changed = [];
+    const loc = localData(), R = remote || {}, m0 = meta(), base = m0.base || {}, seen = m0.h || {}, data = {}, changed = [], h = {};
+    let foreign = false;
     for (const k of new Set(Object.keys(loc).concat(Object.keys(R)))) {
       if (!syncable(k)) continue;
       const v = mergeKey(k, loc[k] == null ? null : loc[k], R[k] == null ? null : R[k], base[k]);
       if (v == null) continue;
       data[k] = v;
-      if (v !== loc[k]) changed.push(k);
+      if (v !== loc[k]) { changed.push(k); if (k !== VK && R[k] != null && hash(R[k]) !== seen[k]) foreign = true; }
     }
     let write = !remote || Object.keys(R).some(k => !(k in data)) || Object.keys(data).some(k => !same(data[k], R[k]));
     const size = JSON.stringify(data).length;
     if (size > 950000) write = false;
-    return { data, write, changed, loc, size };
+    const cloud = write ? data : R;                                      /* com'è il cloud dopo questo scambio */
+    for (const k of Object.keys(cloud)) if (syncable(k) && cloud[k] != null) h[k] = hash(cloud[k]);
+    return { data, write, changed, foreign, h, loc, size };
   }
   const xpOf = s => { const o = parse(s); return o && typeof o === 'object' ? +o.xp || 0 : 0; };
 
@@ -1960,14 +1978,18 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
         if (!u || u.uid !== S.uid) { signedOut(); return; }
         const r = await F.exchange(S.uid, plan);
         const m = meta(); m.base = m.base || {};
-        const apply = r.changed.length && (reason === 'login' || reason === 'apply' || (reason === 'load' && !S.touched));
-        if (apply) r.changed.forEach(k => { try { rawSet.call(LS, k, r.data[k]); } catch (e) {} });
+        /* le videolezioni si aggiornano in silenzio, senza ricaricare né avvisare */
+        if (r.changed.includes(VK)) { try { rawSet.call(LS, VK, mergeKey(VK, LS.getItem(VK), r.data[VK])); window.dispatchEvent(new CustomEvent('byble-video-sync')); } catch (e) {} }
+        const rest = r.changed.filter(k => k !== VK), news = r.foreign || !!m.pend;   /* pend: novità di altri viste ma non ancora prese */
+        const apply = (reason === 'login' && r.changed.length) || (rest.length && (reason === 'apply' || (reason === 'load' && !S.touched)));
+        if (apply) rest.forEach(k => { try { rawSet.call(LS, k, r.data[k]); } catch (e) {} });
+        m.h = r.h; if (rest.length && !apply && news) m.pend = 1; else delete m.pend;
         Object.keys(r.data).forEach(k => { if (/-gioco$/.test(k)) m.base[k] = xpOf(apply || !(k in r.loc) ? r.data[k] : r.loc[k]); });
         m.at = Date.now(); if (r.size > 950000) m.big = r.size; else delete m.big;
         setMeta(m);
         setStatus(r.size > 950000 ? 'big' : 'ok');
-        if (apply) { try { sessionStorage.setItem('byble-sync-msg', '1'); } catch (e) {} location.reload(); }
-        else if (r.changed.length) showBar();
+        if (apply) { if (news) { try { sessionStorage.setItem('byble-sync-msg', '1'); } catch (e) {} } location.reload(); }
+        else if (rest.length && (r.foreign || (news && reason === 'load'))) showBar();
       } catch (e) {
         const c = (e && e.code) || '';
         setStatus('err', !navigator.onLine || /network|unavailable/.test(c + (e && e.message)) ? 'offline' : c === 'permission-denied' ? 'perm' : 'other');
@@ -1978,8 +2000,13 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
       if (S.again) { const a = S.again; S.again = false; run(a); }
     }
   }
-  function schedule() { if (!S.uid) return; S.dirty = true; clearTimeout(S.timer); S.timer = setTimeout(() => run('push'), 4000); }
-  function signedOut() { const m = meta(); delete m.uid; delete m.base; setMeta(m); S.uid = null; setStatus('off'); hideBar(); }
+  /* le videolezioni salvano a ogni passo: per loro basta un invio ogni 30 secondi (e quando lasci la pagina) */
+  function schedule(k) {
+    if (!S.uid) return;
+    if (k === VK && S.dirty) return;
+    S.dirty = true; clearTimeout(S.timer); S.timer = setTimeout(() => run('push'), k === VK ? 30000 : 4000);
+  }
+  function signedOut() { const m = meta(); delete m.uid; delete m.base; delete m.h; delete m.pend; setMeta(m); S.uid = null; setStatus('off'); hideBar(); }
 
   /* ------------------------------------------------------------ barra «ci sono novità» */
   function showBar() {
@@ -2004,7 +2031,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
       setStatus('busy');
       const u = await F.login();
       const m = meta();
-      if (m.last && m.last !== u.uid) m.base = {};
+      if (m.last && m.last !== u.uid) { m.base = {}; m.h = {}; }
       Object.assign(m, { uid: u.uid, last: u.uid, email: u.email || '', name: u.displayName || '', photo: u.photoURL || '' });
       setMeta(m); S.uid = u.uid;
       await run('login');
@@ -2027,7 +2054,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
   /* ------------------------------------------------------------ avvio */
   Storage.prototype.setItem = function (k, v) {
     rawSet.call(this, k, v);
-    if (S.uid && this === LS && syncable(k)) schedule();
+    if (S.uid && this === LS && syncable(k)) schedule(k);
   };
   ['pointerdown', 'keydown'].forEach(t => window.addEventListener(t, () => { S.touched = true; }, { capture: true, passive: true }));
   document.addEventListener('visibilitychange', () => {

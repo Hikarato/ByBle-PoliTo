@@ -1,5 +1,5 @@
 /* ByBle PoliTo: ogni parte ha la sua cache; una materia si salva la prima volta che la apri */
-const V = {"analisi": "byble-analisi-918078c4", "chimica": "byble-chimica-cd752f30", "informatica": "byble-informatica-ca4893c1", "pdfjs": "byble-pdfjs-4463aee3", "py": "byble-python-0.29.5", "ocr": "byble-ocr-7.0.0", "video": "byble-video-a46e0bb3", "data": "byble-data-270ed3e6", "core": "byble-core-4e20e971"};
+const V = {"analisi": "byble-analisi-971e9d5e", "chimica": "byble-chimica-b35d33f0", "informatica": "byble-informatica-f34133a6", "pdfjs": "byble-pdfjs-4463aee3", "py": "byble-python-0.29.5", "ocr": "byble-ocr-7.0.0", "video": "byble-video-a2a5ab23", "data": "byble-data-270ed3e6", "core": "byble-core-75a992a2"};
 const CORE = ['./', 'manifest.webmanifest', 'favicon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'fonts/inter-latin.woff2', 'fonts/inter-latin-ext.woff2', 'fonts/newsreader.woff2', 'fonts/caveat.woff2', 'fonts/jbmono-400.woff2', 'fonts/jbmono-500.woff2'];
 const BASE = new URL('./', self.location).href;
 function norm(url) { const u = new URL(url); u.search = ''; u.hash = ''; if (u.pathname.endsWith('/index.html')) u.pathname = u.pathname.slice(0, -10); return u.href; }

@@ -1289,6 +1289,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
   const RANK = { 2: 3, 3: 2, 1: 1 };                                    /* esercizi: giusto > sbagliato > visto */
   const LS = window.localStorage, rawSet = Storage.prototype.setItem;
   const S = { uid: null, fb: null, busy: null, again: false, timer: 0, dirty: false, touched: false, status: 'off', err: '', at: 0, bar: null };
+  const VK = 'byble-video';
   const syncable = k => RE.test(k) && !NOSYNC[k];
 
   function meta() { try { return JSON.parse(LS.getItem(SK)) || {}; } catch (e) { return {}; } }
@@ -1300,6 +1301,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
     return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';
   }
   const same = (x, y) => x === y || (x != null && y != null && canon(parse(x)) === canon(parse(y)));
+  function hash(s) { let h = 5381, g = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h = (h * 33) ^ c; g = (g * 31) ^ c; } return (h >>> 0).toString(36) + (g >>> 0).toString(36); }
   function levelOf(xp) { let L = 1; while (100 * L + 20 * L * (L - 1) <= xp) L++; return L; }
 
   /* ------------------------------------------------------------ unione */
@@ -1336,12 +1338,25 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
     for (const k of Object.keys(b)) if (!(k in a)) o[k] = b[k];
     return o;
   }
+  /* videolezioni: le finite si uniscono; la posizione è quella salvata per ultima (mai il massimo); il resto è del dispositivo */
+  function mergeVideo(a, b) {
+    const pos = (e, done) => !e ? null : Array.isArray(e) ? (done ? null : { c: e[0] || 0, b: e[1] || 0, p: e[2] || 0, t: 0 }) : e;
+    const o = Object.assign({}, b, a), at = {}, A = a.at || {}, B = b.at || {};
+    o.done = Object.assign({}, b.done, a.done);
+    for (const id of Object.keys(Object.assign({}, B, A))) {
+      const x = pos(A[id], o.done[id]), y = pos(B[id], o.done[id]), w = x && y ? ((y.t || 0) > (x.t || 0) ? y : x) : x || y;
+      if (w) at[id] = w;
+    }
+    o.at = at;
+    return o;
+  }
   /* ls, rs: le stringhe salvate qui e nel cloud; base: gli XP di questo dispositivo già contati nel cloud */
   function mergeKey(k, ls, rs, base) {
     if (rs == null) return ls;
     if (ls == null || ls === rs) return rs;
     const a = parse(ls), b = parse(rs);
-    const m = mergeVal(a, b, [k]);
+    const obj = x => x && typeof x === 'object' && !Array.isArray(x);
+    const m = k === VK && obj(a) && obj(b) ? mergeVideo(a, b) : mergeVal(a, b, [k]);
     if (/-gioco$/.test(k) && m && typeof m === 'object' && a && b && typeof a === 'object' && typeof b === 'object') {
       const la = +a.xp || 0, rb = +b.xp || 0;
       m.xp = base == null || rb < base ? Math.max(la, rb) : rb + Math.max(0, la - base);
@@ -1351,18 +1366,21 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
   }
   function localData() { const o = {}; for (let i = 0; i < LS.length; i++) { const k = LS.key(i); if (syncable(k)) o[k] = LS.getItem(k); } return o; }
   function plan(remote) {
-    const loc = localData(), R = remote || {}, base = meta().base || {}, data = {}, changed = [];
+    const loc = localData(), R = remote || {}, m0 = meta(), base = m0.base || {}, seen = m0.h || {}, data = {}, changed = [], h = {};
+    let foreign = false;
     for (const k of new Set(Object.keys(loc).concat(Object.keys(R)))) {
       if (!syncable(k)) continue;
       const v = mergeKey(k, loc[k] == null ? null : loc[k], R[k] == null ? null : R[k], base[k]);
       if (v == null) continue;
       data[k] = v;
-      if (v !== loc[k]) changed.push(k);
+      if (v !== loc[k]) { changed.push(k); if (k !== VK && R[k] != null && hash(R[k]) !== seen[k]) foreign = true; }
     }
     let write = !remote || Object.keys(R).some(k => !(k in data)) || Object.keys(data).some(k => !same(data[k], R[k]));
     const size = JSON.stringify(data).length;
     if (size > 950000) write = false;
-    return { data, write, changed, loc, size };
+    const cloud = write ? data : R;                                      /* com'è il cloud dopo questo scambio */
+    for (const k of Object.keys(cloud)) if (syncable(k) && cloud[k] != null) h[k] = hash(cloud[k]);
+    return { data, write, changed, foreign, h, loc, size };
   }
   const xpOf = s => { const o = parse(s); return o && typeof o === 'object' ? +o.xp || 0 : 0; };
 
@@ -1395,14 +1413,18 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
         if (!u || u.uid !== S.uid) { signedOut(); return; }
         const r = await F.exchange(S.uid, plan);
         const m = meta(); m.base = m.base || {};
-        const apply = r.changed.length && (reason === 'login' || reason === 'apply' || (reason === 'load' && !S.touched));
-        if (apply) r.changed.forEach(k => { try { rawSet.call(LS, k, r.data[k]); } catch (e) {} });
+        /* le videolezioni si aggiornano in silenzio, senza ricaricare né avvisare */
+        if (r.changed.includes(VK)) { try { rawSet.call(LS, VK, mergeKey(VK, LS.getItem(VK), r.data[VK])); window.dispatchEvent(new CustomEvent('byble-video-sync')); } catch (e) {} }
+        const rest = r.changed.filter(k => k !== VK), news = r.foreign || !!m.pend;   /* pend: novità di altri viste ma non ancora prese */
+        const apply = (reason === 'login' && r.changed.length) || (rest.length && (reason === 'apply' || (reason === 'load' && !S.touched)));
+        if (apply) rest.forEach(k => { try { rawSet.call(LS, k, r.data[k]); } catch (e) {} });
+        m.h = r.h; if (rest.length && !apply && news) m.pend = 1; else delete m.pend;
         Object.keys(r.data).forEach(k => { if (/-gioco$/.test(k)) m.base[k] = xpOf(apply || !(k in r.loc) ? r.data[k] : r.loc[k]); });
         m.at = Date.now(); if (r.size > 950000) m.big = r.size; else delete m.big;
         setMeta(m);
         setStatus(r.size > 950000 ? 'big' : 'ok');
-        if (apply) { try { sessionStorage.setItem('byble-sync-msg', '1'); } catch (e) {} location.reload(); }
-        else if (r.changed.length) showBar();
+        if (apply) { if (news) { try { sessionStorage.setItem('byble-sync-msg', '1'); } catch (e) {} } location.reload(); }
+        else if (rest.length && (r.foreign || (news && reason === 'load'))) showBar();
       } catch (e) {
         const c = (e && e.code) || '';
         setStatus('err', !navigator.onLine || /network|unavailable/.test(c + (e && e.message)) ? 'offline' : c === 'permission-denied' ? 'perm' : 'other');
@@ -1413,8 +1435,13 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
       if (S.again) { const a = S.again; S.again = false; run(a); }
     }
   }
-  function schedule() { if (!S.uid) return; S.dirty = true; clearTimeout(S.timer); S.timer = setTimeout(() => run('push'), 4000); }
-  function signedOut() { const m = meta(); delete m.uid; delete m.base; setMeta(m); S.uid = null; setStatus('off'); hideBar(); }
+  /* le videolezioni salvano a ogni passo: per loro basta un invio ogni 30 secondi (e quando lasci la pagina) */
+  function schedule(k) {
+    if (!S.uid) return;
+    if (k === VK && S.dirty) return;
+    S.dirty = true; clearTimeout(S.timer); S.timer = setTimeout(() => run('push'), k === VK ? 30000 : 4000);
+  }
+  function signedOut() { const m = meta(); delete m.uid; delete m.base; delete m.h; delete m.pend; setMeta(m); S.uid = null; setStatus('off'); hideBar(); }
 
   /* ------------------------------------------------------------ barra «ci sono novità» */
   function showBar() {
@@ -1439,7 +1466,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
       setStatus('busy');
       const u = await F.login();
       const m = meta();
-      if (m.last && m.last !== u.uid) m.base = {};
+      if (m.last && m.last !== u.uid) { m.base = {}; m.h = {}; }
       Object.assign(m, { uid: u.uid, last: u.uid, email: u.email || '', name: u.displayName || '', photo: u.photoURL || '' });
       setMeta(m); S.uid = u.uid;
       await run('login');
@@ -1462,7 +1489,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
   /* ------------------------------------------------------------ avvio */
   Storage.prototype.setItem = function (k, v) {
     rawSet.call(this, k, v);
-    if (S.uid && this === LS && syncable(k)) schedule();
+    if (S.uid && this === LS && syncable(k)) schedule(k);
   };
   ['pointerdown', 'keydown'].forEach(t => window.addEventListener(t, () => { S.touched = true; }, { capture: true, passive: true }));
   document.addEventListener('visibilitychange', () => {
@@ -1941,6 +1968,7 @@ const VIDEOS = [{"id": "a1", "p": "a", "k": 1, "t": "Equazioni e disequazioni", 
   const main = $('#main'), esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
   const ST = (() => { let s; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; } s.done = s.done || {}; s.at = s.at || {}; return s; })();
+  const posOf = id => { const e = ST.at[id]; return Array.isArray(e) ? { c: e[0], b: e[1], p: e[2] } : e; };          /* le vecchie posizioni erano [capitolo, passo, %] */
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
   const R = h => String(h == null ? '' : h).replace(/\$([^$]*)\$/g, (m, t) => { try { return katex.renderToString(t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), { throwOnError: false, strict: false }); } catch (e) { return esc(t); } });
   const mm = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -1949,7 +1977,7 @@ const VIDEOS = [{"id": "a1", "p": "a", "k": 1, "t": "Equazioni e disequazioni", 
   const IC = { play: ic('<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>'), pause: ic('<path d="M8 5v14M16 5v14" stroke-width="3.2"/>'), prev: ic('<path d="M15 5l-7 7 7 7"/>'), next: ic('<path d="M9 5l7 7-7 7"/>'), list: ic('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'), full: ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), ok: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), re: ic('<path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4.5h4.5"/>') };
 
   /* ---------------------------------------------------------------- elenco */
-  let P = null;
+  let P = null, fresh = false;
   const subjOf = v => SUBJ[v.p], secOf = v => ({ c: '1° itinere', d: '2° itinere', i: 'Dati e computer', p: 'Python da zero', f: 'Tracce d’esame: le dieci famiglie' }[v.p] || '');
   function home(s) {
     if (P) { P.stop(); P = null; }
@@ -1961,7 +1989,7 @@ const VIDEOS = [{"id": "a1", "p": "a", "k": 1, "t": "Equazioni e disequazioni", 
     if (last) h += '<button class="v-res" data-v="' + last.id + '">' + IC.play + '<span><small>Riprendi da dove eri</small><b>' + esc(last.t) + '</b></span></button>';
     let sec = null; L.forEach(v => {
       const q = secOf(v); if (q !== sec) { if (sec !== null) h += '</div>'; sec = q; h += (q ? '<h2 class="lblk">' + q + '</h2>' : '') + '<div class="v-list">'; }
-      const at = ST.at[v.id], pc = ST.done[v.id] ? 100 : at ? Math.round(at[2] || 0) : 0;
+      const at = posOf(v.id), pc = ST.done[v.id] ? 100 : at ? Math.round(at.p || 0) : 0;
       h += '<button class="v-it' + (ST.done[v.id] ? ' ok' : '') + '" data-v="' + v.id + '"><span class="v-n num">' + (ST.done[v.id] ? IC.ok : v.k) + '</span><span class="v-t"><b>' + esc(v.t) + '</b><small>' + esc(v.in) + '</small></span><span class="v-d num">' + min(v.d) + (v.ne ? '<small>' + v.ne + ' esercizi</small>' : '') + '</span><i class="v-p" style="width:' + pc + '%"></i></button>';
     });
     main.innerHTML = h + '</div></div>';
@@ -2026,7 +2054,7 @@ const VIDEOS = [{"id": "a1", "p": "a", "k": 1, "t": "Equazioni e disequazioni", 
       '<div class="vp-r"><button class="vp-b" id="v-prev" aria-label="Frase precedente">' + IC.prev + '</button><button class="vp-b main" id="v-play" aria-label="Riproduci">' + IC.play + '</button><button class="vp-b" id="v-next" aria-label="Frase successiva">' + IC.next + '</button><span class="vp-t num" id="v-time"></span><span class="sp"></span>' +
       '<button class="vp-b tx" id="v-try" aria-pressed="' + !!ST.stop + '" title="Si ferma dopo ogni testo, così provi tu prima della soluzione"><span class="l">Fermati e fammi provare</span><span class="s">Provo io</span></button><button class="vp-b tx num" id="v-speed" aria-label="Velocità"></button><button class="vp-b" id="v-full" aria-label="Schermo intero">' + IC.full + '</button></div></div>' +
       '<div class="vp-chs" id="v-list" hidden><div class="nh">Capitoli</div>' + V.ch.map((c, i) => (i && c.y !== V.ch[i - 1].y && c.y === 'es' ? '<div class="nh">Esercizi svolti</div>' : '') + '<button data-c="' + i + '"><span class="num">' + (c.y === 'es' ? IC.play : i + 1) + '</span><b>' + R(esc(c.t)) + '</b><small class="num">' + mm(c.d) + '</small></button>').join('') + '</div></section>';
-    const B = Board($('#v-stage')), cap = $('#v-cap'), bar = $('#v-bar'), SP = [.75, 1, 1.25, 1.5, 2]; let c = 0, b = 0, t = 0, on = false, raf = 0, last = 0, wait = false, W = [], spd = ST.sp || 1, ended = false;
+    const B = Board($('#v-stage')), cap = $('#v-cap'), bar = $('#v-bar'), SP = [.75, 1, 1.25, 1.5, 2]; let c = 0, b = 0, t = 0, on = false, raf = 0, last = 0, wait = false, moved = false, W = [], spd = ST.sp || 1, ended = false;
     const beat = () => V.ch[c].b[b], total = V.d, before = (cc, bb) => { let a = 0; for (let i = 0; i < cc; i++) a += V.ch[i].b.reduce((x, y) => x + y.d, 0); for (let j = 0; j < bb; j++) a += V.ch[cc].b[j].d; return a; };
     let tot = 0; V.ch.forEach(x => x.b.forEach(y => tot += y.d));
     function caption(h) {
@@ -2045,7 +2073,7 @@ const VIDEOS = [{"id": "a1", "p": "a", "k": 1, "t": "Equazioni e disequazioni", 
       (x.o || []).forEach(o => B.apply(o, anim || b === 0 || true)); caption(x.s); lit(on ? 0 : 1);
       const a = (x.o || []).find(o => o.c === 'ask'); if (a) bindAsk(a);
       $('#v-ch').innerHTML = R(esc(V.ch[c].t)); $$('#v-list [data-c]').forEach((q, i) => q.setAttribute('aria-current', i === c)); const pc = ui();
-      ST.last = V.id; ST.at[V.id] = [c, b, pc]; save(); hideEnd();
+      ST.last = V.id; if (moved) ST.at[V.id] = { c, b, p: Math.round(pc * 10) / 10, t: Date.now() }; save(); hideEnd();
     }
     function bindAsk(a) {
       wait = true; $$('.ask:last-child .ao button', B.notes).forEach(q => q.onclick = () => { const i = +q.dataset.i, box = q.closest('.ask'); if (box.dataset.done) return; if (i === a.k) { box.dataset.done = 1; q.classList.add('good'); wait = false; if (!on) go(1); else t = Math.max(t, beat().d - .7); } else { q.classList.add('no'); q.disabled = true; } });
@@ -2063,7 +2091,7 @@ const VIDEOS = [{"id": "a1", "p": "a", "k": 1, "t": "Equazioni e disequazioni", 
     function pause() { on = false; cancelAnimationFrame(raf); lit(1); const q = $('#v-play'); if (q) { q.innerHTML = IC.play; q.setAttribute('aria-label', 'Riproduci'); } }
     function hideEnd() { ended = false; $('#v-end').hidden = true; }
     function finish() {
-      pause(); ended = true; ST.done[V.id] = 1; ST.at[V.id] = null; save(); try { const q = $('#v-end'); const go = { a: '../analisi/#arg=an.' + V.k, c: '../chimica/#arg=c1.' + V.k, d: '../chimica/#arg=c2.' + V.k, i: '../informatica/#arg=in.' + V.k, p: '../informatica/#lez=L' + String(V.k).padStart(2, '0'), f: '../informatica/#arg=in.' + (V.k + 6) }[V.p];
+      pause(); ended = true; ST.done[V.id] = 1; ST.at[V.id] = { c: 0, b: 0, p: 0, t: Date.now() }; save(); try { const q = $('#v-end'); const go = { a: '../analisi/#arg=an.' + V.k, c: '../chimica/#arg=c1.' + V.k, d: '../chimica/#arg=c2.' + V.k, i: '../informatica/#arg=in.' + V.k, p: '../informatica/#lez=L' + String(V.k).padStart(2, '0'), f: '../informatica/#arg=in.' + (V.k + 6) }[V.p];
         q.hidden = false; q.innerHTML = '<div><span class="end-i">' + IC.ok + '</span><h2>Finita!</h2><p>Adesso il passo che conta: rifarne qualcuno da solo, senza guardare.</p><div class="end-b"><a class="btn primary" href="' + go + '">' + (V.p === 'p' ? 'Vai alla lezione e agli esercizi' : 'Allenati su questo argomento') + '</a>' + (next ? '<button class="btn" id="e-next">Prossima: ' + esc(next.t) + '</button>' : '') + '<button class="btn ghost" id="e-re">Riguardala</button></div></div>'; if (next) $('#e-next').onclick = () => { location.hash = next.id; }; $('#e-re').onclick = () => { c = 0; b = 0; enter(false); play(); }; } catch (e) {}
     }
     const seek = (cc, bb) => { step1 = false; c = Math.min(cc, V.ch.length - 1); b = Math.min(bb, V.ch[c].b.length - 1); const w = on; enter(false); if (w) lit(0); };
@@ -2077,19 +2105,26 @@ const VIDEOS = [{"id": "a1", "p": "a", "k": 1, "t": "Equazioni e disequazioni", 
     $('#v-full').onclick = () => { const v = $('#vp'); if (document.fullscreenElement) document.exitFullscreen(); else if (v.requestFullscreen) v.requestFullscreen().catch(() => {}); else document.body.classList.toggle('v-fake'); };
     const key = e => { if (e.target.closest('input')) return; const k = e.key; if (k === ' ' && !e.target.closest('button,a')) { e.preventDefault(); on ? pause() : play(); } else if (k === 'ArrowRight') { e.preventDefault(); step1 = false; go(1); } else if (k === 'ArrowLeft') { e.preventDefault(); step1 = false; step(-1); } else if (k === 'f') $('#v-full').click(); else if (k === 'Escape') chs(false); };
     const vis = () => { if (document.hidden && on) pause(); }; document.addEventListener('keydown', key); document.addEventListener('visibilitychange', vis);
-    speed(spd); const at = ST.at[V.id]; if (at && V.ch[at[0]] && V.ch[at[0]].b[at[1]]) { c = at[0]; b = at[1]; } enter(false);
-    return { stop() { pause(); B.kill(); document.removeEventListener('keydown', key); document.removeEventListener('visibilitychange', vis); }, play, seek, V, get pos() { return [c, b]; } };
+    speed(spd); const resume = () => { const at = posOf(V.id); if (at && V.ch[at.c] && V.ch[at.c].b[at.b]) { c = at.c; b = at.b; } enter(false); }; resume(); moved = true;
+    return { stop() { pause(); B.kill(); document.removeEventListener('keydown', key); document.removeEventListener('visibilitychange', vis); }, play, seek, resume() { moved = false; resume(); moved = true; }, V, get pos() { return [c, b]; } };
   }
   async function open(id) {
     const meta = LIST.find(v => v.id === id); if (!meta) { home(); return; } if (P) { P.stop(); P = null; }
     main.innerHTML = '<p class="v-load">Preparo la lavagna…</p>';
-    try { const r = await fetch(id + '.json'); if (!r.ok) throw new Error(r.status); const V = await r.json(); P = Player(V, meta); window.VPLAYER = P; window.scrollTo(0, 0); }
+    try { const r = await fetch(id + '.json'); if (!r.ok) throw new Error(r.status); const V = await r.json(); P = Player(V, meta); fresh = true; window.VPLAYER = P; window.scrollTo(0, 0); }
     catch (e) { main.innerHTML = '<div class="narrow"><h1>Lezione non disponibile</h1><p>Per la prima apertura serve la connessione; poi la lezione resta anche offline.</p><button class="btn" id="re">Riprova</button> <a class="btn ghost" href="#">Tutte le videolezioni</a></div>'; $('#re').onclick = () => open(id); if (window.VDEBUG) throw e; }
   }
   function route() { const h = location.hash.slice(1); if (NAME[h] || !h) home(h || null); else open(h); }
   const th = $('#theme'), sun = ic('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'), moon = ic('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>');
   const bb = () => { try { return JSON.parse(localStorage.getItem('byble') || '{}'); } catch (e) { return {}; } }, setT = t => { document.documentElement.dataset.theme = t; th.innerHTML = t === 'dark' ? sun : moon; const m = $('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#121110' : '#f6f4ee'; };
   setT(bb().theme || 'dark'); th.onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', b = bb(); b.theme = t; try { localStorage.setItem('byble', JSON.stringify(b)); } catch (e) {} setT(t); };
+  /* progressi arrivati dal cloud: si prendono senza ricaricare; se hai appena aperto la lezione, riparte da dove eri sull'altro dispositivo */
+  ['pointerdown', 'keydown'].forEach(t => window.addEventListener(t, () => { fresh = false; }, true));
+  window.addEventListener('byble-video-sync', () => {
+    let n; try { n = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return; }
+    ST.done = n.done || {}; ST.at = n.at || {};
+    if (!P) { if (document.body.className === 'v-home') home(ST.s); } else if (fresh) P.resume();
+  });
   window.addEventListener('hashchange', route); route();
 })();
 
