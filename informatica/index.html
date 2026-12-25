@@ -1843,6 +1843,14 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .simh .sechead { margin-top: 8px; } .exitem.ex2 { grid-template-columns: minmax(0, 1fr) auto; min-height: 56px; } .exitem.ex2 .exs { text-align: right; color: var(--muted); font-size: .92rem; } .exitem.ex2.pass .exs, .exitem.ex2.fail .exs { color: var(--ink); font-weight: 600; } .t2-simr span { text-align: center; }
 .exitem.ex2 .exs { font-family: var(--font-body); font-weight: 400; }
 
+/* Impara */
+.lrn h1 { margin: 0 0 4px; } .lrn-l { display: grid; } .lrn-r { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 58px; padding: 9px 14px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .lrn-r:first-child { border-top: 0; }
+.lrn-r .n { color: var(--muted); text-align: right; } .lrn-r b { display: block; font-weight: 600; line-height: 1.3; } .lrn-r small { color: var(--muted); font-size: .84rem; } .lrn-r .go { color: var(--muted); } @media (hover: hover) { .lrn-r:hover { background: var(--hover); } }
+.lrn-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 22px 0 8px; } .lrn-nav .btn { max-width: 100%; text-align: left; white-space: normal; }
+.spg .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.lrn-r small { display: block; }
+.spg .tw, .spg .katex, .spg .katex-display { position: relative; }
+
 /* Macchine: figure isometriche fatte con Anatomy */
 .an { --anatomy-paper: var(--surface); --anatomy-weight: .7px; --anatomy-halo: #000; --anatomy-halo-opacity: .5; --an-ink: var(--ink); --an-bg: var(--surface); --an-glass: #cfe3f5; --an-ge: #b9cfe2; --an-gf: .09; }
 :root[data-theme="light"] .an { --anatomy-halo: #3f4654; --anatomy-halo-opacity: .3; --an-glass: #7fa3c4; --an-ge: #6d88a3; --an-gf: .12; }
@@ -7052,9 +7060,10 @@ const FLOW = (() => {
     const d = SPG[key][k], b = bibOf(k);
     main.innerHTML = '<div class="narrow spg"><button class="btn ghost" id="back">← Torna agli esercizi</button><h1>' + esc(t.title) + '</h1><p class="lead">' + RS(d.i) + '</p><div class="an-qui"></div>' + RS(d.h) + (d.f ? '<section class="spg-f"><h3>In breve</h3>' + RS(d.f) + '</section>' : '') + '<div class="row spg-e">' + (b ? '<a class="btn" href="' + b.href + '" download="' + b.name + '">Scarica tutto l’argomento in PDF</a>' : '') + (d.full ? '<button class="btn" id="full">La teoria completa</button>' : '') + '<button class="btn primary" id="back2">Adesso gli esercizi →</button></div></div>';
     main.querySelectorAll('.spg table').forEach(x => { const w = document.createElement('div'); w.className = 'tw'; x.replaceWith(w); w.appendChild(x); });
+    const strette = () => { if (view === v) { main.querySelectorAll('.spg .katex').forEach(x => { const c = x.closest('p,li,td,.katex-display,div'); if (c && !x.closest('.tw') && x.getBoundingClientRect().right > c.getBoundingClientRect().right + 1) { x.style.cssText = 'display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0;vertical-align:middle'; } }); } }; strette(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(strette); setTimeout(strette, 500);
     main.querySelectorAll('.figx').forEach(el => { const p = (0, eval)('(' + el.dataset.p + ')'), n = el.dataset.n; if (VS[n]) { el.classList.add('is-sim'); const o = new IntersectionObserver(E => { if (E[0].isIntersecting) { o.disconnect(); live.push(VS[n](el, p)); } }); o.observe(el); } else el.innerHTML = VF.html(n, p); });
     { const mq = typeof MACC !== 'undefined' ? MACC.per('informatica', it_(), k) : [], q = main.querySelector('.an-qui'); if (mq.length && q) live.push({ stop: MACC.incorpora(q, mq) }); }
-    const back = () => { live.forEach(s => s.stop && s.stop()); live = []; if (view.back) go(view.back); else openTopic(k); }; $('#back').onclick = back; $('#back2').onclick = back;
+    const back = () => { live.forEach(s => s.stop && s.stop()); live = []; if (view.back) go(view.back); else openTopic(k); }; if (view.learn) vestiLearn(view.learn); $('#back').onclick = back; if (!view.learn) $('#back2').onclick = back;
     const fu = $('#full'); if (fu) fu.onclick = () => { live.forEach(s => s.stop && s.stop()); live = []; go({ v: 'theory', k, full: 1, back: Object.assign({}, v) }); };
   }
   if (rtOld) renderTheory = function () { if (!view.form && !view.full && hasSp()) spiega(); else rtOld.apply(this, arguments); };
@@ -7264,7 +7273,43 @@ const FLOW = (() => {
     return go1.call(this, v);
   };
   { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML && view.v === 'home' && view.tab === TAB && view.list) { go({ v: 'home', tab: TAB, list: '' }); return true; } return b0 ? b0.apply(this, arguments) : false; }; }
-  return { U, pickNext, nextPoli, polStat, simHome, simStart, nextTrace, redo, bankQ, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => (x.S === 'a' && x.I === i) || (x.Q && x.Q.ai === i && x.S === 'r')), clear: () => { for (const k in cache) delete cache[k]; } };
+  /* ---------------------------------------------------------------- Impara: tutto per studiare un argomento, senza esercizi */
+  const LTAB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>';
+  { const t1 = document.querySelector('.main-tabs button'), d1 = document.querySelector('#dock button');
+    if (t1) t1.insertAdjacentHTML('afterend', '<button id="tab-learn" role="tab" aria-selected="false">' + LTAB + 'Impara</button>'); if (d1) d1.insertAdjacentHTML('afterend', '<button data-dock="learn">' + LTAB + '<span>Impara</span></button>');
+    const vai = () => go({ v: 'learn' }); if (t1) $('#tab-learn').onclick = vai; if (d1) document.querySelector('#dock [data-dock="learn"]').onclick = vai; }
+  const segna = on => { const b = $('#tab-learn'); if (b) b.setAttribute('aria-selected', !!on); if (on) { document.querySelectorAll('.main-tabs button:not(#tab-learn)').forEach(x => x.setAttribute('aria-selected', false)); document.querySelectorAll('#dock button').forEach(x => (x.dataset.dock === 'learn' ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'))); } };
+  const nAll = () => GROUPS.reduce((a, g) => a.concat(g[1]), []);
+  const studia = k => { const t = U(k); return INF ? { v: 'guide', id: t.sheet ? 'S' + t.sheet : t.guide, k, from: 'topics', learn: k, back: { v: 'learn' } } : { v: 'theory', k, learn: k, back: { v: 'learn' } }; };
+  function renderLearn() {
+    let h = '<div class="narrow lrn"><h1>Impara</h1><p class="muted">Qui si studia e basta: nessun esercizio finché non lo chiedi tu.</p>';
+    GROUPS.forEach(g => { h += '<div class="reg" style="--gc:var(' + (g[2] || '--accent') + ')"><div class="reg-h"><i></i><h3>' + esc(g[0]) + '</h3></div><div class="lrn-l">' + g[1].map(k => { const v = vidOf(k), n = typeof MACC !== 'undefined' ? MACC.per('informatica', it_(), k).length : 0; return '<button class="lrn-r" data-k="' + k + '"><span class="n num">' + k + '</span><span><b>' + esc(U(k).title) + '</b><small>' + ['Spiegazione', v ? 'video ' + v[1] + ' min' : '', n ? (n === 1 ? '1 macchina' : n + ' macchine') : ''].filter(Boolean).join(' · ') + '</small></span><span class="go" aria-hidden="true">→</span></button>'; }).join('') + '</div></div>'; });
+    if (INF && DB.learn) h += '<div class="reg"><div class="reg-h"><i></i><h3>Python da zero</h3></div><div class="pyl">' + (DB.learn.lessons || []).map(l => '<button class="chip" data-lz="' + l.id + '">' + (+l.id.slice(1)) + '. ' + esc(l.title) + '</button>').join('') + '</div></div>';
+    main.innerHTML = h + '</div>'; main.querySelectorAll('.lrn-r').forEach(b => b.onclick = () => go(studia(+b.dataset.k))); main.querySelectorAll('[data-lz]').forEach(b => b.onclick = () => go({ v: 'lesson', id: b.dataset.lz }));
+  }
+  /* barra dei mezzi in cima alla spiegazione; in fondo argomento prima e dopo */
+  function vestiLearn(k) {
+    const h1 = main.querySelector('h1'); if (!h1 || main.querySelector('.lrn-nav')) return;
+    const d = document.createElement('div'); d.innerHTML = mezzi(k); d.querySelectorAll('[data-th],[data-pr],[data-mc]').forEach(x => { if (!INF && x.dataset.mc) x.remove(); else if (!x.dataset.mc) x.remove(); }); const m = d.querySelector('.mezzi'); if (m && m.children.length) h1.after(m);
+    main.querySelectorAll('.mezzi [data-l]').forEach(b => b.onclick = () => go({ v: 'imp', l: b.dataset.l })); main.querySelectorAll('.mezzi [data-lz]').forEach(b => b.onclick = () => go({ v: 'lesson', id: b.dataset.lz }));
+    const A = nAll(), i = A.indexOf(k), p = A[i - 1], n = A[i + 1], q = document.createElement('nav'); q.className = 'lrn-nav'; q.setAttribute('aria-label', 'Altri argomenti'); q.innerHTML = (p ? '<button class="btn" data-k="' + p + '">← ' + esc(U(p).title) + '</button>' : '<span></span>') + (n ? '<button class="btn" data-k="' + n + '">' + esc(U(n).title) + ' →</button>' : ''); q.querySelectorAll('[data-k]').forEach(b => b.onclick = () => go(studia(+b.dataset.k)));
+    const w = main.querySelector('.narrow, .guide, .theory') || main; w.appendChild(q);
+    const b = $('#back'); if (b) b.textContent = '← Impara'; const g = $('#gtrain') || $('#back2'); if (g) { g.textContent = 'Fai gli esercizi di questo argomento'; g.onclick = () => openTopic(k); } const gn = main.querySelector('.gnav'); if (gn) gn.remove(); const gf = main.querySelector('.gfoot'); if (gf) gf.querySelectorAll('[data-g]').forEach(x => x.remove());
+  }
+  if (INF) { const rg = renderGuide; renderGuide = function () { rg.apply(this, arguments); if (view.learn) vestiLearn(view.learn); }; }
+  { const g2 = go; go = function (v) {
+      if (v && v.v === 'imp' && !v.l && FLOW.lback || v && v.v === 'home' && (v.tab === 'imp' || v.tab === 'impara') && FLOW.lback) v = FLOW.lback;
+      else if (v && (v.v === 'home' || v.v === 'topic')) FLOW.lback = null;
+      if (v && (v.v === 'learn' || v.learn)) FLOW.lback = v;
+      const r = g2.call(this, v);
+      if (view.v === 'learn') { document.body.classList.add('at-home'); renderLearn(); }
+      segna(view.v === 'learn' || view.learn || (FLOW.lback && /^(imp|lesson)$/.test(view.v)));
+      if (FLOW.lback && /^(imp|lesson)$/.test(view.v)) { main.querySelectorAll('[data-back], #back').forEach(b => { b.textContent = '← Impara'; }); }
+      return r;
+    }; }
+  { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML) { if (view.v === 'learn') { go({ v: 'home', tab: AN ? 'quiz' : 'topics' }); return true; } if (view.learn) { go({ v: 'learn' }); return true; } if (FLOW.lback && /^(imp|lesson)$/.test(view.v)) { go(FLOW.lback); return true; } } return b0 ? b0.apply(this, arguments) : false; }; }
+
+  return { studia, U, pickNext, nextPoli, polStat, simHome, simStart, nextTrace, redo, bankQ, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => (x.S === 'a' && x.I === i) || (x.Q && x.Q.ai === i && x.S === 'r')), clear: () => { for (const k in cache) delete cache[k]; } };
 })();
 
 </script>
@@ -7360,6 +7405,14 @@ const FLOW = (() => {
       Promise.resolve(eval('selectIt')(want)).then(function () { when(function () { return !busy() && has('DB'); }, opens); });
     });
     else when(function () { return has('FLOW') && has('DB') && !busy(); }, opens);
+    return;
+  }
+  /* #impara apre l'elenco per studiare, #impara=c2.14 un argomento */
+  if ((m = /^#impara(?:=(?:([a-z0-9]+)\.(\d+)))?$/.exec(h))) {
+    clear();
+    var ik = +m[2] || 0, iit = +String(m[1] || '')[1] || +(localStorage.getItem('chimica-itinere') || 0) || 1, impOpen = function () { eval('go')(ik ? eval('FLOW').studia(ik) : { v: 'learn' }); };
+    if (ID === 'chimica') when(function () { return has('selectIt') && has('FLOW') && document.querySelector('.itcard'); }, function () { Promise.resolve(eval('selectIt')(iit)).then(function () { when(function () { return !busy() && has('DB'); }, impOpen); }); });
+    else when(function () { return has('FLOW') && has('DB') && !busy(); }, impOpen);
     return;
   }
   if ((m = /^#imp(?:=([a-z]\d+))?$/.exec(h))) {
