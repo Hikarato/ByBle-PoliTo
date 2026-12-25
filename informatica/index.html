@@ -1839,6 +1839,9 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .flow .sol ol.how li b { display: inline; }
 .polm b { display: inline; }
 .flow .expl, .flow .qtext { overflow-x: auto; overflow-y: hidden; } .flow .qtext { padding-bottom: 2px; }
+.simh-u { font-family: var(--font-body); font-size: .92rem; font-weight: 600; margin: 16px 0 8px; } .simh .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; } .simh .filters .chip { min-height: 44px; } .simk-t { margin: 0 0 14px; line-height: 1.5; } .simh .btn.big + .simk-t { margin-top: 4px; }
+.simh .sechead { margin-top: 8px; } .exitem.ex2 { grid-template-columns: minmax(0, 1fr) auto; min-height: 56px; } .exitem.ex2 .exs { text-align: right; color: var(--muted); font-size: .92rem; } .exitem.ex2.pass .exs, .exitem.ex2.fail .exs { color: var(--ink); font-weight: 600; } .t2-simr span { text-align: center; }
+.exitem.ex2 .exs { font-family: var(--font-body); font-weight: 400; }
 
 .vb-fig { display: grid; place-items: center; padding: 18px; min-height: 0; min-width: 0; border-right: 1px solid var(--line); background: var(--stagebg); }
 .vb-fig[hidden] { display: none; }
@@ -2147,7 +2150,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
     <div class="brand"><span class="tile-mini" aria-hidden="true">&gt;_</span><span class="bt">Eserciziario di Informatica</span></div>
     <span class="spacer-m"></span>
     <button class="itsw" id="crown" title="CrownLabs e simulazioni d'esame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/><path d="M9.5 14l1.8-1.6-1.8-1.6M13 15h2.5"/></svg><span>CrownLabs</span></button>
-    <div class="tabs main-tabs" role="tablist" aria-label="Sezioni"><button id="tab-topics" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/><path d="M5 8l7 4 7-4M12 12v8"/></svg>Argomenti</button><button id="tab-impara" hidden role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.3 2.5 3 5.5 3s5.5-1.7 5.5-3V11M21.5 9v5.5"/></svg>Impara</button><button id="tab-tracce" hidden role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5L5 12l3.5 3.5M15.5 8.5L19 12l-3.5 3.5M13.5 5.5l-3 13"/></svg>Tracce</button><button id="tab-esame" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 2.2M9.5 2.5h5M12 2.5V6M18.5 6.5l1.3-1.3"/></svg>Simulazione</button><button id="tab-stats" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M10.5 20V5M16 20v-6M20.5 20h-18"/></svg>Progressi</button></div>
+    <div class="tabs main-tabs" role="tablist" aria-label="Sezioni"><button id="tab-topics" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/><path d="M5 8l7 4 7-4M12 12v8"/></svg>Argomenti</button><button id="tab-impara" hidden role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.3 2.5 3 5.5 3s5.5-1.7 5.5-3V11M21.5 9v5.5"/></svg>Impara</button><button id="tab-tracce" hidden role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5L5 12l3.5 3.5M15.5 8.5L19 12l-3.5 3.5M13.5 5.5l-3 13"/></svg>Tracce</button><button id="tab-esame" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 2.2M9.5 2.5h5M12 2.5V6M18.5 6.5l1.3-1.3"/></svg>Simulazioni</button><button id="tab-stats" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M10.5 20V5M16 20v-6M20.5 20h-18"/></svg>Progressi</button></div>
     <button class="icobtn" id="theme" aria-label="Tema"></button>
   </div>
   <div class="top-in" id="hdr-run" hidden>
@@ -2156,7 +2159,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
   </div>
 </header>
 <main id="main"><p class="muted">Caricamento degli esercizi…</p></main>
-<nav class="dock" id="dock" aria-label="Sezioni"><button data-dock="topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/><path d="M5 8l7 4 7-4M12 12v8"/></svg><span>Argomenti</span></button><button data-dock="impara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.3 2.5 3 5.5 3s5.5-1.7 5.5-3V11M21.5 9v5.5"/></svg><span>Impara</span></button><button data-dock="tracce" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5L5 12l3.5 3.5M15.5 8.5L19 12l-3.5 3.5M13.5 5.5l-3 13"/></svg><span>Tracce</span></button><button data-dock="esame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 2.2M9.5 2.5h5M12 2.5V6M18.5 6.5l1.3-1.3"/></svg><span>Simulazione</span></button><button data-dock="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M10.5 20V5M16 20v-6M20.5 20h-18"/></svg><span>Progressi</span></button></nav>
+<nav class="dock" id="dock" aria-label="Sezioni"><button data-dock="topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l7-4 7 4v8l-7 4-7-4z"/><path d="M5 8l7 4 7-4M12 12v8"/></svg><span>Argomenti</span></button><button data-dock="impara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.3 2.5 3 5.5 3s5.5-1.7 5.5-3V11M21.5 9v5.5"/></svg><span>Impara</span></button><button data-dock="tracce" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8.5L5 12l3.5 3.5M15.5 8.5L19 12l-3.5 3.5M13.5 5.5l-3 13"/></svg><span>Tracce</span></button><button data-dock="esame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.4 2.2M9.5 2.5h5M12 2.5V6M18.5 6.5l1.3-1.3"/></svg><span>Simulazioni</span></button><button data-dock="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M10.5 20V5M16 20v-6M20.5 20h-18"/></svg><span>Progressi</span></button></nav>
 <div id="layer"></div>
 
 <script type="text/plain" id="pyworker-src">/* Worker con Pyodide (CPython 3 compilato in WebAssembly): esegue i programmi dello studente in una cartella pulita */
@@ -6067,7 +6070,7 @@ const VS = (() => {
 
 </script>
 <script>
-/* ===== ByBle: un argomento = un solo flusso di esercizi; una materia = una sola simulazione =====
+/* ===== ByBle: un argomento = un solo flusso di esercizi; le simulazioni si scelgono =====
    Dentro ogni argomento finiscono tutte le fonti (domande uscite all'esame, prove dei prof e della tutor, domande
    generate dello stesso tipo, esercizi della banca di base e avanzata) e l'app decide da sola la prossima:
    prima quelle uscite e simili, in mezzo un esercizio per ogni tipo da sapere, e quelle sbagliate ritornano. */
@@ -6272,33 +6275,91 @@ const FLOW = (() => {
     };
   };
 
-  /* ---------------------------------------------------------------- simulazione: un solo pulsante */
-  const START = '<button class="btn primary big" id="sim-go">';
-  const storia = (L, max, pass, f) => (L.length ? '<section class="scard"><h2 class="sh">Le tue ultime</h2><div class="t2-sims">' + L.slice(-8).map(x => '<div class="t2-simr' + (x.p >= pass ? ' ok' : '') + '"><b class="num">' + f(x.p) + '</b><span>' + new Date(x.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + '</span></div>').join('') + '</div></section>' : '');
+  /* ---------------------------------------------------------------- simulazioni: test e scritto separati, e si sceglie quale fare */
+  const TAB = CH ? 'sims' : AN ? 'exam' : 'esame'; let LST = null, LSV = {};
+  const KN = { real: 'uscite', pq: 'Poliquiz', new: 'nuove' };
+  const storia = (L, max, pass, f, t) => (L.length ? '<h3 class="simh-u">' + t + '</h3><div class="t2-sims">' + L.slice(-8).map(x => '<div class="t2-simr' + (x.p >= pass ? ' ok' : '') + '"><b class="num">' + f(x.p) + '</b><span>' + new Date(x.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + (x.kd ? '<br>' + KN[x.kd] : '') + '</span></div>').join('') + '</div>' : '');
   const regole = L => '<ul class="simr">' + L.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+  const chips = (L, on, at) => '<div class="filters simk" role="group" aria-label="' + (at === 'k' ? 'Che domande vuoi' : 'Filtro') + '">' + L.map(([v, t]) => '<button class="chip" data-' + at + '="' + v + '" aria-pressed="' + (v === on) + '">' + t + '</button>').join('') + '</div>';
+  const kindNow = () => { const L = T2.kinds(CH ? it_() : 0); return L.some(x => x[0] === store.simk) ? store.simk : ''; };
+  function kindTxt(k) {
+    if (AN) return { '': 'Una domanda per ogni posizione del test: alcune uscite davvero, altre nuove dello stesso tipo.', real: 'Solo le ' + T2.REAL.filter(q => q.it <= 15).length + ' domande uscite davvero, una per ogni posizione. Prima quelle che non hai ancora visto.', new: 'Solo domande nuove, costruite sui tipi del test: ogni volta cambiano.' }[k];
+    const n = T2.REAL.filter(q => q.it === it_()).length;
+    return { '': it_() === 2 ? 'Circa metà dal Poliquiz, le altre uscite all’esame o nuove dello stesso tipo.' : 'Domande uscite davvero mescolate a domande nuove dello stesso tipo.', real: 'Solo le ' + n + ' domande uscite alle prove vere. Prima quelle che non hai ancora visto.', pq: 'Solo domande del Poliquiz, più spesso quelle che tornano di più.', new: 'Solo domande nuove, costruite sui tipi d’esame: ogni volta cambiano.' }[k];
+  }
+  const on = (q, f) => { const b = main.querySelector(q); if (b) b.onclick = f; }, all = (q, f) => main.querySelectorAll(q).forEach(b => b.onclick = () => f(b));
   function simHome() {
+    if (view.list) { LST = view.list; return ({ scritto: listaScritto, num: listaNum, esami: listaEsami }[view.list] || listaScritto)(); }
+    LST = null;
     const run = T2 ? T2.running : store.run && store.run.end > Date.now() ? store.run : null, min = run ? Math.max(1, Math.ceil((run.end - Date.now()) / 60000)) : 0;
-    let h = '<div class="narrow simh"><div class="sechead"><h1>Simulazione d’esame</h1></div>';
-    if (CH && store.run) { if (store.run.end < Date.now()) { delete store.run; save(); } else h += '<div class="resume"><p><b>Hai una vecchia simulazione in corso</b></p><button class="btn primary" id="sim-old">Riprendi</button></div>'; }
-    if (run) h += '<div class="resume"><p><b>Hai una simulazione in corso</b> · ' + min + (min === 1 ? ' minuto rimasto' : ' minuti rimasti') + '</p><button class="btn primary" id="sim-re">Riprendi</button></div>';
-    if (CH) h += '<section class="scard"><h2 class="sh">Chimica, ' + it_() + '° itinere</h2>' + regole(['15 domande a risposta multipla, 25 minuti', '+0,6 per ogni giusta, −0,12 per ogni sbagliata, 0 in bianco', 'Si passa con 6 su 9', it_() === 2 ? 'Metà dal Poliquiz, le altre uscite all’esame o nuove dello stesso tipo' : 'Domande uscite davvero e domande nuove dello stesso tipo, sempre diverse']) + START + 'Inizia</button></section>' + storia(T2.st().sims.filter(x => !x.it || x.it === it_()), 9, 6, T2.fmtScore);
-    else if (AN) {
-      const done = EX.filter(t => { const e = exScore(t); return e && e.n === e.all; }).map(t => ({ t: (store.ex[t.id] || {}).at || Date.now(), p: exScore(t).tot }));
-      h += '<section class="scard"><h2 class="sh">Analisi 1</h2>' + regole(['<b>Prima il test:</b> 15 domande a risposta multipla in 45 minuti, una per ogni posizione del test vero', '<b>Poi lo scritto:</b> 2 esercizi, 15 punti, si passa con 8; studio di funzione e teoria, con la soluzione da confrontare', 'Domande e tracce uscite davvero, e altre dello stesso tipo']) + START + 'Inizia dal test</button><button class="btn big" id="sim-sc">Solo lo scritto</button></section>' + storia(T2.st().sims, 15, 9, T2.fmtScore).replace('Le tue ultime', 'I tuoi ultimi test') + storia(done, 15, 8, T2.fmtScore).replace('Le tue ultime', 'I tuoi ultimi scritti');
-    } else {
+    let h = '<div class="narrow simh"><div class="sechead"><h1>Simulazioni</h1><p>' + (AN ? 'Il test e lo scritto sono due prove diverse: scegli quale fare.' : 'Scegli quale fare.') + '</p></div>';
+    if (CH && store.run) { if (store.run.end < Date.now()) { delete store.run; save(); } else h += '<div class="resume"><p><b>' + simName(store.run.n, runLv()) + ' in corso</b></p><button class="btn primary" id="sim-old">Riprendi</button></div>'; }
+    if (run) h += '<div class="resume"><p><b>' + (T2 ? 'Hai un test in corso' + (CH ? ', ' + T2.st().run.it + '° itinere' : '') : 'Hai un esame in corso') + '</b> · ' + min + (min === 1 ? ' minuto rimasto' : ' minuti rimasti') + '</p><button class="btn primary" id="sim-re">Riprendi</button></div>';
+    if (T2) {
+      const k = kindNow();
+      h += '<section class="scard"><h2 class="sh">' + (CH ? 'Test, ' + it_() + '° itinere' : 'Test') + '</h2>' + regole(CH ? ['15 domande a risposta multipla, 25 minuti', '+0,6 per ogni giusta, −0,12 per ogni sbagliata, 0 in bianco', 'Si passa con 6 su 9'] : ['15 domande a risposta multipla, 45 minuti', '1 punto per ogni risposta giusta']) +
+        '<h3 class="simh-u">Che domande vuoi?</h3>' + chips(T2.kinds(CH ? it_() : 0), k, 'k') + '<p class="muted small simk-t">' + kindTxt(k) + '</p><button class="btn primary big" id="sim-go">Inizia il test</button>' + storia(T2.st().sims.filter(x => !CH || !x.it || x.it === it_()), CH ? 9 : 15, CH ? 6 : 9, T2.fmtScore, 'I tuoi ultimi test') + '</section>';
+    }
+    if (CH) h += '<section class="scard"><h2 class="sh">Test già pronti</h2><p class="muted">' + (it_() === 1 ? 'I 20 test del PDF, le autovalutazioni del prof e altre simulazioni numerate' : 'Il test con le domande delle prove vere e altre simulazioni numerate') + ': le domande non cambiano, quindi puoi rifarli e vedere se migliori.</p><button class="btn big" data-l="num">Scegli il test</button></section>';
+    if (AN) {
+      const nr = EX.filter(t => t.k === 'real').length, done = EX.filter(t => { const e = exScore(t); return e && e.n === e.all; }).map(t => ({ t: (store.ex[t.id] || {}).at || Date.now(), p: exScore(t).tot }));
+      h += '<section class="scard"><h2 class="sh">Esame scritto</h2>' + regole(['2 esercizi, 15 punti, si passa con 8', 'Studio di funzione e teoria, da svolgere su carta', 'Ti correggi da solo con la soluzione passo per passo']) + '<button class="btn primary big" data-l="scritto">Scegli la traccia</button><button class="btn big" id="sim-sc">Una a caso</button><p class="muted small simk-t">' + nr + ' tracce uscite davvero e ' + (EX.length - nr) + ' simili.</p>' + storia(done, 15, 8, T2.fmtScore, 'I tuoi ultimi scritti') + '</section>';
+    }
+    if (INF) {
       const L = Object.values(store.sims || {}).filter(x => x && x.last != null).map(x => ({ t: x.at || Date.now(), p: x.last }));
-      h += '<section class="scard"><h2 class="sh">Informatica</h2>' + regole(['90 minuti, senza materiale, come su CrownLabs', '4 domande di teoria e i programmi in Python da scrivere ed eseguire', 'La teoria si corregge da sola, il programma viene provato sui file della traccia']) + START + 'Inizia</button></section>' + storia(L, 30, 18, x => fmtGrade(x)) +
+      h += '<section class="scard"><h2 class="sh">Esame completo</h2>' + regole(['90 minuti, senza materiale, come su CrownLabs', '4 domande di teoria e i programmi in Python da scrivere ed eseguire', 'La teoria si corregge da sola, il programma viene provato sui file della traccia']) + '<button class="btn primary big" data-l="esami">Scegli l’esame</button><button class="btn big" id="sim-go">Scegli tu per me</button>' + storia(L, 30, 18, x => fmtGrade(x), 'I tuoi ultimi esami') + '</section>' +
+        '<section class="scard"><h2 class="sh">Solo programmazione</h2><p class="muted">Una traccia d’esame alla volta, senza timer, con la verifica del programma.</p><button class="btn big" id="sim-tr">Scegli la traccia</button></section>' +
         '<section class="scard"><h2 class="sh">Prima dell’esame</h2><p class="muted">Entra almeno una volta in CrownLabs con le credenziali del Politecnico: all’esame lavorerai lì.</p><div class="row"><a class="btn" href="' + CROWN_URL + '" target="_blank" rel="noopener">Apri CrownLabs</a><button class="btn" id="freelab">Laboratorio libero</button><button class="btn" id="strat">Strategia per i 90 minuti</button></div></section>';
     }
     main.innerHTML = h + '</div>';
-    const on = (q, f) => { const b = main.querySelector(q); if (b) b.onclick = f; };
     on('#sim-go', () => simStart()); on('#sim-re', () => go(T2 ? { v: 't270', s: 'sim', i: 0 } : { v: 'run' })); on('#sim-sc', () => nextTrace()); on('#sim-old', () => go({ v: 'run' }));
+    all('[data-l]', b => go({ v: 'home', tab: TAB, list: b.dataset.l }));
+    all('[data-k]', b => { store.simk = b.dataset.k; save(); main.querySelectorAll('.simk [data-k]').forEach(x => x.setAttribute('aria-pressed', x === b)); main.querySelector('.simk-t').textContent = kindTxt(store.simk); });
+    on('#sim-tr', () => go({ v: 'home', tab: 'tracce', fam: 0 }));
     on('#freelab', () => go({ v: 'lab', id: 'free', from: 'esame' })); on('#strat', () => go({ v: 'guide', id: 'strategia', from: 'esame', back: { v: 'home', tab: 'esame' } }));
+  }
+  const testa = (t, p) => '<div class="simh"><button class="btn ghost" id="l-bk">← Simulazioni</button><div class="sechead"><h1>' + t + '</h1><p>' + p + '</p></div>';
+  const relist = x => { const y = window.scrollY; go(Object.assign({ v: 'home', tab: TAB, list: view.list, g: view.g, f: view.f }, x)); window.scrollTo(0, Math.min(y, 160)); };
+  const fine = () => { on('#l-bk', () => go({ v: 'home', tab: TAB, list: '' })); all('[data-f]', b => relist({ f: b.dataset.f })); all('[data-g]', b => relist({ g: b.dataset.g })); };
+  /* Analisi: tutte le tracce dello scritto */
+  function listaScritto() {
+    const g = view.g || 'real', f = view.f || 'tutte', nr = EX.filter(t => t.k === 'real').length;
+    let h = testa('Tracce dello scritto', '2 esercizi, 15 punti, si passa con 8.') + chips([['real', 'Uscite all’esame (' + nr + ')'], ['sim', 'Simili (' + (EX.length - nr) + ')']], g, 'g') + chips([['tutte', 'Tutte'], ['fare', 'Da fare'], ['fatte', 'Fatte']], f, 'f') + '<div class="exlist">', n = 0;
+    EX.forEach((t, i) => {
+      if ((t.k === 'real') !== (g === 'real')) return; const sc = exScore(t), full = sc && sc.n === sc.all; if (f === 'fare' && full) return; if (f === 'fatte' && !full) return; n++;
+      h += '<button class="exitem ex2 ' + (sc ? (!full ? 'run' : sc.tot >= 8 ? 'pass' : 'fail') : '') + '" data-i="' + i + '"><span class="ext"><b>' + esc(t.title) + '</b><span>' + esc(t.sub || '') + '</span></span><span class="exs">' + (sc && sc.n ? T2.fmtScore(sc.tot) + '/15' + (full ? '' : '<small>a metà</small>') : 'da fare') + '</span></button>';
+    });
+    main.innerHTML = h + (n ? '' : '<p class="muted">Nessuna traccia qui.</p>') + '</div></div>'; fine(); all('.exitem', b => go({ v: 'trace', i: +b.dataset.i }));
+  }
+  /* Chimica: i test numerati, divisi per provenienza */
+  function gruppi() {
+    const seq = (lv, a, b) => Array.from({ length: b - a + 1 }, (_, i) => [lv, a + i]), A = ADV ? ADV.sims.map((s, i) => [s.kind, i + 1]) : [], adv = q => A.filter(x => q(x[0])).map(x => ['adv', x[1]]);
+    return (it_() === 1 ? [['pdf', 'Test del PDF', 'Le 15 domande dei 20 test del PDF del corso.', seq('base', 1, 20)], ['prof', 'Autovalutazioni del prof', 'Le prime due sono le prove di autovalutazione del prof. Le altre sono sullo stesso modello.', adv(k => k === 'prof')], ['mix', 'Miste', 'Una domanda per argomento, dagli esercizi del corso.', seq('base', 21, DB.sims.length)], ['adv', 'Difficili', 'Come le miste, ma con le domande più difficili.', adv(k => k !== 'prof')]]
+      : [['vere', 'Dalle prove vere', 'Un solo test, con le domande delle prove vere del 2° itinere e alcuni quiz delle slide. Per averne altre, sempre diverse, usa «Solo uscite all’esame» nella pagina prima.', seq('base', 1, 1)], ['mix', 'Miste', 'Una domanda per argomento, dagli esercizi del corso.', seq('base', 2, DB.sims.length)], ['adv', 'Difficili', 'Come le miste, ma con le domande più difficili.', adv(() => true)]]).filter(x => x[3].length);
+  }
+  if (CH) {
+    const nomi = { pdf: 'Test del PDF', prof: 'Autovalutazione del prof', mix: 'Test misto', adv: 'Test difficile', vere: 'Test dalle prove vere' }, s0n = simName;
+    simName = function (n, lv) { lv = lv || LV(); for (const g of gruppi()) { const j = g[3].findIndex(x => x[0] === lv && x[1] === n); if (j >= 0) return nomi[g[0]] + (g[3].length > 1 ? ' ' + (j + 1) : ''); } return s0n(n, lv); };
+    const rr = renderRun; renderRun = function () { rr.apply(this, arguments); if (view.v === 'run' && store.run) $('#run-title').textContent = simName(store.run.n, runLv()); };
+    const ri = renderIntro; renderIntro = function () { ri.apply(this, arguments); $('#back').textContent = '← Test già pronti'; const b = main.querySelector('h1 .lvlbadge'); if (b) b.remove(); };
+  }
+  function listaNum() {
+    const G4 = gruppi(), g = G4.find(x => x[0] === view.g) || G4[0], f = view.f || 'tutte', pt = s => (s.bestPts != null ? s.bestPts : s.best * .6);
+    let h = testa('Test già pronti', '15 domande, 25 minuti, si passa con 6 su 9.') + chips(G4.map(x => [x[0], x[1] + ' (' + x[3].length + ')']), g[0], 'g') + '<p class="muted small simk-t">' + g[2] + '</p>' + (g[3].length > 1 ? chips([['tutte', 'Tutti'], ['fare', 'Da fare'], ['fatte', 'Fatti']], f, 'f') : '') + '<div class="simgrid">', n = 0;
+    g[3].forEach(([lv, i], j) => { const s = store.sims[skey(i, lv)], run = store.run && store.run.n === i && runLv() === lv; if (g[3].length > 1 && ((f === 'fare' && s) || (f === 'fatte' && !s))) return; n++; h += '<button class="simt ' + (run ? 'run' : s ? (pt(s) >= 6 ? 'pass' : 'fail') : '') + '" data-n="' + i + '" data-lv="' + lv + '" aria-label="' + g[1] + ', numero ' + (j + 1) + '"><b>' + (j + 1) + '</b><span>' + (run ? 'in corso' : s ? T2.fmtScore(pt(s)) + '/9' : 'da fare') + '</span></button>'; });
+    main.innerHTML = h + '</div>' + (n ? '' : '<p class="muted">Nessun test qui.</p>') + '</div>'; fine();
+    all('.simt', b => { const n = +b.dataset.n, lv = b.dataset.lv; if (store.run && store.run.n === n && runLv() === lv) go({ v: 'run' }); else go({ v: 'intro', n, lvl: lv }); });
+  }
+  /* Informatica: gli esami completi */
+  function listaEsami() {
+    const f = view.f || 'tutte'; let h = testa('Esami completi', '90 minuti: 4 domande di teoria e i programmi. I primi due sono le simulazioni ufficiali del corso.') + chips([['tutte', 'Tutti'], ['fare', 'Da fare'], ['fatte', 'Fatti']], f, 'f') + '<div class="simlist">', k = 0;
+    DB.sims.forEach((s, j) => { const n = j + 1, rec = store.sims[n], run = store.run && store.run.n === n; if ((f === 'fare' && rec) || (f === 'fatte' && !rec)) return; k++; h += '<button class="simrow' + (run ? ' run' : rec ? ((rec.best || 0) >= 18 ? ' pass' : ' fail') : '') + '" data-n="' + n + '"><span class="sn">' + n + '</span><span><b>' + R(s.name) + '</b><small>' + (s.real ? 'Ufficiale · ' : '') + s.progs.length + (s.progs.length === 1 ? ' programma' : ' programmi') + ' + teoria</small></span><span class="sg">' + (run ? '<small>in corso</small>' : rec ? fmtGrade(rec.best) + '<small>/30</small>' : '<small>da fare</small>') + '</span></button>'; });
+    main.innerHTML = h + (k ? '' : '<p class="muted">Nessun esame qui.</p>') + '</div></div>'; fine(); all('.simrow', b => { const n = +b.dataset.n; if (store.run && store.run.n === n) go({ v: 'run' }); else go({ v: 'intro', n }); });
   }
   async function simStart() {
     const run = T2 ? T2.running : store.run;
     if (run) { const ok = await dialog('Ne hai già una in corso', 'Se ne inizi una nuova, quella non consegnata va persa.', [{ label: 'Annulla', value: false }, { label: 'Inizia la nuova', value: true, primary: true }]); if (!ok) return; }
-    if (T2) { T2.startSim(CH ? it_() : 0); return; }
+    if (T2) { T2.startSim(CH ? it_() : 0, null, 0, kindNow()); return; }
     const N = DB.sims.length, al = Array.from({ length: N }, (_, j) => j + 1), free = al.filter(n => !store.sims[n]), veri = free.filter(n => DB.sims[n - 1].real);
     const n = veri.length ? veri[0] : free.length ? rand(free) : al.sort((a, b) => (store.sims[a].best || 0) - (store.sims[b].best || 0))[0];
     store.run = { n, start: Date.now(), end: Date.now() + SIM_MIN * 60000, ans: [null, null, null, null], code: {}, sec: 'teoria' }; save(); go({ v: 'run' });
@@ -6308,7 +6369,10 @@ const FLOW = (() => {
     go({ v: 'trace', i: rand(veri.length && (Math.random() < .7 || veri.length === altri.length) ? veri : altri.length ? altri : pool) });
   }
   if (CH) homeSims = simHome; else if (AN) homeExam = simHome; else homeEsame = simHome;
-  if (AN) { const rt = renderTrace; renderTrace = function () { rt(); const b = $('#back'); b.textContent = '← Simulazione'; ['#tprev', '#tnext'].forEach(q => { const y = $(q); if (y) y.hidden = true; }); const n = $('#tnext2'); n.disabled = false; n.textContent = 'Un’altra traccia →'; n.onclick = nextTrace; const e = store.ex[EX[view.i].id], sc = exScore(EX[view.i]); if (e && sc && sc.n === sc.all && !e.at) { e.at = Date.now(); save(); } }; }
+  if (AN) { const rt = renderTrace; renderTrace = function () {
+    rt(); const L = LST === 'scritto', b = $('#back'); b.textContent = L ? '← Tracce dello scritto' : '← Simulazioni'; ['#tprev', '#tnext'].forEach(q => { const y = $(q); if (y) y.hidden = true; });
+    const n = $('#tnext2'), k = EX[view.i].k, nx = L ? EX.findIndex((t, i) => i > view.i && (t.k === 'real') === (k === 'real')) : 0; n.disabled = nx < 0; n.textContent = L ? 'Traccia successiva →' : 'Un’altra a caso →'; n.onclick = () => (L ? go({ v: 'trace', i: nx }) : nextTrace());
+    const e = store.ex[EX[view.i].id], sc = exScore(EX[view.i]); if (e && sc && sc.n === sc.all && !e.at) { e.at = Date.now(); save(); } }; }
   /* domanda di riserva per la simulazione di chimica, dagli argomenti senza domande vere */
   function bankQ(k) { const L = ADV && ADV.T[k] ? ADV.T[k].items : null; if (!L) return null; const i = Math.floor(Math.random() * L.length), x = L[i]; if (!x.o || x.o.length !== 5) return null; const M = x.g != null && ADV.M ? ADV.M[x.g] : null; return { id: 'b' + it_() + '.' + k + '.' + i, it: it_(), k, src: 'bank', q: x.t, o: x.o, c: x.c, e: (M ? M[0] + '<br>' : '') + (Array.isArray(x.m) ? x.m.join('<br>') : x.m) }; }
   function redo(qs) { const q = qs.shift(); if (!q) { go({ v: 'home', tab: AN ? 'exam' : 'sims' }); return; } const k = q.k, x = q.src === 'bank' ? null : T2.twinOf(q); qs.forEach(z => { if (z.g && T2.GEN().G[z.g]) ses(T2.GEN().G[z.g].k).back.push({ i: -1, ty: z.g, at: 0 }); }); if (x && U(x.k)) go(blank(x.k, push(x.k, fromQ(x, 'g')), [])); else openTopic(k); }
@@ -6343,8 +6407,11 @@ const FLOW = (() => {
     }
     if (INF && v && v.v === 'home' && v.tab === 'tracce' && !v.fam && FLOW.fam) v = Object.assign({}, v, { fam: FLOW.fam }); if (v && v.v === 'home' && v.fam != null) FLOW.fam = v.fam;
     if (v && v.v === 'topic') FLOW.from = true; else if (v && v.v === 'home') FLOW.from = false;
+    /* da una prova si torna all'elenco da cui è stata scelta */
+    if (v && v.v === 'home' && v.tab === TAB && v.list === undefined && LST && /^(trace|intro|result)$/.test(view.v)) v = Object.assign({}, v, LSV); else if (v && v.v === 'home' && v.tab === TAB && v.list) LSV = { list: v.list, g: v.g, f: v.f };
     return go1.call(this, v);
   };
+  { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML && view.v === 'home' && view.tab === TAB && view.list) { go({ v: 'home', tab: TAB, list: '' }); return true; } return b0 ? b0.apply(this, arguments) : false; }; }
   return { U, pickNext, nextPoli, polStat, simHome, simStart, nextTrace, redo, bankQ, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => (x.S === 'a' && x.I === i) || (x.Q && x.Q.ai === i && x.S === 'r')), clear: () => { for (const k in cache) delete cache[k]; } };
 })();
 
@@ -6430,11 +6497,11 @@ const FLOW = (() => {
     });
     return;
   }
-  /* #sim apre la pagina della simulazione, #sim=1 la fa partire; i vecchi #solo, #auto e #t270 portano lì */
-  if ((m = /^#(?:sim|solo|auto|t270)(=1)?$/.exec(h))) {
+  /* #sim apre la pagina delle simulazioni, #sim=scritto le tracce dello scritto, #sim=1 fa partire; i vecchi #solo, #auto e #t270 portano lì */
+  if ((m = /^#(?:sim|solo|auto|t270)(?:=(1|scritto))?$/.exec(h))) {
     clear();
-    var begin = !!m[1], tb = { chimica: 'sims', analisi: 'exam', informatica: 'esame' }[ID];
-    var opens = function () { eval('go')({ v: 'home', tab: tb }); if (begin) { var F = eval('FLOW'); if (!document.getElementById('sim-re')) F.simStart(); } };
+    var begin = m[1] === '1', lista = m[1] === 'scritto' && ID === 'analisi' ? 'scritto' : '', tb = { chimica: 'sims', analisi: 'exam', informatica: 'esame' }[ID];
+    var opens = function () { eval('go')({ v: 'home', tab: tb, list: lista }); if (begin) { var F = eval('FLOW'); if (!document.getElementById('sim-re')) F.simStart(); } };
     if (ID === 'chimica') when(function () { return has('selectIt') && has('FLOW') && document.querySelector('.itcard'); }, function () {
       var want = 0; try { want = (JSON.parse(localStorage.getItem('byble-coach') || '{}').plan || {}).it || 0; } catch (e) {}
       want = want || +(localStorage.getItem('chimica-itinere') || 0) || 1;
