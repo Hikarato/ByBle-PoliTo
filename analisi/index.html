@@ -6729,6 +6729,15 @@ const VF = (() => {
     s += '<circle cx="230" cy="46" r="30" class="bx"/>' + T(230, 51, p.E || 'V', 'b', 'middle', 13);
     return svg(W, H, s, 'pila');
   };
+  F.elet = p => { /* elettrolisi: una vasca sola e un generatore */
+    const W = 460, H = 318; let s = '<path class="liq q1" d="M90 186h280v96q0 12-12 12h-256q-12 0-12-12Z"/><path class="gl" d="M90 146v136q0 12 12 12h256q12 0 12-12V146"/>' + B(136, 112, 24, 140, 'el', 3) + B(300, 112, 24, 140, 'el', 3);
+    s += '<path class="ax" d="M196 40H148V112M264 40H312V112"/>' + B(196, 18, 68, 44, 'bx', 8) + T(230, 36, 'generatore', 'mu', 'middle', 11) + T(208, 55, '−', 'b', 'middle', 16) + T(252, 55, '+', 'b', 'middle', 16);
+    s += arrow(134, 56, 134, 98, 'k1') + T(124, 82, 'e^-', 'c1 b', 'end') + arrow(326, 98, 326, 56, 'k2') + T(338, 82, 'e^-', 'c2 b', 'start');
+    s += T(122, 128, 'catodo (−)', 'b', 'end', 13) + T(338, 128, 'anodo (+)', 'b', 'start', 13);
+    s += C(218, 214, 15, 'fo') + T(218, 219, p.c || '+', 'b', 'middle', 15) + arrow(200, 214, 168, 214, 'k1') + C(244, 258, 15, 'fo') + T(244, 263, p.a || '−', 'b', 'middle', 15) + arrow(262, 258, 294, 258, 'k2');
+    s += T(148, 313, 'riduzione', 'c1 b') + T(312, 313, 'ossidazione', 'c2 b');
+    return svg(W, H, s, 'elettrolisi: il generatore spinge elettroni nel catodo e li toglie dall’anodo');
+  };
   F.ph = p => {
     const W = 460, X = v => 18 + v / 14 * (W - 36); let s = ''; for (let i = 0; i < 14; i++) s += '<rect x="' + f1(X(i)) + '" y="50" width="' + f1(X(1) - X(0) + .4) + '" height="30" fill="hsl(' + Math.round(8 + i * 19) + ' 62% 52%)"/>';
     for (let i = 0; i <= 14; i++) s += T(X(i), 98, i, i === 7 ? 'b' : 'mu', 'middle', 13); s += T(X(2.5), 120, 'acido', 'mu') + T(X(7), 120, 'neutro', 'mu') + T(X(11.5), 120, 'basico', 'mu');
