@@ -1850,6 +1850,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .spg .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .lrn-r small { display: block; }
 .spg .tw, .spg .katex, .spg .katex-display { position: relative; }
+.sch-r .n.ok { color: var(--ok, #31b981); } .sch-r .n.bad { color: var(--bad, #ea5a56); }
 
 /* Macchine: figure isometriche fatte con Anatomy */
 .an { --anatomy-paper: var(--surface); --anatomy-weight: .7px; --anatomy-halo: #000; --anatomy-halo-opacity: .5; --an-ink: var(--ink); --an-bg: var(--surface); --an-glass: #cfe3f5; --an-ge: #b9cfe2; --an-gf: .09; }
@@ -5714,7 +5715,7 @@ const BIBDATA = {"t": "La Bibbia di Informatica", "sets": [{"it": 0, "files": [{
 (function () {
   const D = BIBDATA, DL = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>';
   function place() {
-    const main = document.getElementById('main'), lrn = main && main.querySelector('.narrow.lrn > h1 + p'), h = lrn || (main && main.querySelector('.homegrid .route-h')); if (!h || main.querySelector('.bib-one')) return;
+    const main = document.getElementById('main'), lrn = main && main.querySelector('.narrow.lrn > h1 + p'), h = lrn || (main && main.querySelector('.homegrid .route-h')); if (!h || main.querySelector('.bib-one') || main.querySelector('.sch-r')) return;
     let it = 0; try { it = (0, eval)('IT') || 0; } catch (e) {}
     const s = D.sets.find(x => x.it === it) || D.sets[0], f = s && (s.files.find(x => x.k === 'completa') || s.files[0]); if (!f) return;
     h.insertAdjacentHTML(lrn ? 'afterend' : 'beforebegin', '<a class="btn bib-one" href="' + f.href + '" download="' + f.name + '">' + DL + '<span><b>Scarica la Bibbia completa</b><small>' + D.t.replace('La Bibbia di ', '') + (it ? ', ' + it + '° itinere' : '') + ' · PDF, ' + f.pages + ' pagine, ' + String(f.mb).replace('.', ',') + ' MB</small></span></a>');
@@ -6394,6 +6395,94 @@ const ANAT = (() => {
   ['pila', 'nernst', 'elettrolisi', 'faraday', 'gas', 'piston', 'qk', 'ice', 'i', 'mole', 'log', 'dg', 'mezza', 'ea', 'ph', 'buffer'].forEach(q => M[q].sub = 'chimica');
 })();
 
+/* ===== Macchine delle equazioni differenziali: bussole (campo di direzioni), serbatoio di Torricelli, altalena in risonanza ===== */
+(() => {
+  const { M, world, pz, man, dito, f, cl, mix } = ANAT, n2 = (x, d) => f(x, d == null ? 2 : d);
+
+  /* ---------------------------------------------------------------- campo di direzioni: una bacheca di bussole */
+  const BW = world(400, 330, [[-108, -14, -10], [108, -14, -10], [-108, 30, -10], [108, 30, -10], [0, 0, 138]], { pad: 5, azimuth: 87, elevation: 12 });
+  const L3 = 3, X = x => x / L3 * 92, Z = y => 72 + y / L3 * 56, YF = 5;
+  const EQ = [
+    { n: 'y′ = y', f: (x, y) => y, m: [0] },
+    { n: 'y′ = y²', f: (x, y) => y * y, m: [0], vita: (x, y) => (y > 0 ? [-Infinity, x + 1 / y] : [x + 1 / y, Infinity]) },
+    { n: 'y′ = x y²', f: (x, y) => x * y * y, m: [0], vita: (x, y) => { const C = x * x + 2 / y; if (C <= 0) return C === 0 ? (x < 0 ? [-Infinity, 0] : [0, Infinity]) : [-Infinity, Infinity]; const q = Math.sqrt(C); return x < -q ? [-Infinity, -q] : x > q ? [q, Infinity] : [-q, q]; } },
+    { n: 'y′ = y(1 − y)', f: (x, y) => y * (1 - y), m: [0, 1], vita: (x, y) => (y > 1 ? [x - Math.log(y / (y - 1)), Infinity] : y < 0 ? [-Infinity, x + Math.log((y - 1) / y)] : [-Infinity, Infinity]) },
+    { n: 'y′ = −x / y', f: (x, y) => -x / y, m: [], ferma: 1, vita: (x, y) => { const q = Math.hypot(x, y); return [-q, q]; } }
+  ];
+  const muro = (E, y) => E.m.some(v => Math.abs(v - y) < .03), vita = (E, s) => (muro(E, s.y) || !E.vita ? [-Infinity, Infinity] : E.vita(s.x, s.y));
+  /* la soluzione, seguendo le bussole nei due versi (Runge-Kutta) finché resta sulla bacheca */
+  function curva(E, x0, y0) {
+    if (muro(E, y0)) return [[-L3, Math.round(y0)], [L3, Math.round(y0)]];
+    const lato = d => { const P = []; let x = x0, y = y0; for (let i = 0; i < 900; i++) { const g = Math.abs(E.f(x, y)), h = d * .02 / Math.max(1, g * .8), k1 = E.f(x, y), k2 = E.f(x + h / 2, y + h / 2 * k1), k3 = E.f(x + h / 2, y + h / 2 * k2), k4 = E.f(x + h, y + h * k3), yn = y + h * (k1 + 2 * k2 + 2 * k3 + k4) / 6; if (!isFinite(yn) || (E.ferma && yn * y0 <= .02)) break; x += h; y = yn; if (Math.abs(x) > L3 || Math.abs(y) > L3) { P.push([cl(x, -L3, L3), cl(y, -L3, L3)]); break; } if (i % 3 === 0) P.push([x, y]); } return P; };
+    return lato(-1).reverse().concat([[x0, y0]], lato(1));
+  }
+  const num = v => (Math.abs(v) === Infinity ? (v < 0 ? '−∞' : '+∞') : n2(v));
+  M.campo = {
+    sub: 'analisi', t: 'Il campo di direzioni', alt: 'Bacheca di legno piena di piccole bussole: ognuna segna la pendenza della soluzione in quel punto', vb: [400, 330],
+    ctl: [{ k: 'q', t: 'Equazione', opts: EQ.map(e => e.n), v: 0 }, { k: 'x', t: 'Punto di partenza: x₀', a: -2.6, b: 2.6, st: .1, v: 0, f: v => n2(v, 1) }, { k: 'y', t: 'Punto di partenza: y₀ (trascina la biglia)', a: -2.6, b: 2.6, st: .1, v: .5, f: v => n2(v, 1) }],
+    su(s) { if (EQ[s.q].ferma && Math.abs(s.y) < .3) s.y = s.y < 0 ? -.3 : .3; },
+    draw(s) { const w = BW, E = EQ[s.q], L = [w.banco(-104, -14, 208, 42, { riga: false })];
+      L.push(pz('bac', w.box(-103, -8, 206, 10, 8, 128, { m: 'legno', r: 2, b: 1 }) + w.box(-98, 2, 196, 2, 13, 118, { m: 'carta', r: 1, b: .3 }) + w.box(-70, -10, 14, 16, 0, 9, { m: 'scocca' }) + w.box(56, -10, 14, 16, 0, 9, { m: 'scocca' })));
+      const ax = w.path([[-90, YF, Z(0)], [96, YF, Z(0)]], 'stroke="#64748b" stroke-width="1.3" fill="none"') + w.path([[0, YF, 21], [0, YF, 129]], 'stroke="#64748b" stroke-width="1.3" fill="none"');
+      L.push([-2, -1, 0, 1, 2].map(v => w.front(X(v) - 5, YF, 20.6, '<text x="5" y="5.6" text-anchor="middle" style="font-size:6.2px;fill:#475569">' + f(v, 0) + '</text>', 'x') + (v ? w.front(-97.5, YF, Z(v) + 3, '<text x="7" y="5" text-anchor="end" style="font-size:5.6px;fill:#475569">' + f(v, 0) + '</text>', 'x') : '')).join(''));
+      let a = '', b = '', c = ''; for (let i = 0; i < 13; i++) for (let j = 0; j < 9; j++) { const x = -2.64 + i * .455, y = -2.4 + j * .62, g = E.f(x, y); if (!isFinite(g)) continue; const dx = 92 / L3, dz = 56 / L3 * g, q = Math.hypot(dx, dz), u = 4.3 * dx / q, v = 4.3 * dz / q; c += w.path(Array.from({ length: 18 }, (_, n) => [X(x) + 5.5 * Math.cos(n * Math.PI / 9), YF - .4, Z(y) + 5.5 * Math.sin(n * Math.PI / 9)]), 'fill="#fffdf6" stroke="#b08d3f" stroke-width="1.3"', true); a += w.path([[X(x) - u, YF, Z(y) - v], [X(x), YF, Z(y)]], 'stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round" fill="none"'); b += w.path([[X(x), YF, Z(y)], [X(x) + u, YF, Z(y) + v]], 'stroke="#e2453c" stroke-width="2.6" stroke-linecap="round" fill="none"') + w.path([[X(x), YF, Z(y)], [X(x) + .01, YF, Z(y)]], 'stroke="#334155" stroke-width="2.4" stroke-linecap="round" fill="none"'); }
+      L.push(pz('bus', c + ax + a + b)); L.push(pz('mur', E.m.map(v => w.tube([[-95, YF + 1, Z(v)], [95, YF + 1, Z(v)]], .9, '#31b981')).join('')));
+      const P = curva(E, s.x, s.y); L.push(pz('sol', w.tube(P.map(p => [X(p[0]), YF + 2, Z(p[1])]), 1.25, '#f59e0b')));
+      const V = vita(E, s); L.push(pz('fin', V.map(v => (Math.abs(v) < L3 ? w.path([[X(v), YF + 1, 15], [X(v), YF + 1, 129]], 'stroke="#a855f7" stroke-width="1.8" stroke-dasharray="5 4" fill="none"') : '')).join('')));
+      L.push(man('y', w, [0, YF, Z(-2.6)], [0, YF, Z(2.6)], pz('big', w.ball([X(s.x), YF + 5, Z(s.y)], 4.6, 'a')) + dito(w, [X(s.x), YF + 5, Z(s.y)], 11))); return L; },
+    led: s => { const V = vita(EQ[s.q], s); return 'Vive su (<b>' + num(V[0]) + '</b>; <b>' + num(V[1]) + '</b>)'; },
+    say(s) { const E = EQ[s.q], g = E.f(s.x, s.y), V = vita(E, s), fin = V.filter(v => isFinite(v)).length; return 'In (' + n2(s.x, 1) + '; ' + n2(s.y, 1) + ') la bussola segna pendenza <b>' + n2(g) + '</b>.<br>' + (muro(E, s.y) ? 'Sei su un <b>muro</b>: la soluzione è costante, e nessun’altra la può attraversare.' : E.ferma ? '<b>Break down</b>: la curva arriva ad altezza zero, dove 1/y non esiste, e si ferma lì.' : fin ? '<b>Blow up</b>: alla linea viola la soluzione scappa all’infinito. Prima di lì vive, oltre no.' : 'Questa soluzione vive per ogni x: <b>esistenza globale</b>.'); },
+    pezzi: { bus: ['Bussole', 'In ogni punto la parte rossa segna la pendenza che dice l’equazione. Non serve aver risolto niente.'], sol: ['Filo giallo', 'La soluzione: parte dalla biglia e segue le bussole nei due versi.'], big: ['Biglia', 'Il dato iniziale. Trascinala: ogni posizione dà un’altra soluzione, e i fili non si toccano mai.'], mur: ['Muri verdi', 'Le soluzioni costanti. Per unicità nessun altro filo le attraversa.'], fin: ['Linee viola', 'I bordi dell’intervallo massimale: oltre, quella soluzione non esiste.'], bac: ['Bacheca', 'Il piano: x in orizzontale, y in verticale, da −3 a 3.'] },
+    passi: [{ h: 'Ogni bussola segna una pendenza: è quello che dice l’equazione in quel punto. Con y′ = y, più sei in alto più sale.', s: { q: 0, x: 0, y: .5 }, p: 'bus' }, { h: 'Appoggia la biglia: è il <b>dato iniziale</b>. Il filo segue le bussole, ed è la soluzione. Una sola.', s: { y: 1 }, p: 'big sol' }, { h: 'Con y′ = y(1 − y) ci sono due <b>muri</b>, a 0 e a 1. Parti in mezzo e resti in mezzo: soluzione limitata.', s: { q: 3, x: 0, y: .5 }, p: 'mur sol big' }, { h: 'Con y′ = y² la soluzione <b>esplode</b>. Parte da 1 e in x = 1 non c’è più. Alza la biglia: scoppia prima.', s: { q: 1, x: 0, y: 1 }, p: 'sol fin big' }, { h: 'Con y′ = −x/y il filo è mezza circonferenza. Quando arriva ad altezza zero <b>si ferma</b>: lì l’equazione non esiste.', s: { q: 4, x: 0, y: 2 }, p: 'sol fin' }]
+  };
+
+  /* ---------------------------------------------------------------- serbatoio di Torricelli */
+  const TW = world(400, 340, [[-100, -40, -10], [100, -40, -10], [-100, 44, -10], [100, 44, -10], [-40, 0, 150]], { pad: 5, azimuth: 72, elevation: 20 });
+  const SX = -48, SR = 30, Z0 = 44, HZ = 92, liv = s => { const q = Math.sqrt(s.h) - s.k / 2 * s.t; return q > 0 ? q * q : 0; }, TT = s => 2 * Math.sqrt(s.h) / s.k;
+  M.torricelli = {
+    sub: 'analisi', t: 'Il serbatoio di Torricelli', alt: 'Cilindro di vetro pieno d’acqua con un foro in basso: il getto cade in una vasca mentre il livello scende', vb: [400, 340], anim: true, vivo: 1, s0: { t: 0, on: 0 },
+    ctl: [{ k: 'h', t: 'Altezza iniziale H', a: 1, b: 9, st: .5, v: 9, f: v => n2(v, 1) }, { k: 'k', t: 'Foro (k)', a: .4, b: 2, st: .1, v: 1, f: v => n2(v, 1) }, { act: s => { if (s.t >= TT(s)) s.t = 0; s.on = 1; }, t: 'Apri il rubinetto' }, { act: s => { s.t = 0; s.on = 0; }, t: 'Riempi' }],
+    su(s) { s.t = 0; s.on = 0; }, avanza(s, dt) { if (s.on) { s.t += dt * .9; if (s.t > TT(s) + 1.2) { s.on = 0; } } },
+    draw(s) { const w = TW, y = liv(s), lv = y / 9 * HZ, G = w.glass(SX, 0, SR, Z0, HZ + 6, { tac: 10 }), L = [w.banco(-98, -40, 196, 82)], c = '#3b82f6';
+      L.push(pz('bas', [[-20, -20], [20, -20], [-20, 20], [20, 20]].map(([a, b]) => w.cyl(SX + a, b, 2.6, 0, Z0 - 6, { m: 'acciaio' })).join('') + w.cyl(SX, 0, SR + 5, Z0 - 6, 5, { m: 'scocca', kn: 44 })));
+      L.push(pz('acq', G.back + G.liq(lv, c, .42) + (lv > .5 ? G.surf(lv, c, .6) : '')));
+      L.push(pz('orig', w.lab([SX, SR, Z0 + s.h / 9 * HZ], '◂ H', { dx: SR * w.sc + 6, dy: 4, an: 'start', s: 1 }))); L.push(pz('acq', G.front));
+      L.push(pz('foro', w.disc([SX + SR - 1, 0, Z0 + 5], [1, 0, 0], 4.4, 7, { m: 'ottone' })));
+      const VX = 6, VW = 80, V = w.vasca(VX, -26, VW, 52, 0, 24), rac = (s.h - y) / 9 * 17; L.push(pz('vas', V.back + (rac > .2 ? V.liq(rac, c, .4) + V.surf(rac, c, .5) : '')));
+      const v = Math.sqrt(y) / 3, xs = SX + SR + 7, fall = Z0 + 5 - Math.max(1, rac), D = 12 + 52 * v; if (s.on && y > .003) { const P = Array.from({ length: 15 }, (_, i) => { const u = i / 14; return [xs + D * u, 0, Z0 + 5 - fall * u * u]; }); L.push(pz('get', w.tube(P, 1.2 + s.k * .9, c))); } else L.push('');
+      L.push(pz('vas', V.front)); L.push(pz('dis', w.box(20, -38, 62, 8, 0, 70, { m: 'gomma', r: 2 }) + w.lcd(23, -30, 66, 56, 13, 't ' + n2(Math.min(s.t, 99), 1)) + w.lcd(23, -30, 50, 56, 13, 'y ' + n2(y), { c: '#93c5fd' }) + w.lcd(23, -30, 34, 56, 9, 'T = ' + n2(TT(s), 1), { c: '#fcd34d' })));
+      return [L[0], L[9], L[1], L[2], L[4], L[3], L[5], L[6], L[7], L[8]]; },
+    led: s => (liv(s) <= 0 ? '<b>Vuoto</b> da t = ' + n2(TT(s), 1) : 'Livello: <b>' + n2(liv(s)) + '</b>'),
+    say(s) { const y = liv(s), T = TT(s); return 'y′ = −k√y = −' + n2(s.k, 1) + ' · √' + n2(y) + ' = <b>' + n2(-s.k * Math.sqrt(y)) + '</b><br>' + (y <= 0 ? 'Vuoto: da qui in poi la soluzione è y = 0. Guardandolo adesso, sapresti dire <b>quando</b> si è svuotato? No: all’indietro l’unicità cade.' : s.t > 0 ? 'Più il livello scende, più il getto si accorcia: √y diventa piccola.' : 'Si svuoterà in T = 2√H / k = <b>' + n2(T, 1) + '</b>. Apri il rubinetto.'); },
+    pezzi: { acq: ['Acqua', 'Il livello è la soluzione y(t). Scende in fretta all’inizio, piano alla fine: è una parabola.'], foro: ['Foro', 'Più è grande, più k è grande e prima si svuota.'], get: ['Getto', 'Arriva lontano quando c’è tanta acqua sopra: la velocità va come √y.'], vas: ['Vasca', 'Raccoglie l’acqua uscita.'], dis: ['Display', 'Il tempo, il livello e il tempo di svuotamento T.'], bas: ['Supporto', 'Tiene il serbatoio sollevato, così il getto può cadere.'], orig: ['H', 'Il livello di partenza: il dato iniziale.'] },
+    passi: [{ h: 'L’acqua esce tanto più in fretta quanto più ce n’è sopra: <b>y′ = −k√y</b>.', fa: s => { s.t = 0; s.on = 0; }, s: { h: 9, k: 1 }, p: 'acq foro dis' }, { h: 'Apri. Separando le variabili viene √y = √H − kt/2: una parabola che arriva a zero in <b>T = 2√H/k</b>.', fa: s => { s.t = 0; s.on = 1; }, p: 'acq get dis' }, { h: 'Prova con H quattro volte più piccola: il tempo non si divide per quattro, solo per <b>due</b>. Colpa della radice.', s: { h: 2.5 }, fa: s => { s.t = 0; s.on = 1; }, p: 'acq dis orig' }, { h: 'Vuoto resta vuoto. Ma se lo <b>trovi</b> vuoto non sai da quanto lo è: infinite storie diverse finiscono qui. √y non è C¹ in zero, e l’unicità si rompe.', p: 'acq vas' }]
+  };
+
+  /* ---------------------------------------------------------------- altalena: y″ + y = cos(bt), partendo da ferma */
+  const AL = world(400, 350, [[-112, -40, -10], [112, -40, -10], [-112, 46, -10], [112, 46, -10], [0, 0, 150]], { pad: 5, azimuth: 80, elevation: 15 });
+  const ZP = 126, LG = 84, ang = y => cl(y * .115, -1.25, 1.25);
+  const rk = (s, h) => { const F = (t, y, v) => [v, Math.cos(s.b * t) * s.sp - y], a = F(s.t, s.y, s.v), b = F(s.t + h / 2, s.y + h / 2 * a[0], s.v + h / 2 * a[1]), c = F(s.t + h / 2, s.y + h / 2 * b[0], s.v + h / 2 * b[1]), d = F(s.t + h, s.y + h * c[0], s.v + h * c[1]); s.y += h * (a[0] + 2 * b[0] + 2 * c[0] + d[0]) / 6; s.v += h * (a[1] + 2 * b[1] + 2 * c[1] + d[1]) / 6; s.t += h; };
+  const zero = s => { s.t = 0; s.y = 0; s.v = 0; s.sp = 1; s.H = [0]; s.mx = 0; s.fine = 0; };
+  M.altalena = {
+    sub: 'analisi', t: 'Altalena e risonanza', alt: 'Altalena appesa a un telaio, una mano che la spinge a ritmo e un rullo di carta che disegna la soluzione', vb: [400, 350], anim: true, vivo: 1, scalda: 220,
+    ctl: [{ k: 'b', t: 'Ritmo delle spinte b (il suo è 1)', a: .5, b: 1.5, st: .05, v: 1, f: v => n2(v) }, { act: zero, t: 'Riparti da ferma' }],
+    init: zero, su: zero,
+    avanza(s, dt) { if (s.fine) return; const n = 4; for (let i = 0; i < n; i++) rk(s, dt * 2.4 / n); s.mx = Math.max(s.mx * .999, Math.abs(s.y)); s.H.push(s.y); if (s.H.length > 420) s.H.shift(); if (Math.abs(s.y) > 10.8) s.fine = 1; },
+    draw(s) { const w = AL, a = ang(s.y), sx = LG * Math.sin(a), sz = ZP - LG * Math.cos(a), L = [w.banco(-110, -40, 220, 84)];
+      const gm = (y, d) => w.tube([[-86, y + d, 0], [-66, y, ZP + 4]], 2.4, '#8a94a6') + w.tube([[86, y + d, 0], [66, y, ZP + 4]], 2.4, '#8a94a6');
+      const N = s.H.length, PT = s.H.map((y, i) => [-62 + 124 * i / 420, -30, 40 + cl(y, -11, 11) * 2.6]); L.push(pz('rul', w.box(-68, -37, 136, 6, 4, 72, { m: 'scocca', r: 2 }) + w.box(-64, -31, 128, 1, 8, 64, { m: 'carta', r: .6, b: .2 }) + w.path([[-62, -30, 40], [62, -30, 40]], 'stroke="#94a3b8" stroke-width="1" fill="none"') + (N > 1 ? w.path(PT, 'stroke="#2563eb" stroke-width="2" fill="none" stroke-linejoin="round"') : '')));
+      L.push(pz('tel', gm(-16, -10) + w.tube([[-72, 0, ZP + 4], [72, 0, ZP + 4]], 3, '#8a94a6') + w.tube([[-66, -16, ZP + 4], [-66, 16, ZP + 4]], 2, '#8a94a6') + w.tube([[66, -16, ZP + 4], [66, 16, ZP + 4]], 2, '#8a94a6')));
+      const cor = y => w.tube([[0, y, ZP + 2], [sx, y, sz + 3]], .8, '#c08a4a'), ux = Math.cos(a), uz = Math.sin(a), sed = w.prism([sx, 0, sz], [0, 1, 0], [ux, 0, uz], [-uz, 0, ux], [[-12, -1.6], [12, -1.6], [12, 1.6], [-12, 1.6]], 22, { m: 'legno' });
+      L.push(pz('alt', cor(-10) + w.prism([sx, -11, sz], [0, 1, 0], [ux, 0, uz], [-uz, 0, ux], [[-12, -1.8], [12, -1.8], [12, 1.8], [-12, 1.8]], 22, { m: 'legno' }) + w.ball([sx - uz * 12, 0, sz + ux * 12], 9, 'b') + cor(11)));
+      const F = Math.cos(s.b * s.t) * (s.fine ? 0 : 1); L.push(pz('spi', Math.abs(F) > .06 ? w.frec([sx, 14, sz - 9], [sx + F * 30, 14, sz - 9], '#22c55e', { w: 4, s: 9 }) : ''));
+      L.push(pz('tel', gm(16, 14))); L.push(pz('dis', w.box(-104, 24, 66, 9, 0, 17, { m: 'gomma', r: 2 }) + w.lcd(-101, 33, 15, 60, 12.6, 't ' + n2(s.t, 0)) + w.box(38, 24, 66, 9, 0, 17, { m: 'gomma', r: 2 }) + w.lcd(41, 33, 15, 60, 12.6, 'max ' + n2(s.mx, 1), { c: '#fcd34d' }))); return L; },
+    led: s => (s.fine ? 'Fuori controllo' : 'Ampiezza: <b>' + n2(s.mx, 1) + '</b>'),
+    say(s) { const r = Math.abs(s.b - 1) < .02; return 'y″ + y = cos(' + (r ? '' : n2(s.b) + ' ') + 't)<br>' + (s.fine ? 'Il modello vale per oscillazioni piccole, e qui non lo sono più: un’altalena vera si sarebbe già rovesciata.' : r ? '<b>Risonanza</b>: ogni spinta arriva al momento giusto. y = ½ t sin t, l’ampiezza cresce sempre.' : 'Soluzione limitata: |y| non supera mai 2 / |1 − b²| = <b>' + n2(2 / Math.abs(1 - s.b * s.b), 1) + '</b>.' + (Math.abs(s.b - 1) < .16 ? ' Guarda il foglio: cresce e cala. Sono i <b>battimenti</b>.' : ' Le spinte a volte aiutano, a volte frenano.')); },
+    pezzi: { alt: ['Altalena', 'Lasciata sola oscilla sempre allo stesso ritmo: pulsazione 1, dalle radici ± i.'], spi: ['Spinta', 'La freccia verde è la forzante cos(bt): spinge un po’ di qua e un po’ di là, a ritmo b.'], rul: ['Foglio', 'Il disegno della soluzione y(t).'], dis: ['Display', 'Il tempo e l’ampiezza raggiunta.'], tel: ['Telaio', 'Qui non c’è attrito: quello che entra non esce più.'] },
+    passi: [{ h: 'L’altalena parte ferma. Tu la spingi a ritmo: <b>y″ + y = cos(bt)</b>. Il suo ritmo naturale è 1.', s: { b: 1.5 }, fa: zero, p: 'alt spi' }, { h: 'Con b = 1.5 le spinte vanno fuori tempo: a volte aiutano, a volte frenano. Resta piccola.', p: 'spi rul' }, { h: 'Avvicinati: b = 0.85. Ora cresce, poi cala, poi ricresce. Sono i <b>battimenti</b>.', s: { b: .85 }, fa: zero, p: 'rul dis' }, { h: 'E adesso b = 1, il suo ritmo. Ogni spinta è al momento giusto e l’ampiezza <b>cresce senza fermarsi</b>: risonanza.', s: { b: 1 }, fa: zero, p: 'alt rul dis' }, { h: 'Nel conto lo vedi così: ± i è radice, quindi nella particolare compare una <b>t</b> davanti. È lei che cresce.', p: 'rul' }]
+  };
+})();
+
 </script>
 <script>
 /* ===== Figure delle videolezioni: disegni SVG descritti da pochi parametri =====
@@ -6449,6 +6538,8 @@ const VF = (() => {
     s += '<defs><clipPath id="' + cid + '"><rect x="' + mL + '" y="' + mT + '" width="' + (W - mL - mR) + '" height="' + (H - mT - mB) + '"/></clipPath></defs>';
     if (p.band) { if (p.band.y) s += B(mL, Y(p.band.y[1]), W - mL - mR, Y(p.band.y[0]) - Y(p.band.y[1]), 'a2', 0); if (p.band.x) s += B(X(p.band.x[0]), mT, X(p.band.x[1]) - X(p.band.x[0]), H - mT - mB, 'a3', 0); }
     if (p.grid) { for (let x = Math.ceil(x0); x <= x1; x++) s += L(X(x), mT, X(x), H - mB, 'g'); for (let y = Math.ceil(y0); y <= y1; y++) s += L(mL, Y(y), W - mR, Y(y), 'g'); }
+    /* campo di direzioni di y' = f(x, y): un trattino con la pendenza giusta in ogni punto */
+    if (p.campo) { const c = comp(p.campo), nx = 17, ny = 12, r = 9; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const x = x0 + (x1 - x0) * (i + .5) / nx, y = y0 + (y1 - y0) * (j + .5) / ny, m = c(Object.assign({ x, y }, p.v || {})); if (!isFinite(m)) continue; const dx = (W - mL - mR) / (x1 - x0), dy = m * (H - mT - mB) / (y1 - y0), q = Math.hypot(dx, dy); s += '<line x1="' + f1(X(x) - r * dx / q) + '" y1="' + f1(Y(y) + r * dy / q) + '" x2="' + f1(X(x) + r * dx / q) + '" y2="' + f1(Y(y) - r * dy / q) + '" style="stroke:currentColor;stroke-width:1.3;opacity:.34"/>'; } }
     let g = '';
     (p.area ? [].concat(p.area) : []).forEach(a => { let d = ''; const n = 80; for (let i = 0; i <= n; i++) { const x = a.a + (a.b - a.a) * i / n; d += (i ? 'L' : 'M') + f1(X(x)) + ' ' + f1(Y(val(a.f || 0, x))); } if (a.g != null) for (let i = n; i >= 0; i--) { const x = a.a + (a.b - a.a) * i / n; d += 'L' + f1(X(x)) + ' ' + f1(Y(val(a.g, x))); } else d += 'L' + f1(X(a.b)) + ' ' + f1(Y(0)) + 'L' + f1(X(a.a)) + ' ' + f1(Y(0)); g += P(d + 'Z', a.c || 'a1'); });
     if (p.rects) { const r = p.rects, n = Math.max(1, Math.round(r.n)), w = (r.b - r.a) / n; for (let i = 0; i < n; i++) { const x = r.a + i * w, y = val(r.f || 0, x + w / 2); g += '<rect x="' + f1(X(x)) + '" y="' + f1(Math.min(Y(0), Y(y))) + '" width="' + f1(X(x + w) - X(x)) + '" height="' + f1(Math.abs(Y(y) - Y(0))) + '" class="rr"/>'; } }
@@ -6969,7 +7060,7 @@ const FLOW = (() => {
 
   /* ---------------------------------------------------------------- argomento unico: tutte le fonti in una lista */
   const cache = {}, base0 = CH ? topicData : topic;
-  const ODE = { k: 21, title: 'Equazioni differenziali', items: [], nx: 0 };
+  const ODE = { k: 21, title: 'Equazioni differenziali', get items() { return (DB && DB.edo) || []; }, nx: 0 };
   const baseT = k => (CH ? DB.topics[k - 1] : AN && k === 21 ? ODE : base0(k));
   if (AN) { GROUPS.push(['Equazioni differenziali', [21], '--g1']); TSYM[21] = "y'"; }
   const MET = {}; if (T2) T2.AUTO.forEach(q => q.types.forEach(t => { if (!MET[t]) MET[t] = { met: q.met, trap: q.trap }; }));
@@ -7049,6 +7140,7 @@ const FLOW = (() => {
   }
   /* un altro dello stesso tipo */
   function same(k, x) {
+    if (x.sim) { const t = U(k), L = t.items.map((y, i) => i).filter(i => x.sim.includes(t.items[i].g)), D = L.filter(i => !status(k, t.items[i])); if (L.length) return rand(D.length ? D : L); }
     if (x.ty && T2.GEN().G[x.ty]) { const i = genItem(k, x.ty); if (i >= 0) return i; }
     if (x.S === 'b' || x.S === 'a') { const t = U(k), L = [], D = []; t.items.forEach((y, i) => { if (y.S === x.S && y.g === x.g && y.I !== x.I && y.cat === x.cat && x.g != null) (status(k, y) ? D : L).push(i); }); if (L.length) return rand(L); if (D.length) return rand(D); }
     if (x.Q) { const q = T2.twinOf(x.Q); if (q && q.k === k) { const t = U(k), j = t.items.findIndex(y => y.I === q.id); return j >= 0 ? j : push(k, fromQ(q, 'g')); } }
@@ -7072,6 +7164,7 @@ const FLOW = (() => {
     else if (hasSp() || (CH ? ADV.pages && ADV.pages[k] : t.pages)) L.push('<button class="btn mz" data-th>' + SV.book + '<span>Spiegazione<small>teoria, da leggere qui</small></span></button>');
     const mq = typeof MACC !== 'undefined' ? MACC.per('informatica', it_(), k) : []; if (mq.length) L.unshift('<button class="btn mz" data-mc="' + mq.join(' ') + '">' + SV.gear + '<span>Prova con le mani<small>' + mq.map(q => ANAT.M[q].t).join(', ') + '</small></span></button>');
     if (b) L.push('<a class="btn mz" href="' + b.href + '" download="' + b.name + '">' + SV.dl + '<span>Bibbia dell’argomento<small>PDF, ' + b.pages + ' pagine</small></span></a>');
+    if (AN && k === 21) L.unshift('<button class="btn mz pr" data-sk>' + SV.book + '<span>Scheda 13 del prof<small>i 12 esercizi, in ordine, svolti</small></span></button>');
     IMPL(k).forEach(l => L.push('<button class="btn mz" data-l="' + l.id + '">' + SV.cap + '<span>Passo passo<small>' + R(l.title) + '</small></span></button>'));
     if (INF && LSS[k] && DB.learn) LSS[k].forEach(id => { const l = (DB.learn.lessons || []).find(y => y.id === id); if (l) L.push('<button class="btn mz" data-lz="' + id + '">' + SV.cap + '<span>Python ' + (+id.slice(1)) + '<small>' + esc(l.title) + '</small></span></button>'); });
     if (INF && t.guide) L.unshift('<button class="btn mz pr" data-pr>' + SV.term + '<span>Programmi da scrivere<small>tracce d’esame di questo tipo</small></span></button>');
@@ -7104,7 +7197,7 @@ const FLOW = (() => {
     const k = view.k, t = U(k); let i = view.i; if (!t.items[i]) i = view.i = pickNext(k);
     const x = t.items[i], s = topicStats(k), S = ses(k), hist = view.hist || [], shown = view.shown, isQ = !!x.o, isN = AN && !isQ && x.n != null, isI = INF && !isQ && !!x.k, last = S.last[S.last.length - 1];
     if (last !== i) S.last.push(i); if (CH) store.lvl = 'base';
-    const st0 = G.stars(s.seen, s.ok, s.bad, 500), need = [20, 80, 200][Math.min(2, st0)], cat = x.pf === 'q6' ? ['Dai quiz di Chimica', 'cs'] : CATL[x.cat], prev = status(k, x);
+    const st0 = G.stars(s.seen, s.ok, s.bad, 500), need = [20, 80, 200][Math.min(2, st0)], cat = x.pf === 'q6' ? ['Dai quiz di Chimica', 'cs'] : x.sim ? ['Dal tuo prof', 'cs'] : CATL[x.cat], prev = status(k, x);
     let h = '<div class="narrow flow"><div class="tophead"><button class="btn ghost" id="back">← Argomenti</button>' + G.xpill() + '</div><h1>' + esc(t.title) + '</h1>' +
       '<div class="tstat">' + G.starsHTML(st0, 'sm') + '<span class="num">' + (s.seen ? s.seen + ' fatti' + (s.ok + s.bad ? ', ' + Math.round(100 * s.ok / (s.ok + s.bad)) + '% giusti' : '') : 'Si parte') + '</span>' + (st0 < 3 ? '<span class="nx">' + G.nextStar(s.seen, s.ok, s.bad, 500) + '</span><span class="qbar"><i style="width:' + Math.min(100, 100 * s.seen / need).toFixed(1) + '%"></i></span>' : '') + '</div>' + mezzi(k);
     if (view.poli) { const z = polStat(); h += '<p class="polm"><b>Raccolta</b> ' + z.fatte + ' di ' + z.tot + ' fatte<span class="qbar"><i style="width:' + (100 * z.fatte / z.tot).toFixed(1) + '%"></i></span></p>'; }
@@ -7136,7 +7229,8 @@ const FLOW = (() => {
     $$('[data-lz]').forEach(b => b.onclick = () => go({ v: 'lesson', id: b.dataset.lz }));
     $$('[data-pr]').forEach(b => b.onclick = () => go({ v: 'home', tab: 'tracce', fam: k - 6 }));
     $('#prev').onclick = () => { if (hist.length) gotoEx(k, hist[hist.length - 1], true); };
-    const sk = $('#skip'); if (sk) sk.onclick = () => (view.poli ? nextPoli() : gotoEx(k, pickNext(k)));
+    const sk = $('#skip'); if (sk) sk.onclick = () => (view.poli ? nextPoli() : view.sch ? nextSch() : gotoEx(k, pickNext(k)));
+    if (view.sch) { const bk = $('#back'); bk.textContent = '← Scheda 13'; bk.onclick = () => go({ v: 'scheda' }); }
     const sa = $('#same'); if (sa) sa.onclick = () => gotoEx(k, same(k, x));
     $$('.opt').forEach(b => b.onclick = () => { const y = window.scrollY; view.sel = +b.dataset.j; renderTopic(); window.scrollTo(0, y); });
     const wrongBack = () => { if (!S.back.some(b => b.i === i)) S.back.push({ i, ty: x.ty && T2.GEN().G[x.ty] ? x.ty : null, at: S.n + 4 }); };
@@ -7153,7 +7247,7 @@ const FLOW = (() => {
       if (window.matchMedia('(pointer: fine)').matches) ans.focus();
     }
     $('#act').onclick = () => {
-      if (shown) { view.poli ? nextPoli() : gotoEx(k, pickNext(k)); return; }
+      if (shown) { view.poli ? nextPoli() : view.sch ? nextSch() : gotoEx(k, pickNext(k)); return; }
       view.shown = true; const s0 = stars(); let v = 1;
       if (isQ) v = view.sel == null ? 1 : view.sel === x.c ? 2 : 3;
       else if (isN) { const y = parseNum(view.val || ''); v = !view.val ? 1 : !isNaN(y) && numOk(x, y) ? 2 : 3; }
@@ -7336,6 +7430,20 @@ const FLOW = (() => {
       return r;
     }; }
   { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML) { if (view.v === 'learn') { go({ v: 'home', tab: AN ? 'quiz' : 'topics' }); return true; } if (view.learn) { go({ v: 'learn' }); return true; } if (FLOW.lback && /^(imp|lesson)$/.test(view.v)) { go(FLOW.lback); return true; } } return b0 ? b0.apply(this, arguments) : false; }; }
+  /* ---------------------------------------------------------------- Scheda 13 del prof: gli esercizi in ordine, uno dopo l'altro */
+  const SCH = () => U(21).items.map((x, i) => [x, i]).filter(y => y[0].S === 'b' && y[0].sim);
+  function nextSch() { const L = SCH(), j = L.findIndex(y => y[1] === view.i), n = L[j + 1]; go(n ? Object.assign(blank(21, n[1], []), { sch: 1 }) : { v: 'scheda' }); }
+  function renderSch() {
+    const L = SCH(), G2 = [['Lineari del primo ordine (e Bernoulli)', 1, 4], ['Variabili separabili', 5, 8], ['Lineari del secondo ordine', 9, 12]], num = x => +(/es\. (\d+)/.exec(x.f) || [])[1] || 0;
+    const riga = ([x, i]) => { const v = status(21, x); return '<button class="lrn-r sch-r" data-i="' + i + '"><span class="n num' + (v === 2 ? ' ok' : v === 3 ? ' bad' : '') + '">' + (v === 2 ? '✓' : v === 3 ? '✗' : v ? '·' : num(x) || '–') + '</span><span><b>' + esc(x.f.replace('Scheda 13, es. ', 'Esercizio ')) + '</b><small>' + R(x.h || x.t.replace(/^(.{90}[^$]*?)[ ,.].*$/, '$1…')) + '</small></span><span class="go" aria-hidden="true">→</span></button>'; };
+    const fatti = L.filter(y => status(21, y[0]) === 2).length, pr = L.find(y => !status(21, y[0]));
+    main.innerHTML = '<div class="narrow lrn"><button class="btn ghost" id="back">← Equazioni differenziali</button><h1>Scheda 13</h1><p class="muted">Gli esercizi assegnati dal prof. Trapasso, divisi per punto e svolti passo passo. Prova prima da solo: la soluzione compare quando la chiedi tu. ' + (fatti ? 'Ti sono venuti ' + fatti + ' su ' + L.length + '.' : '') + '</p>' + (pr ? '<p><button class="btn primary" data-i="' + pr[1] + '">' + (fatti || L[0][1] !== pr[1] ? 'Continua' : 'Inizia') + '</button></p>' : '') +
+      G2.map(g => '<div class="reg"><div class="reg-h"><i></i><h3>' + g[0] + '</h3></div><div class="lrn-l">' + L.filter(y => num(y[0]) >= g[1] && num(y[0]) <= g[2]).map(riga).join('') + '</div></div>').join('') + '<div class="reg"><div class="reg-h"><i></i><h3>Esempi visti a lezione</h3></div><div class="lrn-l">' + L.filter(y => !num(y[0])).map(riga).join('') + '</div></div></div>';
+    $('#back').onclick = () => go(FLOW.lback || { v: 'topic', k: 21, i: pickNext(21) }); main.querySelectorAll('[data-i]').forEach(b => b.onclick = () => go(Object.assign(blank(21, +b.dataset.i, []), { sch: 1 })));
+  }
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-sk]')) go({ v: 'scheda' }); });
+  { const g3 = go; go = function (v) { const r = g3.call(this, v); if (view.v === 'scheda') { renderSch(); window.scrollTo(0, 0); } return r; }; }
+  { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML) { if (view.v === 'scheda') { $('#back').click(); return true; } if (view.sch) { go({ v: 'scheda' }); return true; } } return b0 ? b0.apply(this, arguments) : false; }; }
 
   return { studia, U, pickNext, nextPoli, polStat, simHome, simStart, nextTrace, redo, bankQ, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => (x.S === 'a' && x.I === i) || (x.Q && x.Q.ai === i && x.S === 'r')), clear: () => { for (const k in cache) delete cache[k]; } };
 })();
@@ -7492,7 +7600,7 @@ const FLOW = (() => {
 <script>
 /* ===== Macchine dentro le materie: pulsante nella pagina dell'argomento, macchina aperta nella teoria ===== */
 const MACC = (() => {
-  const D = { analisi: { 4: 'complessi', 5: 'complessi', 8: 'serie', 9: 'opiccolo', 12: 'opiccolo', 13: 'derivata', 15: 'derivata', 16: 'taylor opiccolo', 17: 'taylor opiccolo', 19: 'integrale', 20: 'integrale' }, chimica1: { 15: 'mole', 16: 'mole', 18: 'mole', 20: 'gas' }, chimica2: { 9: 'dg', 11: 'i', 12: 'mezza ea', 13: 'ea mezza', 14: 'ice qk', 15: 'qk piston', 16: 'ph log', 17: 'ph', 18: 'buffer ph', 20: 'pila nernst elettrolisi faraday' }, informatica: { 1: 'bit', 2: 'bit', 3: 'bit', 5: 'cpu', 6: 'fetta ambito range', 16: 'fetta ambito range' } };
+  const D = { analisi: { 4: 'complessi', 5: 'complessi', 8: 'serie', 9: 'opiccolo', 12: 'opiccolo', 13: 'derivata', 15: 'derivata', 16: 'taylor opiccolo', 17: 'taylor opiccolo', 19: 'integrale', 20: 'integrale', 21: 'campo altalena torricelli' }, chimica1: { 15: 'mole', 16: 'mole', 18: 'mole', 20: 'gas' }, chimica2: { 9: 'dg', 11: 'i', 12: 'mezza ea', 13: 'ea mezza', 14: 'ice qk', 15: 'qk piston', 16: 'ph log', 17: 'ph', 18: 'buffer ph', 20: 'pila nernst elettrolisi faraday' }, informatica: { 1: 'bit', 2: 'bit', 3: 'bit', 5: 'cpu', 6: 'fetta ambito range', 16: 'fetta ambito range' } };
   const per = (id, it, k) => ((D[id === 'chimica' ? 'chimica' + (it === 2 ? 2 : 1) : id] || {})[k] || '').split(' ').filter(Boolean);
   let box = null, stop = null, prima = null;
   function chiudi() { if (!box) return false; if (stop) stop(); stop = null; box.remove(); box = null; document.documentElement.classList.remove('an-on'); if (prima && prima.isConnected) prima.focus(); return true; }
