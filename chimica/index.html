@@ -176,13 +176,13 @@ h2 { font-size: 1.2rem; }
 .ps { margin: 4px 0 14px; padding: 12px 12px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .ps .pst { font-weight: 700; margin: 0 0 10px; }
 .ps .pst small { display: block; font-weight: 400; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
-.flow { list-style: none; counter-reset: st; padding: 0; margin: 0; }
-.flow li { counter-increment: st; position: relative; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 8px 10px 8px 42px; background: var(--accent-soft); line-height: 1.5; }
-.flow li::before { content: counter(st); position: absolute; left: 10px; top: 8px; width: 23px; height: 23px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); text-align: center; font-weight: 700; font-size: .8rem; line-height: 23px; }
-.flow li + li { margin-top: 20px; }
-.flow li + li::after { content: ''; position: absolute; left: 20px; top: -19px; width: 2px; height: 12px; background: var(--accent); }
-.flow li + li > .ar { position: absolute; left: 15px; top: -9px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--accent); }
-.flow b { display: block; }
+ol.flow { list-style: none; counter-reset: st; padding: 0; margin: 0; }
+ol.flow > li { counter-increment: st; position: relative; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 8px 10px 8px 42px; background: var(--accent-soft); line-height: 1.5; }
+ol.flow > li::before { content: counter(st); position: absolute; left: 10px; top: 8px; width: 23px; height: 23px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); text-align: center; font-weight: 700; font-size: .8rem; line-height: 23px; }
+ol.flow > li + li { margin-top: 20px; }
+ol.flow > li + li::after { content: ''; position: absolute; left: 20px; top: -19px; width: 2px; height: 12px; background: var(--accent); }
+ol.flow > li + li > .ar { position: absolute; left: 15px; top: -9px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--accent); }
+ol.flow > li > b { display: block; }
 .ps .trk { margin: 12px 0 0; padding-left: 18px; font-size: .92rem; line-height: 1.5; }
 .ps .trk li { margin: 3px 0; }
 .sv { margin: 4px 0 0; padding-left: 22px; line-height: 1.6; }
@@ -555,7 +555,7 @@ details.howto > div { font-size: .93rem; line-height: 1.6; color: var(--ink); ma
 .sol h3::before { content: ''; width: 4px; height: 16px; border-radius: 4px; background: var(--accent); }
 .ps { border-radius: 16px; }
 .ps .pst small { text-transform: none; letter-spacing: 0; font-size: .78rem; }
-.flow li { border-radius: 12px; border-color: var(--glass-line); background: var(--accent-soft); }
+ol.flow > li { border-radius: 12px; border-color: var(--glass-line); background: var(--accent-soft); }
 .tip { border-radius: 12px; }
 .xs > summary { font-weight: 700; }
 .self { gap: 8px; }
@@ -1004,7 +1004,7 @@ h2 { font-size: 1.2rem; }
 .verdict { font-family: var(--font-body) !important; font-weight: 600 !important; font-size: 1rem !important; border-radius: 10px !important; }
 .numin input, .jump input { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: 10px !important; box-shadow: none !important; }
 .numin input:focus, .jump input:focus { border-color: var(--accent) !important; outline: none; }
-.flow li { background: var(--surface2) !important; border-color: var(--line) !important; border-radius: 10px !important; }
+ol.flow > li { background: var(--surface2) !important; border-color: var(--line) !important; border-radius: 10px !important; }
 .sol h3::before { background: var(--accent) !important; }
 .actions { background: linear-gradient(to top, var(--bg) 70%, transparent) !important; }
 .actions.fb { background: var(--surface) !important; border-top: 1px solid var(--line) !important; box-shadow: 0 -12px 30px -18px rgba(0, 0, 0, .45) !important; border-radius: 16px 16px 0 0 !important; }
@@ -2994,7 +2994,7 @@ const PS_CONC = { t: 'Domanda concettuale', s: [['Leggi la domanda', 'Individua 
 function psCard(it, lv) {
   if (!DB || !DB.PS) return null;
   const mp = (lv === 'adv' ? ADV.MP : DB.MP) || [];
-  const key = it.g != null ? mp[it.g] : null;
+  const key = it.ps || (it.g != null ? mp[it.g] : null);
   return (key && DB.PS[key]) || (it.o ? PS_CONC : null);
 }
 function psHTML(it, lv) {
