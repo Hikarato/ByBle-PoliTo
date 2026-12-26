@@ -1280,9 +1280,9 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .mezzi::-webkit-scrollbar { display: none; }
 .btn.mz { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px 6px 12px; text-align: left; scroll-snap-align: start; text-decoration: none; }
 .btn.mz svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
-.btn.mz span { display: grid; line-height: 1.2; white-space: nowrap; font-weight: 600; }
+.btn.mz > span { display: grid; line-height: 1.2; white-space: nowrap; font-weight: 600; }
 .btn.mz small { font-weight: 400; font-size: .78rem; color: var(--muted); max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
-@media (min-width: 900px) { .mezzi { flex-wrap: wrap; margin: 12px 0 0; padding: 0; overflow: visible; } }
+@media (min-width: 900px) { .mezzi { flex-wrap: wrap; margin: 12px 0 14px; padding: 0; overflow: visible; } }
 .flow .card { margin-top: 12px; }
 .flow .lab { gap: 8px; flex-wrap: wrap; }
 .xbadge.cv { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
@@ -1396,6 +1396,34 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .an .tb-ice { overflow-x: auto; } .an .tb-ice table { width: 100%; border-collapse: collapse; margin: 8px 0 10px; font-variant-numeric: tabular-nums; } .an .tb-ice th, .an .tb-ice td { padding: 7px 4px; text-align: center; border-top: 1px solid var(--line); font-size: .93rem; font-weight: 400; } .an .tb-ice tr:first-child th { border-top: 0; color: var(--muted); } .an .tb-ice tr th:first-child { text-align: left; color: var(--muted); } .an .tb-ice tr.c { background: color-mix(in srgb, #f97316 14%, transparent); } .an .tb-ice td b { font-weight: 700; } .an .tb-ice pre { margin: 6px 0; }
 @media (max-width: 480px) { .an .tr[role="group"] { gap: 6px; } .an .tr[role="group"] .nb { padding: 8px 10px; } .an .tr > i { min-width: 3.9em; } }
 .nhc-toy .an-ic svg, .an .an-ic svg { width: 20px; height: 20px; flex: none; }
+
+/* ===== Formulario ===== */
+.fo-btn { display: inline-flex !important; align-items: center; justify-content: center; gap: 7px; }
+.icobtn.fo-btn > span { display: none; } .fo-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent) !important; }
+@media (min-width: 1100px) { .top .icobtn.fo-btn { width: auto; padding: 0 12px; font: inherit; font-size: .9rem; font-weight: 500; } .top .icobtn.fo-btn > span { display: inline; } }
+.fo { position: fixed; inset: 0; z-index: 120; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); background: var(--bg); color: var(--ink); padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+.fo-over { overflow: hidden; }
+.fo.side { left: auto; width: var(--fo-w); border-left: 1px solid var(--line2); }
+.fo-side body { padding-right: var(--fo-w) !important; }
+.fo-r { display: none; } .side .fo-r { display: block; position: absolute; left: -7px; top: 0; bottom: 0; width: 13px; cursor: col-resize; touch-action: none; z-index: 2; } .fo-r::after { content: ''; position: absolute; left: 5px; top: calc(50% - 22px); width: 4px; height: 44px; border-radius: 4px; background: var(--muted); } .fo-r:hover::after, .fo-r:focus-visible::after { background: var(--accent); } .fo-r:focus { outline: none; }
+.fo header { display: flex; align-items: center; gap: 4px; padding: 8px 10px 8px 12px; min-width: 0; }
+.fo-t { display: flex; gap: 2px; padding: 3px; background: var(--seg); border: 1px solid var(--line); border-radius: 11px; margin-right: auto; min-width: 0; }
+.fo-t button { border: 0; background: none; color: var(--muted); font: inherit; font-size: .88rem; font-weight: 500; min-height: 38px; padding: 0 11px; border-radius: 8px; cursor: pointer; } .fo-t button[aria-pressed="true"] { background: var(--seg-on); color: var(--ink); }
+.fo-b { min-width: 44px; height: 44px; border: 0; background: none; color: var(--ink); border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font: inherit; font-size: .88rem; font-weight: 500; cursor: pointer; flex: none; } .fo-b svg { width: 20px; height: 20px; } @media (hover: hover) { .fo-b:hover, .fo-t button:hover { color: var(--ink); background: var(--hover); } } .fo-b:disabled { opacity: .35; cursor: default; }
+.fo-t button[aria-pressed="true"]:hover { background: var(--seg-on); }
+.fo-z { display: flex; gap: 6px; overflow-x: auto; padding: 0 12px 10px; scrollbar-width: none; border-bottom: 1px solid var(--line); overscroll-behavior: contain; } .fo-z::-webkit-scrollbar { display: none; }
+.fo-z button { flex: none; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); font: inherit; font-size: .86rem; min-height: 38px; padding: 0 12px; border-radius: 9px; cursor: pointer; } .fo-z button:hover { border-color: var(--accent); }
+@media (hover: hover) and (min-width: 1100px) { .fo-z { flex-wrap: wrap; } }
+.fo-v { overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y; position: relative; background: var(--surface2); outline-offset: -2px; cursor: grab; } .fo-v.mv { cursor: grabbing; }
+.fo-p { position: relative; margin: 0 auto; padding-bottom: calc(76px + env(safe-area-inset-bottom)); -webkit-user-select: none; user-select: none; }
+.fo-p figure { position: relative; margin: 0 0 8px; background: #fff; } .fo-p img { display: block; width: 100%; height: 100%; } .fo-p .ko { display: grid; place-items: center; background: var(--surface); padding: 20px; text-align: center; }
+.fo-hl { position: absolute; border-radius: 4px; box-shadow: 0 0 0 3px #ff5a36; pointer-events: none; animation: fo-hl 1.4s ease-out both; } @keyframes fo-hl { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+.fo-q { position: absolute; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; background: var(--surface); border: 1px solid var(--line2); border-radius: 12px; padding: 2px; box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .45); } .fo-q [data-z="0"] { padding: 0 10px; }
+@media (max-width: 420px) { .fo header { gap: 0; padding: 8px 4px 8px 8px; } .fo-t button { padding: 0 8px; font-size: .84rem; } .fo .fo-pdf { min-width: 40px; } }
+/* con il foglio di fianco la pagina ha meno spazio: l'intestazione si stringe */
+.fo-side[data-subj] .main-tabs button { font-size: 0 !important; gap: 0 !important; } .fo-side #hdr-home { flex-wrap: nowrap; gap: 6px; } .fo-side:not([data-subj]) .main-tabs button { padding: 0 9px !important; }
+.fo-side .top .bb .bt > span, .fo-side .top .byb-home .bl, .fo-side .top .fo-btn > span, .fo-side #hdr-home .itsw:not(#it-sw) span { display: none !important; }
+@media print { .fo { display: none; } .fo-side body { padding-right: 0 !important; } }
 
 /* «Non ho capito» */
 .nc, .ns { cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -2048,7 +2076,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 <header class="top" id="top">
   <div class="top-in" id="hdr-home">
     <a class="byb-home" href="../" title="Torna a ByBle PoliTo" aria-label="Torna a ByBle PoliTo"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span class="bm"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112.0" fill="#0b0b0c"/><path d="M243.87848605577688 395.996015936255Q227.96215139442234 395.996015936255 216.2589641434263 390.6593625498008Q204.5557768924303 385.3227091633466 196.8784860557769 376.89641434262944Q189.20119521912352 368.47011952191235 185.08167330677293 359.1075697211155H182.83466135458167V393.0H118.23306772908367V113.99601593625499H183.5836653386454V219.60557768924303H185.08167330677293Q189.01394422310756 210.0557768924303 196.597609561753 201.25498007968127Q204.18127490039842 192.45418326693226 215.88446215139444 186.7430278884462Q227.58764940239047 181.03187250996015 244.25298804780874 181.03187250996015Q266.3486055776892 181.03187250996015 285.35458167330677 192.5478087649402Q304.3605577689243 204.0637450199203 316.06374501992036 227.93824701195217Q327.76693227091636 251.81274900398407 327.76693227091636 288.51394422310756Q327.76693227091636 324.0916334661355 316.5318725099602 347.96613545816734Q305.296812749004 371.8406374501992 286.1972111553785 383.9183266932271Q267.097609561753 395.996015936255 243.87848605577688 395.996015936255ZM221.59561752988049 345.0637450199203Q234.14143426294822 345.0637450199203 242.84860557768926 338.04183266932273Q251.5557768924303 331.0199203187251 256.04980079681275 318.1932270916335Q260.5438247011952 305.36653386454185 260.5438247011952 288.51394422310756Q260.5438247011952 271.47410358565736 256.04980079681275 258.83466135458167Q251.5557768924303 246.19521912350598 242.9422310756972 239.17330677290835Q234.32868525896413 232.15139442231074 221.59561752988049 232.15139442231074Q209.04980079681275 232.15139442231074 200.24900398406373 238.98605577689244Q191.44820717131475 245.8207171314741 186.76693227091636 258.4601593625498Q182.08565737051794 271.0996015936255 182.08565737051794 288.51394422310756Q182.08565737051794 305.55378486055776 186.76693227091636 318.2868525896414Q191.44820717131475 331.0199203187251 200.34262948207174 338.04183266932273Q209.2370517928287 345.0637450199203 221.59561752988049 345.0637450199203Z" fill="#ffffff"/><circle cx="367.8" cy="367.0" r="26.0" fill="#ff5a36"/></svg></span><span class="bl">ByBle</span></a>
-    <div class="brand"><span class="tile-mini" aria-hidden="true">Ch</span><span class="bt">Eserciziario di Chimica</span></div>
+    <div class="brand"><span class="tile-mini" aria-hidden="true">Ch</span><span class="bt">Chimica</span></div>
     <button class="itsw" id="it-sw" title="Cambia itinere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14l-4-4"/><path d="M20 17H6l4 4"/></svg><span id="it-lab">Itinere</span></button>
     <span class="spacer-m"></span>
     <div class="tabs lvl" role="tablist" aria-label="Livello di difficoltà">
@@ -8564,6 +8592,140 @@ const MACC = (() => {
   /* nella teoria: le macchine dell'argomento montate dentro la pagina, quando ci arrivi */
   const incorpora = (el, ids) => { const L = []; ids.forEach(id => { const d = document.createElement('section'); d.className = 'an-card no-nc'; d.innerHTML = '<h3>' + ANAT.M[id].t + '</h3><div></div>'; el.appendChild(d); const o = new IntersectionObserver(E => { if (E[E.length - 1].isIntersecting) { o.disconnect(); L.push(ANAT.monta(d.lastChild, id)); } }, { rootMargin: '200px' }); o.observe(d); L.push(() => o.disconnect()); }); return () => L.forEach(f => f()); };
   return { per, apri, chiudi, incorpora };
+})();
+
+</script>
+<script>
+/* ===== Formulario: i fogli ufficiali che si hanno all'esame, da qualunque pagina =====
+   Telefono e finestre strette: foglio a tutto schermo sopra la pagina. Schermi larghi: di fianco, e la pagina resta usabile.
+   La pagina sotto non cambia mai: esercizio, risposte e tempo restano dove sono. */
+const FORM = (() => {
+  const BASE = '../formulari/', S = {
+    analisi: { n: 'Analisi', t: 'Formulario ufficiale di Analisi 1', d: ['Goniometria, potenze e logaritmi, limiti, derivate, regole di derivazione', 'Sviluppi di Mac Laurin, integrali, regole di integrazione'], p: [[2210, 2901], [2210, 2901]],
+      z: [['Goniometria e logaritmi', 0, .026, .094, .484, .388], ['Limiti', 0, .51, .092, .458, .488], ['Derivate', 0, .058, .506, .424, .424], ['Regole di derivazione', 0, .534, .636, .388, .218], ['Mac Laurin', 1, .258, .016, .49, .51], ['Integrali', 1, .034, .532, .458, .454], ['Regole di integrazione', 1, .516, .676, .46, .198]] },
+    chimica: { n: 'Chimica', t: 'Tavola periodica e tabelle di Chimica', d: ['Tavola periodica degli elementi con numero atomico, massa atomica ed elettronegatività', 'Potenziali di riduzione standard ed entalpie di formazione standard'], p: [[1754, 1240], [1240, 1754]],
+      z: [['Tavola periodica', 0, 0, 0, 1, 1], ['Potenziali', 1, .095, .035, .79, .385], ['Entalpie', 1, .125, .43, .725, .49]] },
+    informatica: { n: 'Informatica', t: 'Prontuario Python di Informatica', d: ['Legenda, matematica, operazioni comuni, stringhe', 'Stringhe e liste, stringhe formattate, liste, ordinamenti, tuple', 'Insiemi, dizionari, file, csv, copy', 'Eccezioni principali e schema delle operazioni sui contenitori'], p: [[3508, 2481], [3508, 2481], [3508, 2481], [3508, 2481]],
+      z: [['Matematica', 0, .02, .415, .32, .55], ['Operazioni comuni', 0, .34, .09, .32, .85], ['Stringhe', 0, .66, .09, .32, .88], ['split e join', 1, .02, .255, .32, .35], ['f-string', 1, .02, .6, .32, .25], ['Liste', 1, .34, .025, .32, .92], ['Ordinare', 1, .66, .035, .32, .6], ['Tuple', 1, .66, .67, .32, .22], ['Insiemi', 2, .02, .025, .32, .65], ['Dizionari', 2, .02, .68, .32, .3], ['get, items, keys', 2, .34, .025, .32, .47], ['File', 2, .34, .515, .32, .45], ['csv', 2, .66, .035, .32, .62], ['copy', 2, .66, .71, .32, .26], ['Errori', 3, .02, .025, .32, .32], ['Schema riassuntivo', 3, .02, .435, .93, .49]] }
+  };
+  const K = Object.keys(S), KEY = 'fo-panel', D = document, R = D.documentElement, HUB = '../' === '';
+  const ic = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  const IF = ic('<path d="M6 3h9l4 4v14H6z"/><path d="M15.5 10.5h-6l3.2 3.5-3.2 3.5h6"/>'), IX = ic('<path d="M6 6l12 12M18 6 6 18"/>'), IO = ic('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>');
+  let mem = {}; try { mem = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  mem.v = mem.v || {}; const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
+  let box = null, cur = null, z = 1, side = false, prev = null, pushed = false, ro = null, auto = null, mo = null, hlT = 0;
+  const q = s => box.querySelector(s), larga = () => innerWidth >= 1100 && !D.fullscreenElement, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* la materia di cui si sta parlando nella pagina */
+  function materia() {
+    if (HUB) { const b = D.querySelector('.co-meta b'), t = b && b.textContent; return t ? (/^Ana/.test(t) ? 'analisi' : /^Chi/.test(t) ? 'chimica' : 'informatica') : null; }
+    const h = location.hash.slice(1);
+    if (/\/video\/(index\.html)?$/.test(location.pathname)) return S[h] ? h : { a: 'analisi', c: 'chimica', d: 'chimica', i: 'informatica', p: 'informatica', f: 'informatica' }[/^[a-z]\d/.test(h) ? h[0] : ''] || null;
+    if (/\/laboratorio\/(index\.html)?$/.test(location.pathname)) return typeof ANAT !== 'undefined' && ANAT.M[h] ? ANAT.M[h].sub : null;
+    return S[R.dataset.subj] ? R.dataset.subj : null;
+  }
+
+  /* ---------------------------------------------------------------- foglio e ingrandimento */
+  const V = () => q('.fo-v'), P = () => q('.fo-p');
+  const punto = () => { const v = V(), p = P(); return [(v.scrollLeft + v.clientWidth / 2) / p.offsetWidth, (v.scrollTop + v.clientHeight / 2 - p.offsetTop) / p.offsetHeight]; };
+  function largo(nz, fx, fy, ax, ay) {       /* porta il punto (fx, fy) del foglio sotto (ax, ay) del riquadro */
+    const v = V(), p = P(); z = cl(nz, .5, 7); p.style.width = Math.round(v.clientWidth * z) + 'px';
+    v.scrollLeft = fx * p.offsetWidth + p.offsetLeft - ax; v.scrollTop = fy * p.offsetHeight + p.offsetTop - ay;
+    q('[data-z="-"]').disabled = z <= .51; q('[data-z="+"]').disabled = z >= 6.99;
+  }
+  function zoom(f, cx, cy) { const v = V(), p = P(), r = v.getBoundingClientRect(), ax = cx == null ? v.clientWidth / 2 : cx - r.left, ay = cy == null ? v.clientHeight / 2 : cy - r.top; largo(z * f, (v.scrollLeft + ax - p.offsetLeft) / p.offsetWidth, (v.scrollTop + ay - p.offsetTop) / p.offsetHeight, ax, ay); ricorda(); }
+  let rT = 0; const salva = () => { clearTimeout(rT); if (!box) return; const [x, y] = punto(); mem.v[cur] = [+z.toFixed(3), +x.toFixed(4), +y.toFixed(4)]; save(); }; function ricorda() { clearTimeout(rT); rT = setTimeout(salva, 200); }
+  function zona(i) {
+    const [, pg, x, y, w, h] = S[cur].z[i], v = V(), f = P().children[pg]; largo(Math.min(5, .96 / w), 0, 0, 0, 0);
+    const W = f.offsetWidth, H = f.offsetHeight, sw = w * W, sh = h * H;
+    v.scrollLeft = f.offsetLeft + P().offsetLeft + x * W - (v.clientWidth - sw) / 2; v.scrollTop = f.offsetTop + P().offsetTop + y * H - Math.max(8, Math.min(40, (v.clientHeight - sh) / 2));
+    clearTimeout(hlT); P().querySelectorAll('.fo-hl').forEach(e => e.remove()); if (w < 1) { const e = D.createElement('i'); e.className = 'fo-hl'; e.style.cssText = 'left:' + x * 100 + '%;top:' + y * 100 + '%;width:' + w * 100 + '%;height:' + h * 100 + '%'; f.appendChild(e); hlT = setTimeout(() => e.remove(), 1400); }
+    ricorda();
+  }
+  function foglio(s) {
+    if (cur && P().firstChild) salva(); cur = s; mem.s = s; save(); const o = S[s];
+    box.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s)); box.setAttribute('aria-label', o.t);
+    const pdf = q('.fo-pdf'); pdf.href = BASE + s + '.pdf'; pdf.title = 'Apri il PDF originale'; pdf.setAttribute('aria-label', 'Apri il PDF originale: ' + o.t);
+    q('.fo-z').innerHTML = o.z.map((a, i) => '<button data-i="' + i + '">' + a[0] + '</button>').join('') + (guida() ? '<button data-g>Guida agli sviluppi</button>' : ''); q('.fo-z').scrollLeft = 0;
+    P().innerHTML = o.p.map(([w, h], i) => '<figure style="aspect-ratio:' + w + '/' + h + '"><img src="' + BASE + s + '-' + (i + 1) + '.webp" width="' + w + '" height="' + h + '" alt="' + o.t + ', pagina ' + (i + 1) + ': ' + o.d[i] + '" draggable="false" decoding="async"></figure>').join('');
+    P().querySelectorAll('img').forEach(m => m.onerror = () => { m.parentNode.classList.add('ko'); m.parentNode.innerHTML = '<p>Questa pagina non si è caricata. Controlla la connessione e riapri il formulario.</p>'; });
+    const m = mem.v[s]; if (m) largo(m[0], m[1], m[2], V().clientWidth / 2, V().clientHeight / 2); else largo(1, 0, 0, 0, 0);
+  }
+  /* la guida alla lettura degli sviluppi sta nella teoria di Analisi: si offre solo dove non fa perdere una prova */
+  function guida() { try { return cur === 'analisi' && R.dataset.subj === 'analisi' && typeof FORM_PAGES !== 'undefined' && /^(home|learn|theory|topic)$/.test(view.v) && !view.form; } catch (e) { return false; } }
+
+  /* ---------------------------------------------------------------- apertura e chiusura */
+  function modo() {
+    side = larga(); box.classList.toggle('side', side); R.classList.toggle('fo-side', side); R.classList.toggle('fo-over', !side);
+    if (side) { const w = cl(mem.w || .44, .28, .7); R.style.setProperty('--fo-w', Math.round(innerWidth * w) + 'px'); q('.fo-r').setAttribute('aria-valuenow', Math.round(w * 100)); }
+    box.setAttribute('role', side ? 'complementary' : 'dialog'); if (side) box.removeAttribute('aria-modal'); else box.setAttribute('aria-modal', 'true');
+    if (!side && !pushed) { try { history.pushState({ fo: 1 }, ''); pushed = true; } catch (e) {} }
+  }
+  function apri(s) {
+    if (box) { if (s && s !== cur) foglio(s); return; }
+    prev = D.activeElement; box = D.createElement('aside'); box.className = 'fo'; box.id = 'fo';
+    box.innerHTML = '<div class="fo-r" role="separator" aria-orientation="vertical" aria-label="Larghezza del formulario" aria-valuemin="28" aria-valuemax="70" tabindex="0"></div><header><div class="fo-t" role="group" aria-label="Materia">' + K.map(k => '<button data-s="' + k + '">' + S[k].n + '</button>').join('') + '</div><a class="fo-b fo-pdf" target="_blank" rel="noopener">' + IO + '</a><button class="fo-b fo-x" aria-label="Chiudi il formulario" title="Chiudi (Esc)">' + IX + '</button></header><div class="fo-z" role="group" aria-label="Vai a"></div><div class="fo-v" tabindex="0" aria-label="Foglio"><div class="fo-p"></div></div><div class="fo-q" role="group" aria-label="Ingrandimento"><button class="fo-b" data-z="-" aria-label="Rimpicciolisci">' + ic('<path d="M5 12h14"/>') + '</button><button class="fo-b" data-z="0">Intero</button><button class="fo-b" data-z="+" aria-label="Ingrandisci">' + ic('<path d="M5 12h14M12 5v14"/>') + '</button></div>';
+    (D.fullscreenElement || D.body).appendChild(box); modo();
+    const vp = D.querySelector('#v-play'); if (!side && vp && vp.getAttribute('aria-label') === 'Pausa') vp.click();
+    auto = materia(); foglio(s || auto || (S[mem.s] ? mem.s : 'analisi')); lega(); segna(true);
+    if (!side) q('.fo-x').focus({ preventScroll: true });
+    ro = new ResizeObserver(() => { if (!box) return; const m = mem.v[cur]; if (m) largo(m[0], m[1], m[2], V().clientWidth / 2, V().clientHeight / 2); else largo(z, 0, 0, 0, 0); }); ro.observe(V());
+    if (HUB) { mo = new MutationObserver(() => { const m = materia(); if (m && m !== auto) { auto = m; foglio(m); } }); mo.observe(D.getElementById('main'), { childList: true, subtree: true }); }
+  }
+  function chiudi(pop) {
+    if (!box) return false; salva(); ro.disconnect(); if (mo) mo.disconnect(); mo = null; box.remove(); box = null; cur = null; R.classList.remove('fo-side', 'fo-over'); segna(false);
+    if (pushed && pop !== true) { pushed = false; history.back(); } pushed = false; if (prev && prev.isConnected && prev.focus) prev.focus({ preventScroll: true }); return true;
+  }
+  const segna = on => D.querySelectorAll('[data-form]').forEach(b => b.setAttribute('aria-expanded', on));
+  window.addEventListener('popstate', () => { if (box && pushed) chiudi(true); });
+  window.addEventListener('resize', () => { if (box) modo(); });
+  D.addEventListener('fullscreenchange', () => { if (box) { (D.fullscreenElement || D.body).appendChild(box); modo(); } });
+
+  function lega() {
+    const v = V();
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.s) foglio(b.dataset.s); else if (b.dataset.i) zona(+b.dataset.i); else if (b.classList.contains('fo-x')) chiudi();
+      else if ('g' in b.dataset) { const w = Object.assign({}, view); if (!side) chiudi(); go({ v: 'theory', form: true, back: w }); }
+      else if (b.dataset.z === '0') { largo(1, 0, 0, 0, 0); ricorda(); } else if (b.dataset.z) zoom(b.dataset.z === '+' ? 1.35 : 1 / 1.35);
+    });
+    v.addEventListener('scroll', ricorda, { passive: true });
+    v.addEventListener('wheel', e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(Math.exp(-cl(e.deltaY, -60, 60) * .006), e.clientX, e.clientY); } }, { passive: false });
+    v.addEventListener('dblclick', e => { if (z > 1.6) { largo(1, 0, 0, 0, 0); ricorda(); } else zoom(2.4, e.clientX, e.clientY); });
+    /* due dita: ingrandisce attorno al punto tra le dita */
+    let g = null; const due = t => [Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY), (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2];
+    v.addEventListener('touchstart', e => { if (e.touches.length === 2) { const [d, x, y] = due(e.touches), r = v.getBoundingClientRect(), p = P(); g = { d, z, fx: (v.scrollLeft + x - r.left - p.offsetLeft) / p.offsetWidth, fy: (v.scrollTop + y - r.top - p.offsetTop) / p.offsetHeight }; e.preventDefault(); } }, { passive: false });
+    v.addEventListener('touchmove', e => { if (g && e.touches.length === 2) { e.preventDefault(); const [d, x, y] = due(e.touches), r = v.getBoundingClientRect(); largo(g.z * d / g.d, g.fx, g.fy, x - r.left, y - r.top); } }, { passive: false });
+    ['touchend', 'touchcancel'].forEach(t => v.addEventListener(t, e => { if (e.touches.length < 2 && g) { g = null; ricorda(); } }));
+    /* col mouse il foglio si trascina */
+    let m = null; v.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button || e.offsetX > v.clientWidth || e.target === v) return; m = [e.clientX, e.clientY, v.scrollLeft, v.scrollTop]; v.setPointerCapture(e.pointerId); v.classList.add('mv'); });
+    v.addEventListener('pointermove', e => { if (m) { v.scrollLeft = m[2] - e.clientX + m[0]; v.scrollTop = m[3] - e.clientY + m[1]; } }); ['pointerup', 'pointercancel'].forEach(t => v.addEventListener(t, () => { m = null; v.classList.remove('mv'); }));
+    /* larghezza del pannello */
+    const r = q('.fo-r'), W = w => { mem.w = cl(w, .28, .7); save(); modo(); }; let k = false;
+    r.addEventListener('pointerdown', e => { k = true; r.setPointerCapture(e.pointerId); e.preventDefault(); r.focus(); }); r.addEventListener('pointermove', e => { if (k) W(1 - e.clientX / innerWidth); }); ['pointerup', 'pointercancel'].forEach(t => r.addEventListener(t, () => { k = false; }));
+    r.addEventListener('keydown', e => { const d = { ArrowLeft: .03, ArrowRight: -.03 }[e.key]; if (d) { e.preventDefault(); W((mem.w || .44) + d); } });
+  }
+
+  /* ---------------------------------------------------------------- tastiera: F apre e chiude */
+  const scrive = t => t && t.closest && t.closest('input,textarea,select,[contenteditable="true"],.cm-editor');
+  window.addEventListener('keydown', e => {
+    const dentro = box && box.contains(e.target), F = /^f$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey;
+    if (box && (!side || dentro)) {
+      if (e.key === 'Escape' || F) { e.preventDefault(); chiudi(); }
+      else if (e.key === '+' || e.key === '-' || e.key === '0') { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); if (e.key === '0') { largo(1, 0, 0, 0, 0); ricorda(); } else zoom(e.key === '+' ? 1.35 : 1 / 1.35); }
+      else if (e.key === 'Tab') { if (!side) { const A = [...box.querySelectorAll('button:not(:disabled),a[href],[tabindex="0"]')].filter(x => x.offsetParent !== null), i = A.indexOf(D.activeElement); if (e.shiftKey ? i <= 0 : i === A.length - 1) { e.preventDefault(); A[e.shiftKey ? A.length - 1 : 0].focus(); } } }
+      else if (dentro && e.target.classList.contains('fo-r')) return;
+      e.stopImmediatePropagation(); return;
+    }
+    if (F && !scrive(e.target) && !D.querySelector('.vp')) { e.preventDefault(); e.stopImmediatePropagation(); box ? chiudi() : apri(); }
+  }, true);
+
+  /* ---------------------------------------------------------------- il pulsante, in ogni intestazione */
+  const btn = c => '<button class="' + c + ' fo-btn" data-form aria-label="Formulario" aria-expanded="false" title="Formulario (tasto F)">' + IF + '<span>Formulario</span></button>';
+  { const a = D.getElementById('btn-form'), t = D.getElementById('theme'); if (a) a.remove(); if (t) { t.insertAdjacentHTML('beforebegin', btn('icobtn')); t.previousElementSibling.id = 'btn-form'; } const h = D.getElementById('hand'); if (h) h.insertAdjacentHTML('beforebegin', btn('icobtn')); D.querySelectorAll('[data-dock="form"]').forEach(b => b.remove()); }
+  D.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-form]'); if (b) { e.preventDefault(); box ? chiudi() : apri(); } });
+  if (typeof window.appBack === 'function') { const b0 = window.appBack; window.appBack = function () { return (box && !side && chiudi()) || b0.apply(this, arguments); }; }
+  return { apri, chiudi, IF, get aperto() { return !!box; } };
 })();
 
 </script>
