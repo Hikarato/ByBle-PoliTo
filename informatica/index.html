@@ -1851,6 +1851,26 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 .lrn-r small { display: block; }
 .spg .tw, .spg .katex, .spg .katex-display { position: relative; }
 .sch-r .n.ok { color: var(--ok, #31b981); } .sch-r .n.bad { color: var(--bad, #ea5a56); }
+/* Analisi: passaggi col «Perché?», conti per esteso */
+.svp { list-style: none; counter-reset: p; padding: 0; margin: 6px 0 14px; } .svp > li { counter-increment: p; position: relative; padding: 0 0 14px 38px; margin: 0; line-height: 1.6; }
+.svp > li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 700; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.svp > li:not(:last-child):not(.trap)::after { content: ''; position: absolute; left: 12.5px; top: 30px; bottom: 4px; width: 1px; background: var(--line2); }
+.svp > li.trap { counter-increment: none; padding: 10px 14px; margin: 4px 0 0; } .svp > li.trap::before, .svp > li.trap::after { display: none; }
+.svp .ph { margin-right: 4px; }
+.pqb { position: relative; display: inline-flex; align-items: center; margin: 2px 0 2px 6px; padding: 3px 11px; min-height: 30px; border: 1px solid color-mix(in srgb, var(--nhc, #60a5fa) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--nhc, #60a5fa) 12%, transparent); color: var(--nhc, #60a5fa); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; vertical-align: baseline; white-space: nowrap; }
+.pqb::after { content: ''; position: absolute; inset: -7px -4px; } .pqb:hover { background: color-mix(in srgb, var(--nhc, #60a5fa) 22%, transparent); } .pqb:focus-visible { outline: 2px solid var(--nhc, #60a5fa); outline-offset: 2px; }
+.cnt { display: block; margin: 6px 0 2px; padding: 8px 12px; border-radius: 10px; background: var(--surface2); color: var(--ink2, var(--ink)); font-size: .95em; line-height: 1.75; overflow-x: auto; }
+.t2-sol .sol { border: 0; padding: 0; margin: 8px 0; } .t2-sol h3 { font-size: 1.02rem; }
+/* prove passate */
+button.t2-simr { background: none; color: inherit; font: inherit; cursor: pointer; } button.t2-simr:hover, .pv-r:hover, .pv-e:hover { border-color: var(--accent); }
+.pv-e, .pv-r { width: 100%; display: grid; align-items: center; gap: 14px; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m, 10px); cursor: pointer; padding: 12px 16px; min-height: 60px; }
+.pv-e { grid-template-columns: minmax(0, 1fr) auto; margin: 0 0 14px; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); } .pv-e b { font-size: 1.05rem; }
+.pv-e small, .pv-r small { display: block; color: var(--muted); font-size: .86rem; font-weight: 400; } .pv-e i, .pv-r i { font-style: normal; color: var(--accent); }
+.pv-l { display: grid; gap: 8px; } .pv-r { grid-template-columns: 74px minmax(0, 1fr) auto; } .pv-r > b { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--bad); font-variant-numeric: tabular-nums; } .pv-r.ok > b { color: var(--ok); } .pv-r > b small { display: inline; font-size: .8rem; } .pv-s { margin: 24px 0 10px; }
+.er-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 18px; } .er-h small { color: var(--muted); font-weight: 400; }
+.nw { white-space: nowrap; }
+.svm { list-style: none; counter-reset: m; padding: 0; margin: 6px 0 14px; } .svm > li { counter-increment: m; position: relative; padding: 0 0 8px 24px; margin: 0; line-height: 1.6; } .svm > li::before { content: counter(m) '.'; position: absolute; left: 0; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.er-h .btn { white-space: nowrap; flex: none; min-height: 40px; padding: 6px 14px; }
 
 /* Macchine: figure isometriche fatte con Anatomy */
 .an { --anatomy-paper: var(--surface); --anatomy-weight: .7px; --anatomy-halo: #000; --anatomy-halo-opacity: .5; --an-ink: var(--ink); --an-bg: var(--surface); --an-glass: #cfe3f5; --an-ge: #b9cfe2; --an-gf: .09; }
@@ -2077,13 +2097,20 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
     o.at = at;
     return o;
   }
+  /* archivio delle prove: una voce per data e materia; tra due copie vale quella ridotta ai soli errori, così le due parti finiscono uguali */
+  function mergeProve(a, b) {
+    const o = {}, id = x => x.s + x.t; (b.a || []).concat(a.a || []).forEach(x => { const y = o[id(x)]; if (!y || (!y.m && x.m) || (!!y.m === !!x.m && canon(x) > canon(y))) o[id(x)] = x; });
+    const L = Object.values(o).sort((x, y) => x.t - y.t || (x.s < y.s ? -1 : 1)); let n = L.reduce((z, x) => z + JSON.stringify(x).length + 1, 8);
+    while (n > 330000 && L.length > 4) n -= JSON.stringify(L.shift()).length + 1;
+    return { a: L };
+  }
   /* ls, rs: le stringhe salvate qui e nel cloud; base: gli XP di questo dispositivo già contati nel cloud */
   function mergeKey(k, ls, rs, base) {
     if (rs == null) return ls;
     if (ls == null || ls === rs) return rs;
     const a = parse(ls), b = parse(rs);
     const obj = x => x && typeof x === 'object' && !Array.isArray(x);
-    const m = k === VK && obj(a) && obj(b) ? mergeVideo(a, b) : mergeVal(a, b, [k]);
+    const m = k === VK && obj(a) && obj(b) ? mergeVideo(a, b) : k === 'byble-prove' && obj(a) && obj(b) ? mergeProve(a, b) : mergeVal(a, b, [k]);
     if (/-gioco$/.test(k) && m && typeof m === 'object' && a && b && typeof a === 'object' && typeof b === 'object') {
       const la = +a.xp || 0, rb = +b.xp || 0;
       m.xp = base == null || rb < base ? Math.max(la, rb) : rb + Math.max(0, la - base);
@@ -5038,7 +5065,7 @@ function renderResult() {
   main.innerHTML = h;
   decorate(main);
   const commit = () => {
-    const gg = gradeOf(res);
+    const gg = gradeOf(res); PROVE.esame(res, gg); if (res.old) return;
     store.sims[res.n] = { best: Math.max(res.prevBest || 0, gg), last: gg, at: res.at };
     store.lastRes = res; save();
   };
@@ -5705,6 +5732,37 @@ const LAV = (() => {
   }
   function start() { var m = document.getElementById('main'); if (!m) return; new MutationObserver(check).observe(m, { childList: true }); check(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+</script>
+<script>
+/* ===== Archivio delle prove: ogni simulazione consegnata resta con domande e risposte, così gli errori si rivedono =====
+   Una voce: { t, s: materia, ty: 't' test | 'n' test numerato | 'e' esame completo, it, kd, ok, bad, n, p, q: [...], a: [...] } oppure { ..., res }.
+   Le domande uscite davvero si salvano col solo id; quelle generate per intero, perché non tornano più uguali. */
+const PROVE = (() => {
+  const KEY = 'byble-prove', SID = 'informatica', PIENE = 14, MAX = 330000;
+  const rd = () => { try { const o = JSON.parse(localStorage.getItem(KEY)); return o && Array.isArray(o.a) ? o : { a: [] }; } catch (e) { return { a: [] }; } };
+  const magra = x => { if (x.m || !x.q) return x; const I = x.q.map((q, i) => i).filter(i => !(x.a[i] != null && x.a[i] === cOf(x.q[i]))); return Object.assign({}, x, { m: 1, i: I, q: I.map(i => x.q[i]), a: I.map(i => x.a[i]) }); };   /* le più vecchie tengono solo gli errori */
+  const cOf = q => { const z = apri(q); return z ? z.c : -1; };
+  function wr(o) {
+    o.a.sort((x, y) => x.t - y.t); const mie = o.a.filter(x => x.s === SID && x.q); mie.slice(0, -PIENE).forEach(x => { o.a[o.a.indexOf(x)] = magra(x); });
+    let s = JSON.stringify(o); while (s.length > MAX && o.a.length > 4) { o.a.shift(); s = JSON.stringify(o); }
+    for (;;) { try { localStorage.setItem(KEY, s); return; } catch (e) { if (o.a.length < 2) return; o.a.shift(); s = JSON.stringify(o); } }
+  }
+  let IX = null;
+  const byId = id => { if (!IX) { IX = {}; if (typeof T270 !== 'undefined') T270.REAL.concat(T270.TWIN, T270.POLI).forEach(q => { IX[q.id] = q; }); } return IX[id]; };
+  const chiudi = q => (q.src !== 'gem' && q.src !== 'bank' && byId(q.id) ? { r: q.id } : { g: q.g, k: q.k, it: q.it, src: q.src, q: q.q, o: q.o, c: q.c, e: q.e });
+  const apri = q => (q.r != null ? byId(q.r) : q);
+  function put(x) { const o = rd(), i = o.a.findIndex(y => y.t === x.t && y.s === x.s); if (i >= 0) o.a[i] = x; else o.a.push(x); wr(o); }
+  const has = t => rd().a.some(x => x.t === t && x.s === SID);
+  const test = r => put(Object.assign({ t: r.t, s: SID, ty: 't', it: r.it || 0, ok: r.ok, bad: r.bad || 0, n: r.n, p: r.p, q: r.qs.map(chiudi), a: r.ans }, r.kd ? { kd: r.kd } : {}));
+  /* una prova riaperta, nella forma che usa la pagina della correzione */
+  function open(x) { const Q = x.q.map(apri), ok = Q.map(q => !!q), f = a => a.filter((_, i) => ok[i]); return { t: x.t, it: x.it, kd: x.kd, ok: x.ok, bad: x.bad, n: x.n, p: x.p, qs: f(Q), ans: f(x.a), m: x.m, ix: x.i ? f(x.i) : null }; }
+  const list = f => rd().a.filter(x => x.s === SID && (!f || f(x))).reverse();
+  const get = t => rd().a.find(x => x.t === t && x.s === SID);
+  /* esame completo di Informatica */
+  function esame(res, p) { const c = JSON.parse(JSON.stringify(res)); c.progs.forEach(g => { ['mine', 'ref'].forEach(k => { if (g[k] && g[k].length > 1500) g[k] = g[k].slice(0, 1500) + '\n…'; }); }); c.old = 1; put({ t: res.at, s: SID, ty: 'e', n: res.n, p, res: c }); }
+  return { KEY, put, has, test, open, list, get, esame, apri };
 })();
 
 </script>
@@ -7189,7 +7247,9 @@ const FLOW = (() => {
   }
   if (rtOld) renderTheory = function () { if (!view.form && !view.full && hasSp()) spiega(); else rtOld.apply(this, arguments); };
   const kind = x => (x.o ? (x.o.length === 2 && x.o[0] === 'Vero' ? 'Vero o falso' : 'Risposta multipla') : INF ? kindLabel(x) : x.n != null ? 'Risposta numerica' : 'Esercizio svolto');
-  function soluz(x) {
+  if (AN) svHTML = m => { const p = Array.isArray(m) ? m : [m]; return p.length === 1 ? '<div class="expl">' + R(p[0]) + '</div>' : PASSI.lista(p, null, 0); };   /* anche nelle soluzioni dello scritto */
+  function soluz(x, k) {
+    if (AN) return x.S === 'r' || x.S === 'g' ? PASSI.domanda({ e: x.m, g: (x.Q && x.Q.g) || x.ty, k: k || view.k }) : PASSI.banca(x, k || view.k);
     if (x.S === 'r' || x.S === 'g') return '<h3>Perché</h3><div class="expl">' + R(x.m) + '</div>' + (x.met ? '<h3>Come si ragiona ogni volta</h3><ol class="how">' + x.met.met.map(y => '<li><div>' + R(y) + '</div></li>').join('') + '</ol><div class="tip warn"><b>L’errore tipico.</b> ' + R(x.met.trap) + '</div>' : '');
     return CH ? solHTML(x, x.S === 'a' ? 'adv' : 'base') : solHTML(x);
   }
@@ -7261,7 +7321,30 @@ const FLOW = (() => {
   /* ---------------------------------------------------------------- simulazioni: test e scritto separati, e si sceglie quale fare */
   const TAB = CH ? 'sims' : AN ? 'exam' : 'esame'; let LST = null, LSV = {};
   const KN = { real: 'uscite', pq: 'Poliquiz', new: 'nuove' };
-  const storia = (L, max, pass, f, t) => (L.length ? '<h3 class="simh-u">' + t + '</h3><div class="t2-sims">' + L.slice(-8).map(x => '<div class="t2-simr' + (x.p >= pass ? ' ok' : '') + '"><b class="num">' + f(x.p) + '</b><span>' + new Date(x.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + (x.kd ? '<br>' + KN[x.kd] : '') + '</span></div>').join('') + '</div>' : '');
+  const storia = (L, max, pass, f, t) => (L.length ? '<h3 class="simh-u">' + t + '</h3><div class="t2-sims">' + L.slice(-8).map(x => { const c = x.v || PROVE.has(x.t), tg = c ? 'button' : 'div'; return '<' + tg + ' class="t2-simr' + (x.p >= pass ? ' ok' : '') + '"' + (c ? ' data-pr="' + (x.v || x.t) + '"' : '') + '><b class="num">' + f(x.p) + '</b><span>' + new Date(x.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + (x.kd ? '<br>' + KN[x.kd] : '') + '</span></' + tg + '>'; }).join('') + '</div>' : '');
+  /* ---------- prove passate: si riaprono con le risposte date, le giuste e le spiegazioni */
+  function recupera() {   /* quello che c'era già prima dell'archivio: l'ultimo test, i test numerati di Chimica, l'ultimo esame di Informatica */
+    try {
+      if (T2) { const r = T2.st().last; if (r && r.qs && !PROVE.has(r.t)) { const e = T2.st().sims.find(x => x.t === r.t); PROVE.test(Object.assign({ kd: e && e.kd }, r)); } }
+      if (CH) Object.keys(store.sims).forEach(key => { const r = store.sims[key] && store.sims[key].last, m = /^([a-z]*)(\d+)$/.exec(key); if (!r || !r.date || !m || PROVE.has(r.date)) return; numerato(m[1], +m[2], r); });
+      if (INF && store.lastRes && !PROVE.has(store.lastRes.at)) PROVE.esame(store.lastRes, gradeOf(store.lastRes));
+    } catch (e) { console.warn('prove', e); }
+  }
+  function numerato(pf, n, r) { const lv = Object.keys(PFX).find(l => PFX[l] === pf); if (lv == null) return; const s = simData(n, lv); if (!s) return; const sc = scoreOf(r, s); PROVE.put({ t: r.date, s: SID, ty: 'n', it: it_(), n, lv, p: sc.pts, ok: sc.c, bad: sc.w, res: r }); }
+  function apriProva(t) {
+    const x = PROVE.get(t); if (!x) return;
+    if (x.ty === 't') go({ v: 't270', s: 'res', r: PROVE.open(x) }); else if (x.ty === 'n') go({ v: 'result', n: x.n, lvl: x.lv, hist: x.res }); else go({ v: 'result', res: x.res });
+  }
+  function listaStorico() {
+    const L = PROVE.list(x => !CH || x.it === it_()), err = T2 ? T2.errori(it_()).length : 0, vecchie = T2 ? T2.st().sims.filter(x => (!CH || x.it === it_()) && !PROVE.has(x.t)).length : 0;
+    const scr = AN ? EX.map((t, i) => [t, i, exScore(t)]).filter(z => z[2] && z[2].n) : [];
+    let h = testa('Prove passate', 'Tocca una prova per rivedere le domande, le tue risposte e le soluzioni.');
+    if (err) h += '<button class="pv-e" id="pv-err"><span><b>Tutti i tuoi errori</b><small>' + err + (err === 1 ? ' domanda' : ' domande') + ' da tutte le prove, divise per argomento</small></span><i aria-hidden="true">→</i></button>';
+    h += L.length ? '<div class="pv-l">' + L.map(x => { const max = INF ? 30 : CH ? 9 : 15, pass = INF ? 18 : CH ? 5.5 : 9, w = x.ty === 'e' ? 0 : x.ty === 'n' ? 15 - x.ok : x.n - x.ok, bi = w - (x.bad || 0); return '<button class="pv-r' + (x.p >= pass ? ' ok' : '') + '" data-pr="' + x.t + '"><b class="num">' + (INF ? fmtGrade(x.p) : T2.fmtScore(x.p)) + '<small>/' + max + '</small></b><span>' + (x.ty === 'e' ? esc(simName(x.n)) : x.ty === 'n' ? esc(simName(x.n, x.lv)) : 'Test' + (x.kd ? ', ' + KN[x.kd] : '')) + '<small>' + new Date(x.t).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + (x.ty === 'e' ? '' : ' · ' + (w ? (x.bad ? x.bad + (x.bad === 1 ? ' sbagliata' : ' sbagliate') : '') + (x.bad && bi ? ', ' : '') + (bi ? bi + ' in bianco' : '') : 'tutte giuste')) + '</small></span><i aria-hidden="true">→</i></button>'; }).join('') + '</div>' : '<p class="muted">Ancora nessuna prova da rivedere. Dalla prossima che consegni la ritrovi qui.</p>';
+    if (vecchie) h += '<p class="muted small">' + (vecchie === 1 ? 'Un test più vecchio non si può riaprire' : vecchie + ' test più vecchi non si possono riaprire') + ': prima si salvava solo il punteggio.</p>';
+    if (scr.length) h += '<h2 class="sh pv-s">Scritti</h2><div class="pv-l">' + scr.map(([t, i, e]) => '<button class="pv-r' + (e.tot >= 8 && e.n === e.all ? ' ok' : '') + '" data-tr="' + i + '"><b class="num">' + T2.fmtScore(e.tot) + '<small>/15</small></b><span>' + esc(t.title) + '<small>' + (e.n === e.all ? 'autovalutazione completa' : e.n + ' punti su ' + e.all + ' valutati') + '</small></span><i aria-hidden="true">→</i></button>').join('') + '</div>';
+    main.innerHTML = h + '</div>'; fine(); all('[data-pr]', b => apriProva(+b.dataset.pr)); all('[data-tr]', b => go({ v: 'trace', i: +b.dataset.tr })); on('#pv-err', () => go({ v: 't270', s: 'err', it: it_() }));
+  }
   const regole = L => '<ul class="simr">' + L.map(x => '<li>' + x + '</li>').join('') + '</ul>';
   const chips = (L, on, at) => '<div class="filters simk" role="group" aria-label="' + (at === 'k' ? 'Che domande vuoi' : 'Filtro') + '">' + L.map(([v, t]) => '<button class="chip" data-' + at + '="' + v + '" aria-pressed="' + (v === on) + '">' + t + '</button>').join('') + '</div>';
   const kindNow = () => { const L = T2.kinds(CH ? it_() : 0); return L.some(x => x[0] === store.simk) ? store.simk : ''; };
@@ -7272,7 +7355,8 @@ const FLOW = (() => {
   }
   const on = (q, f) => { const b = main.querySelector(q); if (b) b.onclick = f; }, all = (q, f) => main.querySelectorAll(q).forEach(b => b.onclick = () => f(b));
   function simHome() {
-    if (view.list) { LST = view.list; return ({ scritto: listaScritto, num: listaNum, esami: listaEsami }[view.list] || listaScritto)(); }
+    recupera();
+    if (view.list) { LST = view.list; return ({ storico: listaStorico, scritto: listaScritto, num: listaNum, esami: listaEsami }[view.list] || listaScritto)(); }
     LST = null;
     const run = T2 ? T2.running : store.run && store.run.end > Date.now() ? store.run : null, min = run ? Math.max(1, Math.ceil((run.end - Date.now()) / 60000)) : 0;
     let h = '<div class="narrow simh"><div class="sechead"><h1>Simulazioni</h1><p>' + (AN ? 'Il test e lo scritto sono due prove diverse: scegli quale fare.' : 'Scegli quale fare.') + '</p></div>';
@@ -7294,7 +7378,8 @@ const FLOW = (() => {
         '<section class="scard"><h2 class="sh">Solo programmazione</h2><p class="muted">Una traccia d’esame alla volta, senza timer, con la verifica del programma.</p><button class="btn big" id="sim-tr">Scegli la traccia</button></section>' +
         '<section class="scard"><h2 class="sh">Prima dell’esame</h2><p class="muted">Entra almeno una volta in CrownLabs con le credenziali del Politecnico: all’esame lavorerai lì.</p><div class="row"><a class="btn" href="' + CROWN_URL + '" target="_blank" rel="noopener">Apri CrownLabs</a><button class="btn" id="freelab">Laboratorio libero</button><button class="btn" id="strat">Strategia per i 90 minuti</button></div></section>';
     }
-    main.innerHTML = h + '</div>';
+    { const n = PROVE.list(x => !CH || x.it === it_()).length; if (n || (T2 && T2.st().sims.length)) h = h.replace('</div><section', '</div><button class="pv-e" id="pv-all"><span><b>Rivedi le prove passate</b><small>' + (n === 1 ? '1 prova' : n + ' prove') + ' con le tue risposte, le soluzioni e tutti gli errori</small></span><i aria-hidden="true">→</i></button><section'); }
+    main.innerHTML = h + '</div>'; on('#pv-all', () => go({ v: 'home', tab: TAB, list: 'storico' })); all('[data-pr]', b => apriProva(+b.dataset.pr));
     on('#sim-go', () => simStart()); on('#sim-re', () => go(T2 ? { v: 't270', s: 'sim', i: 0 } : { v: 'run' })); on('#sim-sc', () => nextTrace()); on('#sim-old', () => go({ v: 'run' }));
     all('[data-l]', b => go({ v: 'home', tab: TAB, list: b.dataset.l }));
     all('[data-k]', b => { store.simk = b.dataset.k; save(); main.querySelectorAll('.simk [data-k]').forEach(x => x.setAttribute('aria-pressed', x === b)); main.querySelector('.simk-t').textContent = kindTxt(store.simk); });
@@ -7445,7 +7530,7 @@ const FLOW = (() => {
   { const g3 = go; go = function (v) { const r = g3.call(this, v); if (view.v === 'scheda') { renderSch(); window.scrollTo(0, 0); } return r; }; }
   { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML) { if (view.v === 'scheda') { $('#back').click(); return true; } if (view.sch) { go({ v: 'scheda' }); return true; } } return b0 ? b0.apply(this, arguments) : false; }; }
 
-  return { studia, U, pickNext, nextPoli, polStat, simHome, simStart, nextTrace, redo, bankQ, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => (x.S === 'a' && x.I === i) || (x.Q && x.Q.ai === i && x.S === 'r')), clear: () => { for (const k in cache) delete cache[k]; } };
+  return { studia, U, pickNext, nextPoli, polStat, simHome, sol: q => soluz(fromQ(q, q.src === 'gem' ? 'g' : 'r'), +q.k), simStart, nextTrace, redo, bankQ, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => (x.S === 'a' && x.I === i) || (x.Q && x.Q.ai === i && x.S === 'r')), clear: () => { for (const k in cache) delete cache[k]; } };
 })();
 
 </script>
