@@ -1278,7 +1278,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 #tab-impara, #tab-tracce, #tab-imp, [data-dock="impara"], [data-dock="tracce"], [data-dock="imp"] { display: none !important; }
 .mezzi { display: flex; gap: 8px; margin: 12px calc(50% - 50vw) 0; padding: 0 calc(50vw - 50%) 6px; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 16px; scroll-snap-type: x proximity; }
 .mezzi::-webkit-scrollbar { display: none; }
-.btn.mz { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px 6px 12px; text-align: left; scroll-snap-align: start; text-decoration: none; }
+.btn.mz { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px 6px 12px; text-align: left; scroll-snap-align: start; text-decoration: none; }
 .btn.mz svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
 .btn.mz > span { display: grid; line-height: 1.2; white-space: nowrap; font-weight: 600; }
 .btn.mz small { font-weight: 400; font-size: .78rem; color: var(--muted); max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
@@ -6496,7 +6496,8 @@ const T270 = (() => {
     const s = st(), out = [], g = GEN();
     for (let n = 1; n <= F.n; n++) {
       const reals = shuffle(REAL.filter(q => q.it === n)).sort((a, b) => (s.q[a.id] ? 1 : 0) - (s.q[b.id] ? 1 : 0));
-      const types = g ? shuffle(g.list().filter(t => g.G[t].it === n)) : [];
+      /* i tipi usciti più spesso al test hanno più probabilità di quelli solo simili */
+      const w = t => 1 + REAL.filter(q => (ALIAS[q.g] || q.g) === t).length, types = g ? g.list().filter(t => g.G[t].it === n).map(t => [t, -Math.log(1 - Math.random()) / w(t)]).sort((x, y) => x[1] - y[1]).map(x => x[0]) : [];
       let q = null;
       if (reals.length && (!types.length || Math.random() < 0.4)) q = reals[0];
       for (let t = 0; !q && t < types.length * 2; t++) q = gem(types[t % types.length]);

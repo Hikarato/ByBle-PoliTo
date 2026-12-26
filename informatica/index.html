@@ -1789,7 +1789,7 @@ main.enter > *:nth-child(3) { animation-delay: 60ms !important; }
 #tab-impara, #tab-tracce, #tab-imp, [data-dock="impara"], [data-dock="tracce"], [data-dock="imp"] { display: none !important; }
 .mezzi { display: flex; gap: 8px; margin: 12px calc(50% - 50vw) 0; padding: 0 calc(50vw - 50%) 6px; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 16px; scroll-snap-type: x proximity; }
 .mezzi::-webkit-scrollbar { display: none; }
-.btn.mz { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px 6px 12px; text-align: left; scroll-snap-align: start; text-decoration: none; }
+.btn.mz { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px 6px 12px; text-align: left; scroll-snap-align: start; text-decoration: none; }
 .btn.mz svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
 .btn.mz > span { display: grid; line-height: 1.2; white-space: nowrap; font-weight: 600; }
 .btn.mz small { font-weight: 400; font-size: .78rem; color: var(--muted); max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
