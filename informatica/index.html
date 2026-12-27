@@ -1872,6 +1872,8 @@ button.t2-simr { background: none; color: inherit; font: inherit; cursor: pointe
 .svm { list-style: none; counter-reset: m; padding: 0; margin: 6px 0 14px; } .svm > li { counter-increment: m; position: relative; padding: 0 0 8px 24px; margin: 0; line-height: 1.6; } .svm > li::before { content: counter(m) '.'; position: absolute; left: 0; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
 .er-h .btn { white-space: nowrap; flex: none; min-height: 40px; padding: 6px 14px; }
 
+.polt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 16px; } .polt > span { color: var(--muted); font-size: .92rem; } .polt .btn { min-height: 44px; } .polt small { color: var(--muted); margin-left: 4px; font-weight: 400; }
+
 /* Macchine: figure isometriche fatte con Anatomy */
 .an { --anatomy-paper: var(--surface); --anatomy-weight: .7px; --anatomy-halo: #000; --anatomy-halo-opacity: .5; --an-ink: var(--ink); --an-bg: var(--surface); --an-glass: #cfe3f5; --an-ge: #b9cfe2; --an-gf: .09; }
 :root[data-theme="light"] .an { --anatomy-halo: #3f4654; --anatomy-halo-opacity: .3; --an-glass: #7fa3c4; --an-ge: #6d88a3; --an-gf: .12; }
@@ -1985,6 +1987,7 @@ button.t2-simr { background: none; color: inherit; font: inherit; cursor: pointe
   .vb-fig svg { font-size: 18px; } .vb-fig .mu:not([font-size]) { font-size: 16px; }
 .vb-fig.is-sim { padding: 8px; } .vb-fig canvas { display: block; }
 .vb-fig svg text.bt { fill: var(--ink); }
+.vb-fig .isb { stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
 /* ByBle: barra della sincronizzazione e scheda dell'accesso con Google */
 .syncbar {
   position: fixed; left: 50%; transform: translateX(-50%);
@@ -6551,6 +6554,58 @@ const ANAT = (() => {
   };
 })();
 
+/* ===== Macchina sugli isomeri: girare attorno a un legame, cis e trans, lo specchio ===== */
+(() => {
+  const { M, world, pz, cl, mix, r1 } = ANAT, esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), rad = d => d * Math.PI / 180, ease = u => u * u * (3 - 2 * u), sb = s => s.replace(/\d/g, c => '₀₁₂₃₄₅₆₇₈₉'[c]);
+  const COL = { CH3: 'b', C2H5: 'g', H: 'h', C: 'm', OH: 'r' }, RB = { CH3: 14.5, C2H5: 15.5, H: 9.6, C: 12.5, OH: 13 };
+  const W = world(400, 330, [[-104, -34, -10], [104, -34, -10], [-104, 36, -10], [104, 36, -10], [-60, 0, 128], [60, 0, 128]], { pad: 5, azimuth: 82, elevation: 13 });
+  const palla = (w, c, g) => pz(g === 'C' ? 'c' : 'g', w.ball(c, RB[g], COL[g], { t: sb(g), tc: g === 'H' ? '#111827' : g === 'C' ? '#111827' : '#fff' }));
+  const asta = (w, a, b, o, nn) => { const d = [0, 1, 2].map(j => b[j] - a[j]); let s = ''; for (let q = 0; q < o; q++) { const k = (q - (o - 1) / 2) * 9; s += w.tube([[0, 1, 2].map(j => a[j] + d[j] * .2 + nn[j] * k), [0, 1, 2].map(j => a[j] + d[j] * .8 + nn[j] * k)], o > 1 ? 1.7 : 2.4, '#aab4c2'); } return s; };
+  const led = (w, t, k) => pz('dis', w.box(-64, 24, 128, 9, -4, 17, { m: 'gomma', r: 2 }) + w.front(-60, 33, 11, '<rect width="120" height="11.5" rx="1.2" fill="' + (k === 2 ? '#3b0a0a' : '#0b2a1f') + '" stroke="#020617" stroke-width=".6"/><text x="60" y="8.4" text-anchor="middle" style="font-size:' + r1(Math.min(7.6, 112 / (t.length * .6))) + 'px;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;fill:' + (k === 2 ? '#fca5a5' : '#86efac') + '">' + esc(t) + '</text>'));
+  /* quattro casi: [nome, ordine del legame, gruppi a sinistra, gruppi a destra] */
+  const CASI = [['butano', 1, ['CH3', 'H', 'H'], ['CH3', 'H', 'H']], ['2-butene', 2, ['CH3', 'H'], ['CH3', 'H']], ['1-butene', 2, ['H', 'H'], ['C2H5', 'H']]];
+  const Z0 = 70, X0 = 23, bloc = (s) => s.m && s.m < 3;
+  const gira = s => (bloc(s) ? (s.t ? 180 : 0) + 11 * Math.sin(Math.PI / 2 * cl(s.g / 60, 0, 1)) : s.g);   /* il doppio legame cede di pochi gradi e basta */
+  function molecola(w, s) {
+    const [, o, SX, DX] = CASI[s.m], Q = [], tA = s.A == null ? gira(s) : s.A, A = [-X0, 0, Z0], B = [X0, 0, Z0], sp3 = o === 1, ax = sp3 ? .33 : .5, rd = sp3 ? .94 : .866;
+    const metti = (c, sx, L, th) => L.forEach((g, i) => { const f = rad(th + i * 360 / L.length), R = g === 'H' ? 34 : 45, p = [c[0] + sx * ax * R, rd * R * Math.sin(f), c[2] + rd * R * Math.cos(f)]; Q.push([[0, 1, 2].map(j => (c[j] + p[j]) / 2), asta(w, c, p, 1, [0, 0, 0]), -2]); Q.push([p, palla(w, p, g), 0]); });
+    metti(A, -1, SX, 0); metti(B, 1, DX, tA); Q.push([[0, 0, Z0], pz('leg', asta(w, A, B, o, [0, 0, 1])), -2], [A, palla(w, A, 'C'), 0], [B, palla(w, B, 'C'), 0]);
+    Q.sort((a, b) => w.dep(a[0]) + a[2] - w.dep(b[0]) - b[2]);
+    const st = [-X0, X0].map((x, i) => w.cyl(x, -24, 3.4, -2, Z0 + 2, { m: 'acciaio' }) + w.tube([[x, -24, Z0], [x, -8, Z0]], 2.4, '#64748b')).join('');
+    return [st, pz('ghi', w.disc([X0, -21, Z0], [0, 1, 0], 9, 4, { m: 'ottone' }) + w.box(X0 - 11, -31, 22, 14, -4, 5, { m: 'gomma', r: 2 })), Q.map(q => q[1]).join('')];
+  }
+  /* specchio: il gruppo in alto resta in asse, gli altri tre girano */
+  const DIV = [['CH3', 'OH', 'H'], ['CH3', 'CH3', 'H']];
+  const uguali = (s, a) => { const L = DIV[s.e ? 1 : 0], n = ((Math.round(a / 120) % 3) + 3) % 3, R = [L[0], L[2], L[1]]; return Math.abs(a - Math.round(a / 120) * 120) > 9 ? -1 : 1 + L.filter((g, i) => R[(i - n + 3) % 3] === g).length; };
+  function specchio(w, s) {
+    const L = DIV[s.e ? 1 : 0], T = s.e ? 'OH' : 'C2H5', out = [], uno = (cx, G, a) => { const c = [cx, 0, Z0 - 4], Q = [], add = (p, g) => { Q.push([[0, 1, 2].map(j => (c[j] + p[j]) / 2), asta(w, c, p, 1, [0, 0, 0]), -2]); Q.push([p, palla(w, p, g), 0]); }; add([cx, 0, c[2] + 40], T);
+        G.forEach((g, i) => { const f = rad(a + 30 + i * 120), R = g === 'H' ? 32 : 39; add([cx + .94 * R * Math.cos(f), .94 * R * Math.sin(f), c[2] - .33 * R], g); }); Q.push([c, palla(w, c, 'C'), 0]); Q.sort((x, y) => w.dep(x[0]) + x[2] - w.dep(y[0]) - y[2]); return Q.map(q => q[1]).join(''); };
+    [-52, 52].forEach(x => out.push(w.cyl(x, 0, 15, -4, 4, { m: x > 0 ? 'ottone' : 'gomma' }) + w.cyl(x, 0, 2.4, 0, Z0 - 14, { m: 'acciaio' })));
+    out.push(uno(-52, L, 0), pz('spe', w.box(-3, -30, 6, 54, -3, 4, { m: 'gomma', r: 1 }) + w.path([[0, -28, 1], [0, 22, 1], [0, 22, 104], [0, -28, 104]], 'fill="#7dd3fc" fill-opacity=".45" stroke="#e0f2fe" stroke-width="2"', true)), uno(52, [L[0], L[2], L[1]], s.g)); return out;
+  }
+  const NM = ['Legame singolo', 'Doppio: 2-butene', 'Doppio: 1-butene', 'Specchio'];
+  M.isomeri = {
+    sub: 'chimica', t: 'Gira o non gira?', alt: 'Molecola a palline su due sostegni: la metà destra può girare attorno al legame centrale', vb: [400, 330], anim: true, s0: { T: 0, t0: -9, k0: '', A: 0, t: 0, e: 0 },
+    avanza: (s, d) => { s.T += d; const w = s.m === 3 ? 0 : gira(s); s.A += (w - s.A) * Math.min(1, d * 7); if (Math.abs(w - s.A) < .2) s.A = w; },
+    ctl: [{ k: 'm', t: 'Che cosa provi', opts: NM, v: 0 }, { k: 'g', t: 'Gira la parte destra', a: 0, b: 360, st: 5, v: 0, f: v => Math.round(v) + '°' }, { act: s => { s.t = s.t ? 0 : 1; s.g = 0; if (s.m !== 1) s.m = 1; }, t: 'Cis ↔ trans' }, { act: s => { s.e = s.e ? 0 : 1; s.m = 3; }, t: 'Due gruppi uguali' }, { act: s => { s.g = 0; s.t = 0; s.e = 0; }, t: 'Da capo' }],
+    draw(s) {
+      const w = W, sp = s.m === 3, L = [w.banco(-102, -34, 204, 70, { riga: false })]; if (sp) L.push(...specchio(w, s)); else L.push(...molecola(w, s));
+      const n = sp ? uguali(s, s.g) : 0, b = bloc(s) && s.g > 0; let f = '';
+      if (s.m === 1 && !s.g && !s.t && Math.abs(s.A) < 4) f = pz('dip', w.frec([0, 10, Z0 - 16], [0, 10, Z0 - 46], '#38bdf8'));
+      L.push(f); L.push(led(w, sp ? (n === 4 ? 'coincidono tutti e 4' : n < 0 ? 'gira ancora…' : 'coincidono ' + n + ' su 4') : b ? 'BLOCCATO: ' + (s.m === 2 ? 'doppio legame' : s.t ? 'resta trans' : 'resta cis') : s.m === 0 ? 'gira: ' + Math.round(s.g) + '°' : s.m === 1 ? (s.t ? 'trans: dipolo zero' : 'cis: dipolo non zero') : 'niente cis-trans', b || (sp && n > 0 && n < 4) ? 2 : 1)); return L;
+    },
+    led: s => ['butano <b>C₄H₁₀</b>', '2-butene <b>C₄H₈</b>', '1-butene <b>C₄H₈</b>', s.e ? '<b>2-propanolo</b>' : '<b>2-butanolo</b>'][s.m],
+    say(s) {
+      if (s.m === 0) return s.g ? 'Gira liberamente. Il disegno cambia, la molecola <b>no</b>: è sempre butano. Queste si chiamano <b>conformazioni</b>, non isomeri.' : 'Un legame <b>singolo</b> è come un perno. Trascina il cursore.';
+      if (s.m === 1) return s.g ? 'Cede di pochi gradi e torna indietro: per girare davvero dovresti <b>spezzare il legame π</b>. Per questo cis e trans sono <b>due molecole diverse</b>.' : (s.t ? 'I due CH₃ sono da parti opposte: <b>trans</b>. Le due spinte si annullano, dipolo <b>zero</b>.' : 'I due CH₃ sono dalla stessa parte: <b>cis</b>. Le due spinte si sommano, dipolo <b>non nullo</b> (freccia azzurra).');
+      if (s.m === 2) return s.g ? 'Anche qui il doppio legame non gira.' : 'Il carbonio a sinistra ha <b>due H uguali</b>. Scambiarli non cambia niente: il 1-butene <b>non</b> ha cis e trans.';
+      const n = uguali(s, s.g); return s.e ? (n === 4 ? 'Coincidono tutti: è <b>la stessa molecola</b>. Con due gruppi uguali il carbonio <b>non</b> è chirale.' : 'Ora due gruppi sono uguali (due CH₃). Gira la molecola di destra finché coincide con quella di sinistra.') : n < 0 ? 'A sinistra la molecola, a destra la sua immagine. Prova a farle diventare uguali.' : 'Coincidono solo <b>' + n + ' gruppi su 4</b>. Prova altri angoli: non ci riesci mai. Quattro gruppi diversi = carbonio <b>chirale</b>, due <b>enantiomeri</b>.';
+    },
+    pezzi: { leg: ['Il legame centrale', 'Un’asta sola: legame singolo, gira. Due aste: legame doppio, bloccato.'], g: ['Un gruppo', 'Arancio CH₃, bianco H, rosso OH, verde C₂H₅.'], c: ['Carbonio', 'Per sapere se c’è isomeria guarda che cosa porta attaccato: gruppi diversi o uguali?'], ghi: ['Ghiera', 'Fa girare la metà destra della molecola.'], dip: ['Dipolo', 'La somma delle due spinte. Nel trans si annulla.'], spe: ['Specchio', 'A destra c’è l’immagine riflessa della molecola di sinistra.'], dis: ['Risultato', 'Che cosa è successo.'] },
+    passi: [{ h: 'Butano, legame <b>singolo</b>. Giriamo: il disegno cambia, la molecola è sempre lei.', fa: s => { s.m = 0; s.g = 120; }, p: 'ghi leg' }, { h: 'Doppio legame: <b>non gira</b>. È bloccato dal legame π.', fa: s => { s.m = 1; s.t = 0; s.g = 90; }, p: 'leg dis' }, { h: 'Quindi i gruppi restano dove sono. Stessa parte: <b>cis</b>.', fa: s => { s.m = 1; s.t = 0; s.g = 0; }, p: 'g dip' }, { h: 'Parti opposte: <b>trans</b>. È un’altra molecola, con dipolo zero.', fa: s => { s.m = 1; s.t = 1; s.g = 0; }, p: 'g' }, { h: 'Nel <b>1-butene</b> un carbonio ha due H uguali: cis e trans non esistono.', fa: s => { s.m = 2; s.g = 0; s.t = 0; }, p: 'c g' }, { h: 'Quattro gruppi diversi: molecola e immagine <b>non coincidono mai</b>.', fa: s => { s.m = 3; s.e = 0; s.g = 120; }, p: 'spe c' }, { h: 'Due gruppi uguali: girando <b>coincidono</b>. Niente isomeri ottici.', fa: s => { s.m = 3; s.e = 1; s.g = 0; for (let a = 0; a < 360; a += 120) if (uguali(s, a) === 4) s.g = a; }, p: 'spe dis' }]
+  };
+})();
+
 /* ===== Macchine sui dizionari: la cassettiera (le operazioni) e il dizionario che cresce riga per riga ===== */
 (() => {
   const { M, world, pz, cl, mix, r1 } = ANAT, esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -6819,6 +6874,21 @@ const VF = (() => {
     (p.q || []).forEach(q => { const A = p.a[q[0]]; s += T(X(A[1]) + 24, Y(A[2]) - 16, q[1], 'c2 b', 'middle', 16); });
     return svg(W, H, s, 'struttura');
   };
+  /* strutture a confronto, con il nome sotto: m = [{a:[[gruppo,x,y,evidenza]], b:[[i,j,ordine,cuneo]], c, d, r}], n colonne */
+  F.iso = p => {
+    const W = 370, n = p.n || 2, cw = W / n, E = p.m.map(m => { const X = m.a.map(q => q[1]), Y = m.a.map(q => q[2]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), k = Math.min(n > 2 ? 40 : 50, (cw - (x1 - x0 > 3.5 ? 38 : 46)) / Math.max(.6, x1 - x0)); return { m, k, x0, x1, y0, y1, h: (y1 - y0) * k }; });
+    let s = '', y = 0; for (let r = 0; r < E.length; r += n) { const R = E.slice(r, r + n), h = Math.max(...R.map(e => e.h)) + 38; R.forEach((e, j) => { const { m, k } = e, fs = n > 2 ? 14 : e.x1 - e.x0 > 3.5 ? 12.5 : 16, w = t => String(t).length * fs * .33 + (fs < 14 ? 1.5 : 3), cx = (R.length < n ? (W - R.length * cw) / 2 : 0) + cw * (j + .5), P = m.a.map(q => [cx + (q[1] - (e.x0 + e.x1) / 2) * k, y + h / 2 + (q[2] - (e.y0 + e.y1) / 2) * k, q[0]]);
+        (m.r || []).forEach(q => { s += '<circle class="ax" cx="' + f1(cx + (q[0] - (e.x0 + e.x1) / 2) * k) + '" cy="' + f1(y + h / 2 + (q[1] - (e.y0 + e.y1) / 2) * k) + '" r="' + f1(q[2] * k) + '"/>'; });
+        m.b.forEach(b => { const A = P[b[0]], B = P[b[1]], L0 = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, ux = (B[0] - A[0]) / L0, uy = (B[1] - A[1]) / L0, cut = q => (q[2] ? Math.min(Math.abs(ux) > .01 ? w(q[2]) / Math.abs(ux) : 1e9, Math.abs(uy) > .01 ? fs * .62 / Math.abs(uy) : 1e9) : 0), a = cut(A), z = cut(B), x1 = A[0] + ux * a, y1 = A[1] + uy * a, x2 = B[0] - ux * z, y2 = B[1] - uy * z, nx = -uy, ny = ux;
+          if (b[3] === 1) s += '<path class="wd" d="M' + f1(x1) + ' ' + f1(y1) + 'L' + f1(x2 + nx * 5) + ' ' + f1(y2 + ny * 5) + 'L' + f1(x2 - nx * 5) + ' ' + f1(y2 - ny * 5) + 'Z"/>';
+          else if (b[3] === 2) for (let i = 0; i < 6; i++) { const q = i / 5, d = 1 + 4 * q; s += L(x1 + (x2 - x1) * q + nx * d, y1 + (y2 - y1) * q + ny * d, x1 + (x2 - x1) * q - nx * d, y1 + (y2 - y1) * q - ny * d, 'isb'); }
+          else for (let i = 0; i < b[2]; i++) { const q = (i - (b[2] - 1) / 2) * 5.5; s += L(x1 + nx * q, y1 + ny * q, x2 + nx * q, y2 + ny * q, 'isb'); } });
+        m.a.forEach((q, i) => { if (q[0]) s += T(P[i][0], P[i][1] + fs * .35, q[0], q[3] ? 'c1 b' : 'b', 'middle', fs); });
+        s += T(cx, y + h + 12, m.c, 'b', 'middle', n > 2 ? 13 : 14.5) + (m.d ? T(cx, y + h + 28, m.d, '', 'middle', n > 2 ? 11.5 : 12.5) : ''); });
+      y += h + (R.some(e => e.m.d) ? 42 : 24); }
+    if (p.mir) s += '<path class="da" d="M' + W / 2 + ' 8V' + (y - 26) + '" stroke-dasharray="6 5"/>' + T(W / 2, y - 6, 'specchio', '', 'middle', 12);
+    return svg(W, Math.round(y + (p.mir ? 4 : 0)), s, 'strutture a confronto: ' + p.m.map(m => m.c).join(', '));
+  };
   F.bal = p => { /* conta degli atomi a sinistra e a destra */
     const W = 420, rh = 44, H = 40 + p.r.length * rh; let s = T(160, 22, 'a sinistra', 'mu') + T(290, 22, 'a destra', 'mu');
     p.r.forEach((r, i) => { const y = 34 + i * rh, ok = r[1] === r[2]; s += T(40, y + 26, r[0], 'b', 'middle', 18) + B(120, y, 80, 36, ok ? 'bk' : 'bx', 8) + B(250, y, 80, 36, ok ? 'bk' : 'bx', 8) + T(160, y + 25, Math.round(r[1]), 'b', 'middle', 18) + T(290, y + 25, Math.round(r[2]), 'b', 'middle', 18) + T(372, y + 25, ok ? '✓' : '≠', ok ? 'ck b' : 'cb b', 'middle', 20); });
@@ -7016,6 +7086,7 @@ const FA = (() => {
   const eq = (...a) => a.map(x => dir(90, x)), GE = { lin: [eq(0, 180), []], trig: [eq(0, 120, 240), []], bent3: [eq(0, 120), eq(240)], tet: [[dir(0, 0), dir(109.5, 0), dir(109.5, 120), dir(109.5, 240)], []], pyr: [[dir(111, 0), dir(111, 120), dir(111, 240)], [dir(0, 0)]], bent: [[dir(127.75, 0), dir(127.75, 180)], [dir(55, 90), dir(55, 270)]], tbp: [[dir(0, 0), dir(180, 0), ...eq(0, 120, 240)], []], seesaw: [[dir(0, 0), dir(180, 0), ...eq(0, 120)], eq(240)], tshape: [[dir(0, 0), dir(180, 0), ...eq(0)], eq(120, 240)], lin5: [[dir(0, 0), dir(180, 0)], eq(0, 120, 240)], oct: [[dir(0, 0), dir(180, 0), ...eq(0, 90, 180, 270)], []], sqpyr: [[dir(0, 0), ...eq(0, 90, 180, 270)], [dir(180, 0)]], sqpl: [eq(0, 90, 180, 270), [dir(0, 0), dir(180, 0)]] };
   const ECL = { H: 'h', C: 'c', N: 'n', O: 'o', F: 'g', Cl: 'cl', Br: 'fe', S: 's', P: 'b', Na: 'na', B: 'al', X: 'viola', A: 'a' }, ec = e => ANAT.COL[ECL[e]] ? ECL[e] : 'm', scuro = /^(c|n|na|fe|o|a)$/;
   const lobo = (w, c, d, a, b, col, o) => { const V = Math.hypot(1, 0), m = [0, 1, 2].map(i => c[i] + d[i] * a), P = w.A(m), Q = w.A([0, 1, 2].map(i => m[i] + d[i])), dx = Q[0] - P[0], dy = Q[1] - P[1], l = Math.hypot(dx, dy) / w.sc, A0 = Math.hypot(a * l, b * Math.sqrt(Math.max(0, 1 - l * l))) * w.sc; return '<ellipse cx="' + r1(P[0]) + '" cy="' + r1(P[1]) + '" rx="' + r1(A0) + '" ry="' + r1(b * w.sc) + '" transform="rotate(' + r1(Math.atan2(dy, dx) * 180 / Math.PI) + ' ' + r1(P[0]) + ' ' + r1(P[1]) + ')" fill="url(#ab-' + col + ')" opacity="' + (o || .8) + '"/>'; };
+  A.iso = p => old('iso', p);   /* strutture a confronto: piane, a tutta larghezza, così i nomi si leggono anche sul telefono */
   A.mol = (p, C, t) => { if (p.bare) return null; const W = 380, H = 330, S3 = [], R = 44; let P = [], ey = 0, big;
     if (p.g) { const [G, LP] = GE[p.g], z0 = p.g === 'pyr' || p.g === 'bent' ? 10 : 0; big = 62; const w = world(W, H, [[-big, -big * .6, -big * .8 + 0], [big, big * .6, big * .8], [-big, big * .6, -big * .8], [big, -big * .6, big * .8]], Object.assign({ pad: 26 }, cam('mol', 56, 14))), c = [0, 0, z0]; S3.push([c, w.ball(c, 13, ec(p.c), { t: p.c, tc: scuro.test(ec(p.c)) ? '#fff' : '#111827' }), .1]);
       G.forEach((d, i) => { const e = [0, 1, 2].map(j => c[j] + d[j] * R), el = p.L[i % p.L.length], o = p.o ? p.o[i % p.o.length] : 1, m = [0, 1, 2].map(j => c[j] + d[j] * R * .5), nn = Math.abs(d[2]) > .9 ? [1, 0, 0] : [-d[1], d[0], 0], ln = Math.hypot(...nn) || 1; let s = ''; for (let q = 0; q < o; q++) { const k = (q - (o - 1) / 2) * 5 / ln; s += w.tube([[0, 1, 2].map(j => c[j] + d[j] * 12.6 + nn[j] * k), [0, 1, 2].map(j => e[j] - d[j] * (el === 'H' ? 8.4 : 10.4) + nn[j] * k)], o > 1 ? 1.5 : 2.4, '#aab4c2'); } if (p.dip) s += w.frec([0, 1, 2].map(j => c[j] + d[j] * R * .3 + (j === 2 ? 11 : 0)), [0, 1, 2].map(j => c[j] + d[j] * R * .78 + (j === 2 ? 11 : 0)), '#f97316'); S3.push([m, s, -1.5]); S3.push([e, w.ball(e, el === 'H' ? 9 : 11, ec(el), { t: el, tc: scuro.test(ec(el)) ? '#fff' : '#111827' }), 0]); });
@@ -7243,13 +7314,17 @@ const FLOW = (() => {
   function bestP(items, L) { if (!L.length) return -1; const w = i => (items[i].pf === 'pq' ? 1 + (items[i].pn - 1) * 1.5 : -1) + Math.random() * 1.4; return L.map(i => [w(i), i]).sort((a, b) => b[0] - a[0])[0][1]; }
   const POL = T2 && CH ? T2.POLI : [], polOn = () => POL.length > 0 && it_() === 2;
   const stP = (q, s) => { const r = s[q.id]; if (r) return T2.lastOk({ q: { z: r } }, 'z') ? 2 : 3; const d = store.done['a' + q.k]; return d ? d[q.ai] : undefined; };      /* le stesse domande fatte nel Megaquiz o nella sessione di Oggi valgono anche qui */
-  function polStat() { const s = T2.st().q; let fatte = 0, ok = 0; POL.forEach(q => { const v = stP(q, s); if (v) { fatte++; if (v === 2) ok++; } }); return { tot: POL.length, fatte, ok }; }
+  /* temi: isomeri e nomi. Le domande del Poliquiz (più quelle vere) in un ordine che va dal facile al difficile */
+  const temaQ = tm => { const M = {}; T2.REAL.concat(POL).forEach(q => { M[q.id] = q; }); return T2.TEMI[tm].id.map(i => M[i]).filter(q => q && U(q.k).items.some(y => y.I === q.id)); };
+  const temiH = () => (polOn() ? Object.keys(T2.TEMI).map(tm => { const z = polStat(temaQ(tm)); return '<button class="btn" data-tm="' + tm + '">' + esc(T2.TEMI[tm].t) + ' <small>' + (z.fatte ? z.fatte + ' di ' + z.tot : z.tot + ' domande') + '</small></button>'; }).join('') : '');
+  const temiOn = el => el.querySelectorAll('[data-tm]').forEach(b => { b.onclick = () => { live.forEach(s => s.stop && s.stop()); live = []; nextPoli(b.dataset.tm); }; });
+  function polStat(L) { const s = T2.st().q; let fatte = 0, ok = 0; (L || POL).forEach(q => { const v = stP(q, s); if (v) { fatte++; if (v === 2) ok++; } }); return { tot: (L || POL).length, fatte, ok }; }
   const PS = { n: 0, last: [] };
-  function nextPoli() {
-    const s = T2.st().q, nuove = [], perse = []; PS.n++;
-    POL.forEach(q => { const v = stP(q, s); if (PS.last.includes(q.id)) return; if (!v) nuove.push(q); else if (v !== 2) perse.push(q); });
-    let q; if (perse.length && (PS.n % 6 === 0 || !nuove.length)) q = rand(perse); else if (nuove.length) q = nuove[bestP(nuove.map(y => ({ pf: y.f, pn: y.n })), nuove.map((_, i) => i))]; else q = rand(POL);
-    PS.last = PS.last.concat(q.id).slice(-12); const i = U(q.k).items.findIndex(y => y.I === q.id); go(Object.assign(blank(q.k, i, []), { poli: 1 }));
+  function nextPoli(tm) {
+    const s = T2.st().q, nuove = [], perse = [], Q = tm ? temaQ(tm) : POL; PS.n++;
+    Q.forEach(q => { const v = stP(q, s); if (PS.last.includes(q.id)) return; if (!v) nuove.push(q); else if (v !== 2) perse.push(q); });
+    let q; if (perse.length && (PS.n % 6 === 0 || !nuove.length)) q = rand(perse); else if (nuove.length) q = tm ? nuove[0] : nuove[bestP(nuove.map(y => ({ pf: y.f, pn: y.n })), nuove.map((_, i) => i))]; else q = rand(Q.filter(y => !PS.last.includes(y.id)).concat(Q.length < 2 ? Q : []));
+    PS.last = PS.last.concat(q.id).slice(-12); const i = U(q.k).items.findIndex(y => y.I === q.id); go(Object.assign(blank(q.k, i, []), tm ? { poli: 1, tm } : { poli: 1 }));
   }
   function pickNext(k) {
     const t = U(k), S = ses(k), rec = new Set(S.last.slice(-12)); S.n++;
@@ -7309,8 +7384,8 @@ const FLOW = (() => {
     const k = view.k, key = it_(), t = U(k), v = view; live.forEach(s => s.stop && s.stop()); live = [];
     if (!SPG[key]) { main.innerHTML = '<p class="muted">Apro la spiegazione…</p>'; try { SPG[key] = await (await fetch('spiega' + (key || '') + '.json')).json(); } catch (e) { main.innerHTML = '<p>Non riesco ad aprire la spiegazione: controlla la connessione e riprova.</p>'; return; } if (view !== v) return; }
     const d = SPG[key][k], b = bibOf(k);
-    main.innerHTML = '<div class="narrow spg"><button class="btn ghost" id="back">← Torna agli esercizi</button><h1>' + esc(t.title) + '</h1><p class="lead">' + RS(d.i) + '</p><div class="an-qui"></div>' + RS(d.h) + (d.f ? '<section class="spg-f"><h3>In breve</h3>' + RS(d.f) + '</section>' : '') + '<div class="row spg-e">' + (b ? '<a class="btn" href="' + b.href + '" download="' + b.name + '">Scarica tutto l’argomento in PDF</a>' : '') + (d.full ? '<button class="btn" id="full">La teoria completa</button>' : '') + '<button class="btn primary" id="back2">Adesso gli esercizi →</button></div></div>';
-    main.querySelectorAll('.spg table').forEach(x => { const w = document.createElement('div'); w.className = 'tw'; x.replaceWith(w); w.appendChild(x); });
+    main.innerHTML = '<div class="narrow spg"><button class="btn ghost" id="back">← Torna agli esercizi</button><h1>' + esc(t.title) + '</h1><p class="lead">' + RS(d.i) + '</p>' + (CH && it_() === 2 && k < 3 ? '<p class="polt"><span>Allenati con il Poliquiz:</span>' + temiH() + '</p>' : '') + '<div class="an-qui"></div>' + RS(d.h) + (d.f ? '<section class="spg-f"><h3>In breve</h3>' + RS(d.f) + '</section>' : '') + '<div class="row spg-e">' + (b ? '<a class="btn" href="' + b.href + '" download="' + b.name + '">Scarica tutto l’argomento in PDF</a>' : '') + (d.full ? '<button class="btn" id="full">La teoria completa</button>' : '') + '<button class="btn primary" id="back2">Adesso gli esercizi →</button></div></div>';
+    temiOn(main); main.querySelectorAll('.spg table').forEach(x => { const w = document.createElement('div'); w.className = 'tw'; x.replaceWith(w); w.appendChild(x); });
     const strette = () => { if (view === v) { main.querySelectorAll('.spg .katex').forEach(x => { const c = x.closest('p,li,td,.katex-display,div'); if (c && !x.closest('.tw') && x.getBoundingClientRect().right > c.getBoundingClientRect().right + 1) { x.style.cssText = 'display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0;vertical-align:middle'; } }); } }; strette(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(strette); setTimeout(strette, 500);
     main.querySelectorAll('.figx').forEach(el => { const p = (0, eval)('(' + el.dataset.p + ')'), n = el.dataset.n; if (VS[n]) { el.classList.add('is-sim'); const o = new IntersectionObserver(E => { if (E[0].isIntersecting) { o.disconnect(); live.push(VS[n](el, p)); } }); o.observe(el); } else el.innerHTML = VF.html(n, p); });
     { const mq = typeof MACC !== 'undefined' ? MACC.per('informatica', it_(), k) : [], q = main.querySelector('.an-qui'); if (mq.length && q) live.push({ stop: MACC.incorpora(q, mq) }); }
@@ -7332,7 +7407,7 @@ const FLOW = (() => {
     const st0 = G.stars(s.seen, s.ok, s.bad, 500), need = [20, 80, 200][Math.min(2, st0)], cat = x.pf === 'q6' ? ['Dai quiz di Chimica', 'cs'] : x.sim ? ['Dal tuo prof', 'cs'] : CATL[x.cat], prev = status(k, x);
     let h = '<div class="narrow flow"><div class="tophead"><button class="btn ghost" id="back">← Argomenti</button>' + G.xpill() + '</div><h1>' + esc(t.title) + '</h1>' +
       '<div class="tstat">' + G.starsHTML(st0, 'sm') + '<span class="num">' + (s.seen ? s.seen + ' fatti' + (s.ok + s.bad ? ', ' + Math.round(100 * s.ok / (s.ok + s.bad)) + '% giusti' : '') : 'Si parte') + '</span>' + (st0 < 3 ? '<span class="nx">' + G.nextStar(s.seen, s.ok, s.bad, 500) + '</span><span class="qbar"><i style="width:' + Math.min(100, 100 * s.seen / need).toFixed(1) + '%"></i></span>' : '') + '</div>' + mezzi(k);
-    if (view.poli) { const z = polStat(); h += '<p class="polm"><b>Raccolta</b> ' + z.fatte + ' di ' + z.tot + ' fatte<span class="qbar"><i style="width:' + (100 * z.fatte / z.tot).toFixed(1) + '%"></i></span></p>'; }
+    if (view.poli) { const z = polStat(view.tm ? temaQ(view.tm) : null); h += '<p class="polm"><b>' + (view.tm ? esc(T2.TEMI[view.tm].t) : 'Raccolta') + '</b> ' + z.fatte + ' di ' + z.tot + ' fatte<span class="qbar"><i style="width:' + (100 * z.fatte / z.tot).toFixed(1) + '%"></i></span></p>'; }
     h += '<article class="card"><div class="lab"><span class="xbadge ' + cat[1] + '">' + cat[0] + '</span><span class="kind">' + kind(x) + (x.tag ? ' · ' + esc(x.tag) : '') + '</span>' + (x.pn > 1 ? '<span class="kind">' + x.pn + ' volte nella raccolta</span>' : '') + (prev && !shown ? '<span class="kind">· già fatto</span>' : '') + '</div><div class="qtext">' + R(x.t) + (INF && x.f ? '<p class="muted small" style="margin:8px 0 0">' + esc(x.f) + '</p>' : '') + '</div>';
     if (isQ) h += '<div class="opts">' + x.o.map((o, j) => '<button class="opt' + (shown ? (j === x.c ? ' ok' : j === view.sel ? ' bad' : '') : '') + '" data-j="' + j + '" aria-pressed="' + (view.sel === j) + '"' + (shown ? ' disabled' : '') + '><span class="L">' + LET[j] + '</span><span>' + R(o) + '</span></button>').join('') + '</div>';
     else if (isN) h += '<div class="numin"><label for="ans">La tua risposta</label><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="es. -2/3, 1,5, sqrt(2), pi/4, e^2" value="' + esc(view.val || '') + '"' + (shown ? ' disabled' : '') + '><span class="muted small" id="prevw"></span></div>';
@@ -7361,7 +7436,7 @@ const FLOW = (() => {
     $$('[data-lz]').forEach(b => b.onclick = () => go({ v: 'lesson', id: b.dataset.lz }));
     $$('[data-pr]').forEach(b => b.onclick = () => go({ v: 'home', tab: 'tracce', fam: k - 6 }));
     $('#prev').onclick = () => { if (hist.length) gotoEx(k, hist[hist.length - 1], true); };
-    const sk = $('#skip'); if (sk) sk.onclick = () => (view.poli ? nextPoli() : view.sch ? nextSch() : gotoEx(k, pickNext(k)));
+    const sk = $('#skip'); if (sk) sk.onclick = () => (view.poli ? nextPoli(view.tm) : view.sch ? nextSch() : gotoEx(k, pickNext(k)));
     if (view.sch) { const bk = $('#back'); bk.textContent = '← Scheda 13'; bk.onclick = () => go({ v: 'scheda' }); }
     const sa = $('#same'); if (sa) sa.onclick = () => gotoEx(k, same(k, x));
     $$('.opt').forEach(b => b.onclick = () => { const y = window.scrollY; view.sel = +b.dataset.j; renderTopic(); window.scrollTo(0, y); });
@@ -7379,7 +7454,7 @@ const FLOW = (() => {
       if (window.matchMedia('(pointer: fine)').matches) ans.focus();
     }
     $('#act').onclick = () => {
-      if (shown) { view.poli ? nextPoli() : view.sch ? nextSch() : gotoEx(k, pickNext(k)); return; }
+      if (shown) { view.poli ? nextPoli(view.tm) : view.sch ? nextSch() : gotoEx(k, pickNext(k)); return; }
       view.shown = true; const s0 = stars(); let v = 1;
       if (isQ) v = view.sel == null ? 1 : view.sel === x.c ? 2 : 3;
       else if (isN) { const y = parseNum(view.val || ''); v = !view.val ? 1 : !isNaN(y) && numOk(x, y) ? 2 : 3; }
@@ -7526,7 +7601,7 @@ const FLOW = (() => {
     L.forEach((b, j) => { const n = b.querySelector('.rm .num'); if (n) n.textContent = n.textContent.replace(/^(\d+)\/\d+/, '$1 fatti').replace(/^0 fatti$/, 'da iniziare'); const m = b.querySelector('.rm'); if (m && f[j] >= Math.max(2, hi)) m.insertAdjacentHTML('beforeend', '<span class="fq">esce spesso</span>'); });
     const p = main.querySelector('.pick-m .num'); if (p) p.textContent = p.textContent.replace(/^(\d+)\/\d+/, '$1 fatti');
     const hw = main.querySelector('.howto'); if (hw) hw.remove(); const vf = main.querySelector('.vfoot'); if (vf) vf.remove(); const rs = main.querySelector('.route-h span'); if (rs) rs.textContent = 'tocca e fai esercizi'; const rh = main.querySelector('.route-h h2'); if (rh) rh.textContent = 'Argomenti';
-    if (polOn()) { const at = main.querySelector('.route-h') || main.querySelector('.reg'), z = polStat(); if (at) { const d = document.createElement('section'); d.className = 'polc'; d.innerHTML = '<div><b>Tutte le domande della raccolta</b><span>' + (z.fatte ? z.fatte + ' di ' + z.tot + ' fatte, ' + z.ok + ' giuste' : z.tot + ' domande, prima quelle del Poliquiz che tornano più spesso') + '</span><span class="qbar"><i style="width:' + (100 * z.fatte / z.tot).toFixed(1) + '%"></i></span></div><button class="btn primary">' + (z.fatte ? 'Continua' : 'Inizia') + '</button>'; d.querySelector('button').onclick = nextPoli; at.before(d); } }
+    if (polOn()) { const at = main.querySelector('.route-h') || main.querySelector('.reg'), z = polStat(); if (at) { const d = document.createElement('section'); d.className = 'polc'; d.innerHTML = '<div><b>Tutte le domande della raccolta</b><span>' + (z.fatte ? z.fatte + ' di ' + z.tot + ' fatte, ' + z.ok + ' giuste' : z.tot + ' domande, prima quelle del Poliquiz che tornano più spesso') + '</span><span class="qbar"><i style="width:' + (100 * z.fatte / z.tot).toFixed(1) + '%"></i></span></div><button class="btn primary">' + (z.fatte ? 'Continua' : 'Inizia') + '</button>'; d.querySelector('button').onclick = () => nextPoli(); const e = document.createElement('p'); e.className = 'polt'; e.innerHTML = '<span>Solo un tema:</span>' + temiH(); at.before(d, e); temiOn(e); } }
     if (INF && DB.learn) { const regs = main.querySelectorAll('.reg'), at = regs[regs.length - 1]; const ls = DB.learn.lessons || []; const box = document.createElement('div'); box.className = 'reg'; box.innerHTML = '<div class="reg-h"><i></i><h3>Python da zero</h3></div><div class="pyl">' + ls.map(l => '<button class="chip" data-lz="' + l.id + '">' + (+l.id.slice(1)) + '. ' + esc(l.title) + '</button>').join('') + '</div>'; at.before(box); box.querySelectorAll('[data-lz]').forEach(b => b.onclick = () => go({ v: 'lesson', id: b.dataset.lz })); }
   }
   const HT = CH ? 'homeTopics' : AN ? 'homeQuiz' : 'homeTopics';
@@ -7757,7 +7832,7 @@ const FLOW = (() => {
 <script>
 /* ===== Macchine dentro le materie: pulsante nella pagina dell'argomento, macchina aperta nella teoria ===== */
 const MACC = (() => {
-  const D = { analisi: { 4: 'complessi', 5: 'complessi', 8: 'serie', 9: 'opiccolo', 12: 'opiccolo', 13: 'derivata', 15: 'derivata', 16: 'taylor opiccolo', 17: 'taylor opiccolo', 19: 'integrale', 20: 'integrale', 21: 'campo altalena torricelli' }, chimica1: { 15: 'mole', 16: 'mole', 18: 'mole', 20: 'gas' }, chimica2: { 9: 'dg', 11: 'i', 12: 'mezza ea', 13: 'ea mezza', 14: 'ice qk', 15: 'qk piston', 16: 'ph log', 17: 'ph', 18: 'buffer ph', 20: 'pila nernst elettrolisi faraday' }, informatica: { 1: 'bit', 2: 'bit', 3: 'bit', 5: 'cpu', 6: 'fetta range ambito cassetti conta', 7: 'conta cassetti', 10: 'conta cassetti', 13: 'conta cassetti', 16: 'fetta ambito range' } };
+  const D = { analisi: { 4: 'complessi', 5: 'complessi', 8: 'serie', 9: 'opiccolo', 12: 'opiccolo', 13: 'derivata', 15: 'derivata', 16: 'taylor opiccolo', 17: 'taylor opiccolo', 19: 'integrale', 20: 'integrale', 21: 'campo altalena torricelli' }, chimica1: { 15: 'mole', 16: 'mole', 18: 'mole', 20: 'gas' }, chimica2: { 1: 'isomeri', 9: 'dg', 11: 'i', 12: 'mezza ea', 13: 'ea mezza', 14: 'ice qk', 15: 'qk piston', 16: 'ph log', 17: 'ph', 18: 'buffer ph', 20: 'pila nernst elettrolisi faraday' }, informatica: { 1: 'bit', 2: 'bit', 3: 'bit', 5: 'cpu', 6: 'fetta range ambito cassetti conta', 7: 'conta cassetti', 10: 'conta cassetti', 13: 'conta cassetti', 16: 'fetta ambito range' } };
   const per = (id, it, k) => ((D[id === 'chimica' ? 'chimica' + (it === 2 ? 2 : 1) : id] || {})[k] || '').split(' ').filter(Boolean);
   let box = null, stop = null, prima = null;
   function chiudi() { if (!box) return false; if (stop) stop(); stop = null; box.remove(); box = null; document.documentElement.classList.remove('an-on'); if (prima && prima.isConnected) prima.focus(); return true; }
