@@ -28,6 +28,8 @@ App web (PWA, funziona anche offline) che riunisce gli eserciziari del primo ann
 
 **Soluzioni di Analisi da toccare (4.6).** Parole e simboli sottolineati aprono la definizione (120 schede collegate, come in Chimica), ogni passaggio ha un «Perché?» che spiega perché si può fare, e i conti intermedi sono scritti per esteso (generati e ricalcolati con sympy in `build/an_conti.py`).
 
+**Equazioni differenziali in sei sezioni (4.9).** L'argomento 21 di Analisi è diventato sei argomenti (21-26), ognuno con spiegazione, esercizi e PDF propri; i progressi già fatti restano. «Solo le formule» è un ricettario meccanico (nell'app, in PDF e in fondo alla Bibbia completa).
+
 **Isomeri e nomi tradizionali (4.8).** In Chimica, 2° itinere, gli argomenti 1 e 2 della Bibbia spiegano a fondo gli isomeri (di catena, posizione, funzione, cis-trans, ottici) e i nomi tradizionali, partendo dalle domande della raccolta: 85 sono risolte in fondo ai due PDF. Nell'app ci sono la macchina «Gira o non gira?» e due allenamenti a tema, «Isomeri» e «Nomi tradizionali e IUPAC».
 
 **La Bibbia (3.1).** Un solo libro per materia (in Chimica uno per itinere), dalla pagina degli argomenti, e un PDF per ogni singolo argomento, dalla pagina dell'argomento: 77 in tutto. Ogni PDF ha la spiegazione semplice da zero, tutti i tipi di esercizio svolti e commentati passaggio per passaggio, le domande vere risolte. Chimica 2° itinere è riscritta da capo: 20 argomenti con esempi, errori tipici, formule e lista di controllo. Per Analisi e Chimica 1° itinere dopo la spiegazione semplice ci sono anche le pagine della teoria completa. La spiegazione si legge anche dentro l'app.

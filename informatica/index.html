@@ -7261,16 +7261,17 @@ const FLOW = (() => {
 
   /* ---------------------------------------------------------------- argomento unico: tutte le fonti in una lista */
   const cache = {}, base0 = CH ? topicData : topic;
-  const ODE = { k: 21, title: 'Equazioni differenziali', get items() { return (DB && DB.edo) || []; }, nx: 0 };
-  const baseT = k => (CH ? DB.topics[k - 1] : AN && k === 21 ? ODE : base0(k));
-  if (AN) { GROUPS.push(['Equazioni differenziali', [21], '--g1']); TSYM[21] = "y'"; }
+  /* equazioni differenziali: sei argomenti (21-26) presi da una lista sola; i progressi restano salvati sotto 21, con il posto nella lista unica */
+  const ODE = {}; if (AN) T2.EDO.forEach(z => { let L = null; ODE[z.k] = { k: z.k, title: z.t, get items() { return L || (DB && DB.edo ? (L = DB.edo.filter(x => x.s === z.k)) : []); }, nx: 0 }; });
+  const baseT = k => (CH ? DB.topics[k - 1] : AN && ODE[k] ? ODE[k] : base0(k));
+  if (AN) { GROUPS.push(['Equazioni differenziali', T2.EDO.map(z => z.k), '--g1']); T2.EDO.forEach(z => { TSYM[z.k] = z.s; }); }
   const MET = {}; if (T2) T2.AUTO.forEach(q => q.types.forEach(t => { if (!MET[t]) MET[t] = { met: q.met, trap: q.trap }; }));
   function fromQ(q, S) { const a = T2.AUTO.find(x => x.id === q.id); return { t: q.q, o: q.o, c: q.c, m: q.e, S, I: q.id, Q: q, ty: q.g && q.g !== 'conc' ? q.g : null, met: a ? { met: a.met, trap: a.trap } : q.src === 'poli' ? null : MET[q.g] || null, cat: q.src === 'real' ? 'v' : q.src === 'poli' ? 'p' : 's', pf: q.f, pn: q.pq || q.n || 0 }; }
   function U(k) {
     const key = it_() + ':' + k; if (cache[key]) return cache[key];
     const b = baseT(k); if (!b) return null;
     const seen = new Set(), items = [];
-    b.items.forEach((x, i) => { const cat = CH ? (x.x === 1 ? 'v' : x.x ? 's' : 'd') : INF ? (x.x ? 'v' : 'd') : x.x ? 's' : 'd'; seen.add(plain(x.t)); items.push(Object.assign({}, x, { S: 'b', I: i, cat })); });
+    b.items.forEach((x, i) => { const cat = CH ? (x.x === 1 ? 'v' : x.x ? 's' : 'd') : INF ? (x.x ? 'v' : 'd') : x.x ? 's' : 'd'; seen.add(plain(x.t)); items.push(Object.assign({}, x, { S: 'b', I: x.e != null ? x.e : i, cat })); });
     if (CH && ADV && ADV.T[k]) ADV.T[k].items.forEach((x, i) => { items.push(Object.assign({}, x, { S: 'a', I: i, cat: 'd', dup: x.x ? seen.has(plain(x.t)) : false })); });
     if (T2) T2.REAL.concat(T2.TWIN, T2.POLI).forEach(q => { if (q.k !== k || (CH && q.it !== it_())) return; const p = plain(q.q); items.push(fromQ(q, 'r')); if (q.src === 'real') items.forEach(y => { if (y.S === 'b' && y.x && plain(y.t) === p) y.dup = true; }); });
     return (cache[key] = Object.assign({}, b, { items, gens: T2 && T2.GEN() ? T2.GEN().list().filter(t => { const g = T2.GEN().G[t]; return g.k === k && (!CH || g.it === it_()); }) : [], n0: items.length }));
@@ -7278,7 +7279,7 @@ const FLOW = (() => {
   if (CH) topicData = function (k, lv) { return lv ? base0(k, lv) : U(k); }; else topic = U;
 
   /* ---------------------------------------------------------------- com'è andata: si legge e si scrive nei progressi di sempre */
-  const dkey = (k, S) => (S === 'a' ? 'a' : '') + k;
+  const dkey = (k, S) => (S === 'a' ? 'a' : '') + (ODE[k] ? 21 : k);
   function status(k, x, s) {
     if (x.S === 'b' || x.S === 'a') { const d = store.done[dkey(k, x.S)]; return d ? d[x.I] : undefined; }
     if (x.S === 'g') return x.res;
@@ -7291,7 +7292,8 @@ const FLOW = (() => {
   mark = function (k, i, v) { setSt(k, U(k).items[i], v); };
   topicStats = function (k, lv) {
     let seen = 0, ok = 0, bad = 0; const t = U(k); if (!t) return { seen, ok, bad };
-    for (const S of CH ? ['b', 'a'] : ['b']) for (const v of Object.values(store.done[dkey(k, S)] || {})) { seen++; if (v === 2) ok++; if (v === 3) bad++; }
+    if (ODE[k]) { const d = store.done[21] || {}; ODE[k].items.forEach(x => { const v = d[x.e]; if (v) { seen++; if (v === 2) ok++; if (v === 3) bad++; } }); }
+    else for (const S of CH ? ['b', 'a'] : ['b']) for (const v of Object.values(store.done[dkey(k, S)] || {})) { seen++; if (v === 2) ok++; if (v === 3) bad++; }
     if (T2) { const s = T2.st(); t.items.forEach(x => { if (x.S !== 'r') return; const v = s.q[x.I] ? status(k, x, s) : 0; if (v) { seen++; v === 2 ? ok++ : bad++; } }); t.gens.forEach(g => { const r = s.g[g]; if (r) { seen += r[1]; ok += r[0]; bad += r[1] - r[0]; } }); }
     return { seen, ok, bad };
   };
@@ -7359,7 +7361,7 @@ const FLOW = (() => {
   /* ---------------------------------------------------------------- pagina dell'argomento */
   const CATL = { v: ['Uscita all’esame', 'cv'], p: ['Dal Poliquiz', 'cv'], s: ['Come all’esame', 'cs'], d: ['Da sapere', 'cd'] };
   const IMPL = k => (typeof IMP !== 'undefined' ? IMP.list().filter(l => +l.topic === k && (!CH || l.it === it_())) : []);
-  const vidOf = k => { const id = AN ? 'a' + k : CH ? (it_() === 2 ? 'd' : 'c') + k : k <= 6 ? 'i' + k : 'f' + (k - 6); return window.VLK && VLK[id] ? [id, VLK[id][1]] : null; };
+  const vidOf = k => { const id = AN ? 'a' + (ODE[k] ? 21 : k) : CH ? (it_() === 2 ? 'd' : 'c') + k : k <= 6 ? 'i' + k : 'f' + (k - 6); return window.VLK && VLK[id] ? [id, VLK[id][1]] : null; };
   const bibOf = k => (typeof BIBDATA !== 'undefined' && BIBDATA.topics ? BIBDATA.topics[(CH ? it_() + ':' : '') + k] : null);
   const SV = { gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.2v9.6L12 21l8-4.2V7.2z"/><path d="M4 7.2 12 11.5l8-4.3M12 11.5V21"/></svg>', play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.2v5.6l4.5-2.8z" fill="currentColor"/></svg>', book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>', cap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c0 1.3 2.5 3 5.5 3s5.5-1.7 5.5-3V11"/></svg>', dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>', term: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M12 18h7"/></svg>' };
   function mezzi(k) {
@@ -7369,7 +7371,8 @@ const FLOW = (() => {
     else if (hasSp() || (CH ? ADV.pages && ADV.pages[k] : t.pages)) L.push('<button class="btn mz" data-th>' + SV.book + '<span>Spiegazione<small>teoria, da leggere qui</small></span></button>');
     const mq = typeof MACC !== 'undefined' ? MACC.per('informatica', it_(), k) : []; if (mq.length) L.unshift('<button class="btn mz" data-mc="' + mq.join(' ') + '">' + SV.gear + '<span>Prova con le mani<small>' + mq.map(q => ANAT.M[q].t).join(', ') + '</small></span></button>');
     if (b) L.push('<a class="btn mz" href="' + b.href + '" download="' + b.name + '">' + SV.dl + '<span>Bibbia dell’argomento<small>PDF, ' + b.pages + ' pagine</small></span></a>');
-    if (AN && k === 21) L.unshift('<button class="btn mz pr" data-sk>' + SV.book + '<span>Scheda 13 del prof<small>i 12 esercizi, in ordine, svolti</small></span></button>');
+    if (ODE[k] && BIBDATA.ric) L.unshift('<button class="btn mz pr" data-ric="' + k + '">' + SV.book + '<span>Solo le formule<small>che cosa fare, passo per passo</small></span></button>');
+    if (ODE[k]) L.unshift('<button class="btn mz pr" data-sk>' + SV.book + '<span>Scheda 13 del prof<small>i 12 esercizi, in ordine, svolti</small></span></button>');
     IMPL(k).forEach(l => L.push('<button class="btn mz" data-l="' + l.id + '">' + SV.cap + '<span>Passo passo<small>' + R(l.title) + '</small></span></button>'));
     if (INF && LSS[k] && DB.learn) LSS[k].forEach(id => { const l = (DB.learn.lessons || []).find(y => y.id === id); if (l) L.push('<button class="btn mz" data-lz="' + id + '">' + SV.cap + '<span>Python ' + (+id.slice(1)) + '<small>' + esc(l.title) + '</small></span></button>'); });
     if (INF && t.guide) L.unshift('<button class="btn mz pr" data-pr>' + SV.term + '<span>Programmi da scrivere<small>tracce d’esame di questo tipo</small></span></button>');
@@ -7383,12 +7386,12 @@ const FLOW = (() => {
   async function spiega() {
     const k = view.k, key = it_(), t = U(k), v = view; live.forEach(s => s.stop && s.stop()); live = [];
     if (!SPG[key]) { main.innerHTML = '<p class="muted">Apro la spiegazione…</p>'; try { SPG[key] = await (await fetch('spiega' + (key || '') + '.json')).json(); } catch (e) { main.innerHTML = '<p>Non riesco ad aprire la spiegazione: controlla la connessione e riprova.</p>'; return; } if (view !== v) return; }
-    const d = SPG[key][k], b = bibOf(k);
-    main.innerHTML = '<div class="narrow spg"><button class="btn ghost" id="back">← Torna agli esercizi</button><h1>' + esc(t.title) + '</h1><p class="lead">' + RS(d.i) + '</p>' + (CH && it_() === 2 && k < 3 ? '<p class="polt"><span>Allenati con il Poliquiz:</span>' + temiH() + '</p>' : '') + '<div class="an-qui"></div>' + RS(d.h) + (d.f ? '<section class="spg-f"><h3>In breve</h3>' + RS(d.f) + '</section>' : '') + '<div class="row spg-e">' + (b ? '<a class="btn" href="' + b.href + '" download="' + b.name + '">Scarica tutto l’argomento in PDF</a>' : '') + (d.full ? '<button class="btn" id="full">La teoria completa</button>' : '') + '<button class="btn primary" id="back2">Adesso gli esercizi →</button></div></div>';
+    const ric = view.ric, d = SPG[key][ric ? 'ric' : k], b = ric ? BIBDATA.ric : bibOf(k);
+    main.innerHTML = '<div class="narrow spg"><button class="btn ghost" id="back">← Torna agli esercizi</button><h1>' + (ric ? 'EDO: solo le formule' : esc(t.title)) + '</h1><p class="lead">' + RS(d.i) + '</p>' + (CH && it_() === 2 && k < 3 ? '<p class="polt"><span>Allenati con il Poliquiz:</span>' + temiH() + '</p>' : '') + '<div class="an-qui"></div>' + RS(d.h) + (d.f ? '<section class="spg-f"><h3>In breve</h3>' + RS(d.f) + '</section>' : '') + '<div class="row spg-e">' + (b ? '<a class="btn" href="' + b.href + '" download="' + b.name + '">' + (ric ? 'Scarica le formule in PDF' : 'Scarica tutto l’argomento in PDF') + '</a>' : '') + (d.full ? '<button class="btn" id="full">La teoria completa</button>' : '') + '<button class="btn primary" id="back2">Adesso gli esercizi →</button></div></div>';
     temiOn(main); main.querySelectorAll('.spg table').forEach(x => { const w = document.createElement('div'); w.className = 'tw'; x.replaceWith(w); w.appendChild(x); });
     const strette = () => { if (view === v) { main.querySelectorAll('.spg .katex').forEach(x => { const c = x.closest('p,li,td,.katex-display,div'); if (c && !x.closest('.tw') && x.getBoundingClientRect().right > c.getBoundingClientRect().right + 1) { x.style.cssText = 'display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0;vertical-align:middle'; } }); } }; strette(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(strette); setTimeout(strette, 500);
     main.querySelectorAll('.figx').forEach(el => { const p = (0, eval)('(' + el.dataset.p + ')'), n = el.dataset.n; if (VS[n]) { el.classList.add('is-sim'); const o = new IntersectionObserver(E => { if (E[0].isIntersecting) { o.disconnect(); live.push(VS[n](el, p)); } }); o.observe(el); } else el.innerHTML = VF.html(n, p); });
-    { const mq = typeof MACC !== 'undefined' ? MACC.per('informatica', it_(), k) : [], q = main.querySelector('.an-qui'); if (mq.length && q) live.push({ stop: MACC.incorpora(q, mq) }); }
+    { const mq = typeof MACC !== 'undefined' ? MACC.per('informatica', it_(), k) : [], q = main.querySelector('.an-qui'); if (mq.length && q && !ric) live.push({ stop: MACC.incorpora(q, mq) }); }
     const back = () => { live.forEach(s => s.stop && s.stop()); live = []; if (view.back) go(view.back); else openTopic(k); }; if (view.learn) vestiLearn(view.learn); $('#back').onclick = back; if (!view.learn) $('#back2').onclick = back;
     const fu = $('#full'); if (fu) fu.onclick = () => { live.forEach(s => s.stop && s.stop()); live = []; go({ v: 'theory', k, full: 1, back: Object.assign({}, v) }); };
   }
@@ -7663,17 +7666,17 @@ const FLOW = (() => {
     }; }
   { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML) { if (view.v === 'learn') { go({ v: 'home', tab: AN ? 'quiz' : 'topics' }); return true; } if (view.learn) { go({ v: 'learn' }); return true; } if (FLOW.lback && /^(imp|lesson)$/.test(view.v)) { go(FLOW.lback); return true; } } return b0 ? b0.apply(this, arguments) : false; }; }
   /* ---------------------------------------------------------------- Scheda 13 del prof: gli esercizi in ordine, uno dopo l'altro */
-  const SCH = () => U(21).items.map((x, i) => [x, i]).filter(y => y[0].S === 'b' && y[0].sim);
-  function nextSch() { const L = SCH(), j = L.findIndex(y => y[1] === view.i), n = L[j + 1]; go(n ? Object.assign(blank(21, n[1], []), { sch: 1 }) : { v: 'scheda' }); }
+  const SCH = () => Object.keys(ODE).reduce((a, k) => a.concat(U(+k).items.map((x, i) => [x, i, +k])), []).filter(y => y[0].S === 'b' && y[0].sim).sort((a, b) => a[0].e - b[0].e);
+  function nextSch() { const L = SCH(), j = L.findIndex(y => y[1] === view.i && y[2] === view.k), n = L[j + 1]; go(n ? Object.assign(blank(n[2], n[1], []), { sch: 1 }) : { v: 'scheda' }); }
   function renderSch() {
     const L = SCH(), G2 = [['Lineari del primo ordine (e Bernoulli)', 1, 4], ['Variabili separabili', 5, 8], ['Lineari del secondo ordine', 9, 12]], num = x => +(/es\. (\d+)/.exec(x.f) || [])[1] || 0;
-    const riga = ([x, i]) => { const v = status(21, x); return '<button class="lrn-r sch-r" data-i="' + i + '"><span class="n num' + (v === 2 ? ' ok' : v === 3 ? ' bad' : '') + '">' + (v === 2 ? '✓' : v === 3 ? '✗' : v ? '·' : num(x) || '–') + '</span><span><b>' + esc(x.f.replace('Scheda 13, es. ', 'Esercizio ')) + '</b><small>' + R(x.h || x.t.replace(/^(.{90}[^$]*?)[ ,.].*$/, '$1…')) + '</small></span><span class="go" aria-hidden="true">→</span></button>'; };
-    const fatti = L.filter(y => status(21, y[0]) === 2).length, pr = L.find(y => !status(21, y[0]));
-    main.innerHTML = '<div class="narrow lrn"><button class="btn ghost" id="back">← Equazioni differenziali</button><h1>Scheda 13</h1><p class="muted">Gli esercizi assegnati dal prof. Trapasso, divisi per punto e svolti passo passo. Prova prima da solo: la soluzione compare quando la chiedi tu. ' + (fatti ? 'Ti sono venuti ' + fatti + ' su ' + L.length + '.' : '') + '</p>' + (pr ? '<p><button class="btn primary" data-i="' + pr[1] + '">' + (fatti || L[0][1] !== pr[1] ? 'Continua' : 'Inizia') + '</button></p>' : '') +
+    const riga = ([x, i, k]) => { const v = status(k, x); return '<button class="lrn-r sch-r" data-k="' + k + '" data-i="' + i + '"><span class="n num' + (v === 2 ? ' ok' : v === 3 ? ' bad' : '') + '">' + (v === 2 ? '✓' : v === 3 ? '✗' : v ? '·' : num(x) || '–') + '</span><span><b>' + esc(x.f.replace('Scheda 13, es. ', 'Esercizio ')) + '</b><small>' + R(x.h || x.t.replace(/^(.{90}[^$]*?)[ ,.].*$/, '$1…')) + '</small></span><span class="go" aria-hidden="true">→</span></button>'; };
+    const fatti = L.filter(y => status(y[2], y[0]) === 2).length, pr = L.find(y => !status(y[2], y[0]));
+    main.innerHTML = '<div class="narrow lrn"><button class="btn ghost" id="back">← Equazioni differenziali</button><h1>Scheda 13</h1><p class="muted">Gli esercizi assegnati dal prof. Trapasso, divisi per punto e svolti passo passo. Prova prima da solo: la soluzione compare quando la chiedi tu. ' + (fatti ? 'Ti sono venuti ' + fatti + ' su ' + L.length + '.' : '') + '</p>' + (pr ? '<p><button class="btn primary" data-k="' + pr[2] + '" data-i="' + pr[1] + '">' + (fatti || L[0] !== pr ? 'Continua' : 'Inizia') + '</button></p>' : '') +
       G2.map(g => '<div class="reg"><div class="reg-h"><i></i><h3>' + g[0] + '</h3></div><div class="lrn-l">' + L.filter(y => num(y[0]) >= g[1] && num(y[0]) <= g[2]).map(riga).join('') + '</div></div>').join('') + '<div class="reg"><div class="reg-h"><i></i><h3>Esempi visti a lezione</h3></div><div class="lrn-l">' + L.filter(y => !num(y[0])).map(riga).join('') + '</div></div></div>';
-    $('#back').onclick = () => go(FLOW.lback || { v: 'topic', k: 21, i: pickNext(21) }); main.querySelectorAll('[data-i]').forEach(b => b.onclick = () => go(Object.assign(blank(21, +b.dataset.i, []), { sch: 1 })));
+    $('#back').onclick = () => go(FLOW.lback || { v: 'topic', k: SCH.da || 21, i: pickNext(SCH.da || 21) }); main.querySelectorAll('[data-i]').forEach(b => b.onclick = () => go(Object.assign(blank(+b.dataset.k, +b.dataset.i, []), { sch: 1 })));
   }
-  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-sk]')) go({ v: 'scheda' }); });
+  document.addEventListener('click', e => { if (!e.target.closest) return; if (e.target.closest('[data-sk]')) { if (ODE[view.k]) SCH.da = view.k; go({ v: 'scheda' }); return; } const r = e.target.closest('[data-ric]'); if (r) go({ v: 'theory', k: +r.dataset.ric, ric: 1, learn: view.learn, back: Object.assign({}, view) }); });
   { const g3 = go; go = function (v) { const r = g3.call(this, v); if (view.v === 'scheda') { renderSch(); window.scrollTo(0, 0); } return r; }; }
   { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML) { if (view.v === 'scheda') { $('#back').click(); return true; } if (view.sch) { go({ v: 'scheda' }); return true; } } return b0 ? b0.apply(this, arguments) : false; }; }
 
@@ -7832,7 +7835,7 @@ const FLOW = (() => {
 <script>
 /* ===== Macchine dentro le materie: pulsante nella pagina dell'argomento, macchina aperta nella teoria ===== */
 const MACC = (() => {
-  const D = { analisi: { 4: 'complessi', 5: 'complessi', 8: 'serie', 9: 'opiccolo', 12: 'opiccolo', 13: 'derivata', 15: 'derivata', 16: 'taylor opiccolo', 17: 'taylor opiccolo', 19: 'integrale', 20: 'integrale', 21: 'campo altalena torricelli' }, chimica1: { 15: 'mole', 16: 'mole', 18: 'mole', 20: 'gas' }, chimica2: { 1: 'isomeri', 9: 'dg', 11: 'i', 12: 'mezza ea', 13: 'ea mezza', 14: 'ice qk', 15: 'qk piston', 16: 'ph log', 17: 'ph', 18: 'buffer ph', 20: 'pila nernst elettrolisi faraday' }, informatica: { 1: 'bit', 2: 'bit', 3: 'bit', 5: 'cpu', 6: 'fetta range ambito cassetti conta', 7: 'conta cassetti', 10: 'conta cassetti', 13: 'conta cassetti', 16: 'fetta ambito range' } };
+  const D = { analisi: { 4: 'complessi', 5: 'complessi', 8: 'serie', 9: 'opiccolo', 12: 'opiccolo', 13: 'derivata', 15: 'derivata', 16: 'taylor opiccolo', 17: 'taylor opiccolo', 19: 'integrale', 20: 'integrale', 21: 'campo', 23: 'campo torricelli', 24: 'campo torricelli', 25: 'altalena', 26: 'altalena' }, chimica1: { 15: 'mole', 16: 'mole', 18: 'mole', 20: 'gas' }, chimica2: { 1: 'isomeri', 9: 'dg', 11: 'i', 12: 'mezza ea', 13: 'ea mezza', 14: 'ice qk', 15: 'qk piston', 16: 'ph log', 17: 'ph', 18: 'buffer ph', 20: 'pila nernst elettrolisi faraday' }, informatica: { 1: 'bit', 2: 'bit', 3: 'bit', 5: 'cpu', 6: 'fetta range ambito cassetti conta', 7: 'conta cassetti', 10: 'conta cassetti', 13: 'conta cassetti', 16: 'fetta ambito range' } };
   const per = (id, it, k) => ((D[id === 'chimica' ? 'chimica' + (it === 2 ? 2 : 1) : id] || {})[k] || '').split(' ').filter(Boolean);
   let box = null, stop = null, prima = null;
   function chiudi() { if (!box) return false; if (stop) stop(); stop = null; box.remove(); box = null; document.documentElement.classList.remove('an-on'); if (prima && prima.isConnected) prima.focus(); return true; }
