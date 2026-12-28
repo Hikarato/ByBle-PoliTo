@@ -1363,6 +1363,29 @@ button.t2-simr { background: none; color: inherit; font: inherit; cursor: pointe
 
 .polt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 16px; } .polt > span { color: var(--muted); font-size: .92rem; } .polt .btn { min-height: 44px; } .polt small { color: var(--muted); margin-left: 4px; font-weight: 400; }
 
+/* ===== esame scritto di Chimica ===== */
+.scr .sch-o { margin: 6px 0 12px; padding-left: 22px; line-height: 1.6; } .scr .sch-o li { margin: 4px 0; }
+.scp { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; } .scp .btn { display: grid; gap: 1px; justify-items: start; padding: 9px 16px; min-height: 50px; line-height: 1.25; } .scp small { color: var(--muted); font-weight: 400; font-size: .82rem; }
+.scl { display: grid; gap: 8px; } .scl-r { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 13px 16px; cursor: pointer; } .scl-r:hover { border-color: var(--accent); }
+.scl-r b, .scl-r small { display: block; } .scl-r small { color: var(--muted); font-size: .86rem; line-height: 1.45; margin-top: 2px; } .scl-r small.s { color: var(--ink); } .scl-r .v { color: var(--muted); font-size: .92rem; white-space: nowrap; } .scl-r.ok .v { color: var(--ok); font-weight: 700; } .scl-r.no .v { color: var(--bad); font-weight: 700; }
+.scx h1 { margin-bottom: 6px; } .scb { display: inline-block; vertical-align: middle; font: 600 .78rem/1 var(--font-body); letter-spacing: 0; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line2); color: var(--muted); } .scb.v { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.scbar { position: sticky; top: 64px; z-index: 6; display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; margin: 14px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); } .scbar span { color: var(--muted); font-size: .92rem; } .scbar i { flex: 1 0 100%; height: 4px; margin-top: 6px; border-radius: 4px; background: var(--line); overflow: hidden; } .scbar u { display: block; height: 100%; background: var(--ok); border-radius: 4px; transition: width .25s; } .scbar.no u { background: var(--bad); }
+.scq { margin: 0 0 18px; scroll-margin-top: 140px; } .scq .lab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; } .scq .qtext { line-height: 1.6; overflow-wrap: anywhere; } .scq .nw { white-space: nowrap; }
+.scp-1 { padding: 16px 0 4px; border-top: 1px solid var(--line); margin-top: 14px; } .lab + .scp-1 { border: 0; margin: 0; padding-top: 0; } .scp-1 .pl { color: var(--accent); margin-right: 2px; } .scp-1 > .btn { margin-top: 12px; }
+.scn { display: grid; gap: 10px; margin: 14px 0 4px; } .scn-1 { display: grid; grid-template-columns: minmax(0, 1fr) 150px 44px; gap: 6px 10px; align-items: center; } .scn-1 .u { color: var(--muted); font-size: .94rem; } .scn-1 input { font: 600 1rem var(--font-body); font-variant-numeric: tabular-nums; min-height: 46px; width: 100%; box-sizing: border-box; padding: 0 12px; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line2); border-radius: 9px; } .scn-1 input::placeholder { color: var(--muted); font-weight: 400; font-size: .9rem; } .scn-1 input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .scn-1 input.ok { border-color: var(--ok); } .scn-1 input.no { border-color: var(--bad); }
+.scn-v { grid-column: 1 / -1; margin: 0; font-size: .95rem; line-height: 1.5; } .scn-v:empty { display: none; } .ok ~ .scn-v { color: var(--ok); } .no ~ .scn-v { color: var(--bad); } .scn .btn { justify-self: start; }
+@media (max-width: 480px) { .scn-1 { grid-template-columns: minmax(0, 1fr) 44px; } .scn-1 label { grid-column: 1 / -1; } }
+.scs { margin-top: 16px; } .scs h3 { margin: 20px 0 8px; } .scs h3:first-child { margin-top: 4px; } .scg { margin: 0; padding-left: 22px; line-height: 1.6; } .scg li { margin: 6px 0; } .scg li::marker { color: var(--muted); font-weight: 700; }
+.scf-l { display: grid; gap: 8px; } .scf-l > div { padding: 10px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface2); display: grid; gap: 4px; overflow-x: auto; } .scf-l b { font-size: .9rem; } .scf-l span .katex { font-size: 1.12em; } .scf-l small { color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.scd { overflow-x: auto; overflow-y: hidden; padding: 6px 0; } .scd .katex-display { margin: .3em 0; } .sck > li { overflow-wrap: anywhere; }
+.scw { border-left: 3px solid var(--ok); padding: 2px 0 2px 16px; line-height: 1.65; } .scw p { margin: 0 0 10px; } .scw ul { margin: 0 0 10px; padding-left: 20px; } .scw li { margin: 5px 0; }
+.scfg { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; } .scf { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; max-width: 100%; box-sizing: border-box; color: var(--ink); } .scf svg { display: block; max-width: 100%; height: auto; margin: 0 auto; font-family: var(--font-body); } .scf figcaption { font-size: .88rem; color: var(--muted); line-height: 1.45; margin-top: 8px; }
+.sce { margin: 0; padding-left: 20px; line-height: 1.6; } .sce li { margin: 5px 0; } .sce li::marker { content: '✗  '; color: var(--bad); }
+.scc { display: grid; gap: 6px; margin-top: 8px; } .scc label { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 46px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; line-height: 1.45; } .scc label:has(:checked) { border-color: color-mix(in srgb, var(--ok) 55%, transparent); background: var(--ok-soft); } .scc input { width: 21px; height: 21px; accent-color: var(--ok); margin: 0; } .scc label > b { color: var(--muted); } .sct { margin: 10px 0 0; }
+.sc-more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.scm { padding: 14px 0; border-top: 1px solid var(--line); } .scm-o { display: grid; gap: 6px; margin-top: 10px; } .scm-o button { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: baseline; text-align: left; font: inherit; line-height: 1.45; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 9px; padding: 11px 14px; min-height: 46px; cursor: pointer; } .scm-o button:hover:enabled { border-color: var(--accent); } .scm-o i { font-style: normal; color: var(--muted); font-weight: 700; } .scm-o .ok { border-color: var(--ok); background: var(--ok-soft); } .scm-o .no { border-color: var(--bad); background: var(--bad-soft); } .scm-o button:disabled { cursor: default; opacity: 1; }
+.scx .actions { position: static !important; background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 20px 0; backdrop-filter: none !important; }
+
 /* Macchine: figure isometriche fatte con Anatomy */
 .an { --anatomy-paper: var(--surface); --anatomy-weight: .7px; --anatomy-halo: #000; --anatomy-halo-opacity: .5; --an-ink: var(--ink); --an-bg: var(--surface); --an-glass: #cfe3f5; --an-ge: #b9cfe2; --an-gf: .09; }
 :root[data-theme="light"] .an { --anatomy-halo: #3f4654; --anatomy-halo-opacity: .3; --an-glass: #7fa3c4; --an-ge: #6d88a3; --an-gf: .12; }
@@ -8640,6 +8663,149 @@ const FLOW = (() => {
   { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML) { if (view.v === 'scheda') { $('#back').click(); return true; } if (view.sch) { go({ v: 'scheda' }); return true; } } return b0 ? b0.apply(this, arguments) : false; }; }
 
   return { studia, U, pickNext, nextPoli, polStat, simHome, sol: q => soluz(fromQ(q, q.src === 'gem' ? 'g' : 'r'), +q.k), simStart, nextTrace, redo, bankQ, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => (x.S === 'a' && x.I === i) || (x.Q && x.Q.ai === i && x.S === 'r')), clear: () => { for (const k in cache) delete cache[k]; } };
+})();
+
+</script>
+<script>
+/* ===== Chimica: esame scritto. Prove vere e simili, con correzione guidata =====
+   Dati in scritto.json (creati da /home/claude/scritto/src/prove.py). Progressi in localStorage «byble-scritto». */
+const SCRITTO = (() => {
+  const KEY = 'byble-scritto', PDF = {"fina": {"t": {"f": "fina-testi.pdf", "n": "Chimica scritto - Prof Fina - testi.pdf", "p": 16}, "c": {"f": "fina-correzioni.pdf", "n": "Chimica scritto - Prof Fina - correzioni.pdf", "p": 107}}, "altri": {"t": {"f": "altri-testi.pdf", "n": "Chimica scritto - Altre prove - testi.pdf", "p": 17}, "c": {"f": "altri-correzioni.pdf", "n": "Chimica scritto - Altre prove - correzioni.pdf", "p": 66}}}; let D = null, P = null, last = null, home = null;
+  const load = () => { try { P = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { P = {}; } P.p = P.p || {}; }, save = r => { if (r) { r.at = Date.now(); r.lww = 1; } try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+  const rec = id => (P.p[id] = P.p[id] || { op: {}, ck: {}, n: {}, mc: {} });
+  const ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12v-9"/><path d="M9 12h3M9 16h6M9 8h2"/><path d="M20.5 3.5a1.8 1.8 0 0 0-2.6 0L13 8.4V11h2.6l4.9-4.9a1.8 1.8 0 0 0 0-2.6z"/></svg>';
+  const frm = x => { try { return katex.renderToString(x, { displayMode: true, throwOnError: false, strict: 'ignore' }); } catch (e) { return esc(x); } };
+  const inl = s => NHC.RT(s.replace(/&(?!\w+;)/g, '&amp;')).replace(/(^|[\s(«])\*([^*\s<][^*<]*)\*/g, '$1<i>$2</i>');
+  /* testo -> paragrafi, elenchi e formule su riga propria */
+  function T(s) {
+    let h = '', ul = 0; const chiudi = () => { if (ul) { h += '</ul>'; ul = 0; } };
+    String(s).split('\n').forEach(r => { if (!r.trim()) return;
+      if (r.startsWith('- ')) { if (!ul) { h += '<ul>'; ul = 1; } h += '<li>' + r.slice(2).split('$$').map((x, i) => (i % 2 ? '<div class="scd">' + frm(x) + '</div>' : inl(x))).join('') + '</li>'; return; }
+      chiudi(); r.split('$$').forEach((x, i) => { if (i % 2) h += '<div class="scd">' + frm(x) + '</div>'; else if (x.trim()) h += '<p>' + inl(x) + '</p>'; }); });
+    chiudi(); return h;
+  }
+  const L = s => { const z = s.split('$$'); return z.length < 2 ? inl(s) : z.map((x, i) => (i % 2 ? '<div class="scd">' + frm(x) + '</div>' : inl(x))).join(''); };
+
+  /* ---------------------------------------------------------------- punteggio: lo dà la lista di controllo */
+  const kp = (i, j) => i + '.' + j;
+  function punti(t) {
+    const r = P.p[t.id], o = { tot: t.tot, ok: 0, vis: 0, n: 0, all: 0 }; 
+    t.es.forEach((e, i) => e.parts.forEach((p, j) => { o.all++; if (!r) return; const k = kp(i, j);
+      if (p.mc) { if (r.mc[k] != null) { o.n++; o.vis += p.w; if (r.mc[k] === p.mc.c) o.ok += p.w; } return; }
+      if (r.op[k]) { o.n++; o.vis += p.w; const c = r.ck[k] || {}; p.chk.forEach((x, q) => { if (c[q]) o.ok += x[0]; }); } }));
+    o.pc = o.vis ? Math.round(100 * o.ok / o.vis) : 0; o.fin = o.n === o.all; return o;
+  }
+  /* legge i numeri come li scriverebbe chiunque: 1,2e-4  1,2·10^-4  1.2x10-4 */
+  function num(s) {
+    s = String(s).trim().replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/⁻/g, '-'); const m = s.match(/^([+-]?\d*[.,]?\d+|[+-]?\d+[.,])(?:(?:e|[x×·*]10\^?)\(?([+-]?\d+)\)?)?(?:[a-z°%³/]+.*)?$/i); if (!m) return null;
+    let a = m[1]; a = parseFloat(a.replace(',', '.')); return isFinite(a) ? a * Math.pow(10, m[2] ? +m[2] : 0) : null;
+  }
+  function giudica(x, v) {
+    const vic = (a, b, k) => Math.abs(a - b) <= Math.max(Math.abs(b) * x.tol * (k || 1), x.ab * (k || 1));
+    if (vic(v, x.v)) return [1, 'Giusto.'];
+    const e = x.err.find(z => Math.abs(v - z[0]) <= Math.max(Math.abs(z[0]) * Math.min(x.tol, .02), x.ab)); if (e) return [0, e[1]];
+    if (x.v && vic(-v, x.v)) return [0, 'Il valore è giusto, il segno no.'];
+    if (x.v && v) { const q = Math.log10(Math.abs(v / x.v)), z = Math.round(q); if (z && Math.abs(q - z) < .01) return [0, 'Hai sbagliato di un fattore ' + (Math.abs(z) > 3 ? '10^' + z : Math.pow(10, Math.abs(z)).toLocaleString('it-IT')) + ': controlla virgola e unità di misura.']; }
+    if (vic(v, x.v, 3)) return [0, 'Ci sei quasi: la strada sembra giusta. Tieni più cifre nei passaggi e rifai i conti.'];
+    return [0, 'Non torna. Riprova, oppure apri la correzione e cerca il primo passaggio diverso dal tuo.'];
+  }
+
+  /* ---------------------------------------------------------------- pagine */
+  const G2 = { fina: { t: 'Prof. Alberto Fina', d: 'I suoi esami e prove nuove costruite sui suoi: stessi tipi di esercizio, stesso modo di chiedere.', v: 'I suoi esami', s: 'Simili ai suoi' }, altri: { t: 'Altre prove', d: 'Temi d’esempio del corso, prova 2016/17, simulazione 3, quiz di Laib e prove nuove dello stesso stile.', v: 'Uscite davvero', s: 'Simili' } };
+  const lista = (g, re) => D.filter(t => t.g === g && (re == null || !!t.real === re));
+  const pdfB = g => PDF[g] ? '<div class="scp"><a class="btn" href="scritto/' + PDF[g].t.f + '" download="' + PDF[g].t.n + '">Solo i testi<small>PDF, ' + PDF[g].t.p + ' pagine</small></a><a class="btn" href="scritto/' + PDF[g].c.f + '" download="' + PDF[g].c.n + '">Con le correzioni<small>PDF, ' + PDF[g].c.p + ' pagine</small></a></div>' : '';
+  function pagHome() {
+    const c = g => { const A = lista(g), f = A.filter(t => punti(t).fin).length, i = G2[g]; return '<section class="scard sch-c"><h2 class="sh">' + i.t + '</h2><p>' + i.d + '</p><p class="muted small">' + lista(g, true).length + (g === 'fina' ? ' esami suoi e ' : ' prove vere e ') + lista(g, false).length + ' nuove' + (f ? ' · ' + f + (f === 1 ? ' finita' : ' finite') : '') + '</p><button class="btn primary big" data-g="' + g + '">Scegli la prova</button><button class="btn big" data-c="' + g + '">Una a caso</button></section>'; };
+    main.innerHTML = '<div class="narrow simh scr"><div class="sechead"><h1>Esame scritto</h1><p>Due esercizi con i calcoli e due domande di teoria, da svolgere su carta.</p></div>' + c('fina') + c('altri') +
+      '<section class="scard"><h2 class="sh">Come si usa</h2><ol class="sch-o"><li>Prendi un foglio e svolgi l’esercizio per intero, <b>come faresti davanti al prof</b>: reazione, formule, calcoli, unità.</li><li>Scrivi qui il tuo risultato: se è sbagliato ti dico, quando si capisce, <b>quale errore</b> hai fatto.</li><li>Apri la correzione e spunta solo quello che c’è <b>davvero</b> sul tuo foglio. Il punteggio esce da lì.</li></ol><p class="muted small">Nei documenti del corso 2017/18 erano ammesse la calcolatrice, la tavola periodica e le tabelle dei potenziali e delle entalpie: sono quelle del pulsante Formulario. I punti veri non sono scritti nelle prove, quindi qui ogni prova vale 100 con pesi scelti da me. Controlla sempre le regole dell’appello che darai.</p></section></div>';
+    main.querySelectorAll('[data-g]').forEach(b => b.onclick = () => go({ v: 'scritto', g: b.dataset.g, r: 1 }));
+    main.querySelectorAll('[data-c]').forEach(b => b.onclick = () => caso(b.dataset.c));
+  }
+  function caso(g, no) { const A = lista(g).filter(t => t.id !== no && t.id !== 'lb'), B = A.filter(t => !punti(t).n), Q = B.length ? B : A; go({ v: 'scritto', id: Q[Math.floor(Math.random() * Q.length)].id }); }
+  function pagLista() {
+    const g = view.g, re = view.r ? 1 : 0, i = G2[g], A = lista(g, !!re);
+    main.innerHTML = '<div class="narrow simh scr"><button class="btn ghost" id="sc-b">← Esame scritto</button><div class="sechead"><h1>' + i.t + '</h1><p>' + i.d + '</p></div>' + pdfB(g) + '<div class="filters" role="group" aria-label="Quali prove">' + [[1, i.v], [0, i.s]].map(x => '<button class="chip" data-r="' + x[0] + '" aria-pressed="' + (x[0] === re) + '">' + x[1] + ' (' + lista(g, !!x[0]).length + ')</button>').join('') + '</div><div class="scl">' +
+      A.map(t => { const p = punti(t); return '<button class="scl-r' + (p.fin ? (p.pc >= 60 ? ' ok' : ' no') : '') + '" data-id="' + t.id + '"><span><b>' + esc(t.t) + '</b>' + (t.sub ? '<small class="s">' + esc(t.sub) + '</small>' : '') + '<small>' + [...new Set(t.es.map(e => e.tipo))].map(esc).join(' · ') + '</small></span><span class="v num">' + (p.fin ? p.pc + '%' : p.n ? 'a metà' : 'da fare') + '</span></button>'; }).join('') + '</div></div>';
+    $('#sc-b').onclick = () => go({ v: 'scritto' }); main.querySelectorAll('[data-r]').forEach(b => b.onclick = () => go({ v: 'scritto', g, r: +b.dataset.r })); main.querySelectorAll('[data-id]').forEach(b => b.onclick = () => go({ v: 'scritto', id: b.dataset.id }));
+  }
+  function correz(p, r, k) {
+    const c = r.ck[k] || {}, tot = p.chk.reduce((a, x) => a + (c[p.chk.indexOf(x)] ? x[0] : 0), 0);
+    return '<div class="sol scs">' + (p.rag.length ? '<h3>Come si ragiona</h3><ol class="scg">' + p.rag.map(x => '<li>' + L(x) + '</li>').join('') + '</ol>' : '') +
+      (p.form.length ? '<h3>Le formule</h3><div class="scf-l">' + p.form.map(x => '<div><b>' + inl(x[0]) + '</b><span>' + L(x[1]) + '</span>' + (x[2] ? '<small>' + L(x[2]) + '</small>' : '') + '</div>').join('') + '</div>' : '') +
+      (p.calc.length ? '<h3>I calcoli</h3><ol class="svp sck">' + p.calc.map(x => '<li><b class="ph">' + inl(x[0]) + (/[?!.]$/.test(x[0]) ? '' : '.') + '</b> ' + L(x[1]) + '</li>').join('') + '</ol>' : '') +
+      '<h3>Che cosa scrivere sul foglio</h3><div class="scw">' + T(p.ans) + (p.fig ? '<div class="scfg">' + p.fig + '</div>' : '') + '</div>' +
+      (p.err.length ? '<h3>Errori che costano punti</h3><ul class="sce">' + p.err.map(x => '<li>' + L(x) + '</li>').join('') + '</ul>' : '') +
+      '<h3>Correggiti</h3><p class="muted small">Spunta solo quello che c’è davvero sul tuo foglio.</p><div class="scc" role="group" aria-label="Lista di controllo">' + p.chk.map((x, q) => '<label><input type="checkbox" data-k="' + k + '" data-q="' + q + '"' + (c[q] ? ' checked' : '') + '><span>' + L(x[1]) + '</span><b class="num">' + x[0] + '</b></label>').join('') + '</div><p class="sct">Punti: <b class="num" data-t="' + k + '">' + tot + '</b> su ' + p.w + '</p></div>';
+  }
+  const stesso = (t, e) => D.find((z, i) => z.g === t.g && z.id !== t.id && i > D.indexOf(t) && z.es.some(y => y.tipo === e.tipo)) || D.find(z => z.id !== t.id && z.es.some(y => y.tipo === e.tipo));
+  function pagProva() {
+    const t = D.find(x => x.id === view.id); if (!t) { go({ v: 'scritto' }); return; } const r = rec(t.id), s = punti(t);
+    let h = '<div class="narrow scr scx"><button class="btn ghost" id="sc-b">← ' + G2[t.g].t + '</button><h1>' + esc(t.t) + ' <span class="scb' + (t.real ? ' v' : '') + '">' + (t.real ? (t.g === 'fina' ? 'Esame di Fina' : 'Prova vera') : t.g === 'fina' ? 'Simile a Fina' : 'Simile') + '</span></h1>' + (t.sub ? '<p class="muted">' + esc(t.sub) + '</p>' : '') + (t.note ? '<p class="info small">' + inl(t.note) + '</p>' : '') + '<div id="sc-p"></div>';
+    t.es.forEach((e, i) => {
+      h += '<article class="card scq" id="sc-e' + i + '"><div class="lab"><span class="badge">' + esc(e.n) + '</span><span class="kind">' + esc(e.tipo) + '</span></div>' + (e.intro ? '<div class="qtext">' + L(e.intro) + '</div>' : '');
+      e.parts.forEach((p, j) => { const k = kp(i, j);
+        if (p.mc) { const a = r.mc[k]; h += '<div class="scm" data-k="' + k + '"><div class="qtext"><b class="num">' + (j + 1) + '.</b> ' + L(p.q) + '</div><div class="scm-o">' + p.mc.o.map((o, q) => '<button data-m="' + k + '" data-q="' + q + '"' + (a != null ? ' disabled class="' + (q === p.mc.c ? 'ok' : q === a ? 'no' : '') + '"' : '') + '><i>' + (q + 1) + '</i><span>' + L(o) + '</span></button>').join('') + '</div>' + (a != null ? '<div class="sol scs"><h3>' + (a === p.mc.c ? 'Giusto. Ecco perché' : 'La risposta giusta è la ' + (p.mc.c + 1) + '. Ecco perché') + '</h3><div class="scw">' + T(p.ans) + '</div></div>' : '') + '</div>'; return; }
+        h += '<section class="scp-1" data-k="' + k + '"><div class="qtext">' + (p.l ? '<b class="pl">' + p.l + ')</b> ' : '') + L(p.q) + ' <span class="muted small nw">' + p.w + (p.w === 1 ? ' punto' : ' punti') + '</span></div>' +
+          (p.num.length ? '<div class="scn">' + p.num.map((x, q) => '<div class="scn-1"><label for="n' + i + j + q + '">' + L(x.lab) + '</label><input id="n' + i + j + q + '" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="il tuo risultato" data-k="' + k + '" data-q="' + q + '" value="' + esc(String((r.n[k] || {})[q] || '')) + '"><span class="u">' + esc(x.u) + '</span><p class="scn-v" aria-live="polite"></p></div>').join('') + '<button class="btn" data-ctl="' + k + '">Controlla</button></div>' : '') +
+          (r.op[k] ? correz(p, r, k) : '<button class="btn primary" data-op="' + k + '">Mostra la correzione</button>') + '</section>'; });
+      const alt = e.parts[0].mc ? null : stesso(t, e), mac = e.mac && typeof ANAT !== 'undefined' ? e.mac.split(' ').filter(m => ANAT.M[m]) : [];
+      if (alt || mac.length) h += '<div class="sc-more">' + (mac.length ? '<button class="btn" data-mc="' + mac.join(' ') + '">Prova con le mani</button>' : '') + (alt ? '<button class="btn" data-alt="' + alt.id + '" data-ae="' + alt.es.findIndex(y => y.tipo === e.tipo) + '">Un altro dello stesso tipo →</button>' : '') + '</div>';
+      h += '</article>';
+    });
+    const A = lista(t.g, !!t.real), nx = A[A.indexOf(t) + 1];
+    h += '<div class="actions"><button class="btn" id="sc-z">Azzera la prova</button><span class="spacer"></span>' + (nx ? '<button class="btn primary" id="sc-n">' + esc(nx.t) + ' →</button>' : '<button class="btn primary" id="sc-n">Una a caso →</button>') + '</div></div>';
+    main.innerHTML = h; barra(t); lega(t, r); strette(main);
+    $('#sc-b').onclick = () => go({ v: 'scritto', g: t.g, r: t.real ? 1 : 0 }); $('#sc-n').onclick = () => (nx ? go({ v: 'scritto', id: nx.id }) : caso(t.g, t.id));
+    $('#sc-z').onclick = async () => { const ok = await dialog('Azzerare la prova?', 'Si cancellano i tuoi risultati e le spunte di questa prova.', [{ label: 'Annulla', value: false }, { label: 'Azzera', value: true, primary: true }]); if (ok) { P.p[t.id] = { op: {}, ck: {}, n: {}, mc: {} }; save(P.p[t.id]); pagProva(); window.scrollTo(0, 0); } };
+    main.querySelectorAll('.scn input').forEach(x => { if (x.value) verifica(t, x); });
+    if (view.e != null) { const z = $('#sc-e' + view.e); if (z) z.scrollIntoView(); view.e = null; }
+  }
+  function barra(t) { const s = punti(t), b = $('#sc-p'); if (!b) return; b.className = 'scbar' + (s.fin ? (s.pc >= 60 ? ' ok' : ' no') : ''); b.innerHTML = s.n ? '<b class="num">' + s.ok + ' su ' + s.vis + ' punti</b><span>' + (s.fin ? 'Prova finita: ' + s.pc + '%' : (s.n === 1 ? 'corretta 1 parte su ' : 'corrette ' + s.n + ' parti su ') + s.all) + '</span><i><u style="width:' + (100 * s.ok / s.tot) + '%"></u></i>' : '<span>' + (t.es.every(e => e.parts[0].mc) ? t.tot + ' domande.' : 'Svolgi su carta, poi apri la correzione di ogni punto.') + '</span>'; }
+  const parte = (t, k) => { const [i, j] = k.split('.'); return t.es[+i].parts[+j]; };
+  function verifica(t, inp) {
+    const x = parte(t, inp.dataset.k).num[+inp.dataset.q], o = inp.parentElement.querySelector('.scn-v'), v = num(inp.value); inp.classList.remove('ok', 'no'); if (!inp.value.trim()) { o.textContent = ''; return null; }
+    if (v == null) { o.textContent = 'Non riesco a leggerlo. Scrivi solo il numero, per esempio 0,241 oppure 1,2e-4.'; return null; }
+    const g = giudica(x, v); inp.classList.add(g[0] ? 'ok' : 'no'); o.innerHTML = inl(g[1]); return g[0];
+  }
+  /* le formule più larghe del telefono scorrono da sole, senza tagliare la riga */
+  function strette(Z) {
+    const f = () => { if (!Z.isConnected) return; Z.querySelectorAll('.katex').forEach(x => {
+      if (x.dataset.st || x.closest('.scf-l,svg')) return; const sd = x.closest('.scd'), c = sd || x.closest('li,p,label,.qtext,button'); if (!c) return;
+      const W = c.clientWidth - (sd ? 0 : parseFloat(getComputedStyle(c).paddingLeft) || 0), w = Math.max(x.getBoundingClientRect().width, ...[...x.querySelectorAll('.base')].map(b => b.getBoundingClientRect().width)); if (W < 40 || w <= W + 1) return;
+      x.dataset.st = 1; if (x.parentElement.style.whiteSpace === 'nowrap') x.parentElement.style.whiteSpace = 'normal'; const q = W / w * .985, z = parseFloat(getComputedStyle(x).fontSize);
+      x.style.fontSize = (z * Math.max(q, .74)).toFixed(2) + 'px'; if (q < .74 && !sd) x.style.cssText += ';display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:3px 0;vertical-align:middle'; }); };
+    f(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(f); setTimeout(f, 400);
+  }
+  function xp(n) { try { G.bump(n, 1); } catch (e) {} }
+  function lega(t, r, dove) {
+    const Z = dove || main;
+    Z.querySelectorAll('[data-ctl]').forEach(b => b.onclick = () => { const k = b.dataset.ctl; let ok = 0; const I = [...b.parentElement.querySelectorAll('input')]; r.n[k] = r.n[k] || {}; I.forEach(x => { r.n[k][x.dataset.q] = x.value; if (verifica(t, x)) ok++; }); if (ok === I.length && !(r.x || {})[k]) { r.x = r.x || {}; r.x[k] = 1; xp(20); } save(r); });
+    Z.querySelectorAll('.scn input').forEach(x => x.onkeydown = e => { if (e.key === 'Enter') x.closest('.scn').querySelector('[data-ctl]').click(); });
+    Z.querySelectorAll('[data-op]').forEach(b => b.onclick = () => { const k = b.dataset.op, p = parte(t, k); r.op[k] = 1; save(r); xp(5); const d = document.createElement('div'); d.innerHTML = correz(p, r, k); const n = d.firstChild; b.replaceWith(n); lega(t, r, n); barra(t); strette(n); });
+    Z.querySelectorAll('.scc input').forEach(x => x.onchange = () => { const k = x.dataset.k, p = parte(t, k); r.ck[k] = r.ck[k] || {}; r.ck[k][x.dataset.q] = x.checked ? 1 : 0; save(r); main.querySelector('[data-t="' + k + '"]').textContent = p.chk.reduce((a, y, q) => a + (r.ck[k][q] ? y[0] : 0), 0); barra(t); });
+    Z.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const k = b.dataset.m; if (r.mc[k] != null) return; r.mc[k] = +b.dataset.q; save(r); xp(r.mc[k] === parte(t, k).mc.c ? 10 : 3); const y = window.scrollY; pagProva(); window.scrollTo(0, y); });
+    Z.querySelectorAll('[data-alt]').forEach(b => b.onclick = () => go({ v: 'scritto', id: b.dataset.alt, e: +b.dataset.ae }));
+  }
+  async function mostra() {
+    const v = view; load();
+    if (!D) { main.innerHTML = '<p class="muted">Apro le prove scritte…</p>'; try { const q = await fetch('scritto.json'); if (!q.ok) throw 0; D = await q.json(); } catch (e) { if (view === v) main.innerHTML = '<p>Non riesco ad aprire le prove: controlla la connessione e riprova.</p>'; return; } if (view !== v) return; }
+    if (v.id) pagProva(); else if (v.g) pagLista(); else pagHome();
+  }
+
+  /* ---------------------------------------------------------------- voce di menu e navigazione */
+  { const a = document.querySelector('.main-tabs #tab-sims'), b = document.querySelector('#dock [data-dock="sims"]');
+    if (a) { a.insertAdjacentHTML('afterend', '<button id="tab-scritto" role="tab" aria-selected="false">' + ICO + 'Scritto</button>'); $('#tab-scritto').onclick = () => go({ v: 'scritto' }); }
+    if (b) { b.insertAdjacentHTML('afterend', '<button data-dock="scritto">' + ICO + '<span>Scritto</span></button>'); document.querySelector('#dock [data-dock="scritto"]').onclick = () => go({ v: 'scritto' }); } }
+  { const g0 = go; go = function (v) {
+      const r = g0.call(this, v), on = view.v === 'scritto', tb = $('#tab-scritto'), dk = document.querySelector('#dock [data-dock="scritto"]');
+      if (tb) tb.setAttribute('aria-selected', on); if (dk && !on) dk.removeAttribute('aria-current');
+      if (on) { document.querySelectorAll('.main-tabs button:not(#tab-scritto)').forEach(x => x.setAttribute('aria-selected', false)); document.querySelectorAll('#dock button').forEach(x => (x === dk ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'))); document.body.classList.toggle('at-home', !view.id); mostra(); window.scrollTo(0, 0); }
+      return r; }; }
+  { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML && view.v === 'scritto') { if (view.id) { const t = D && D.find(x => x.id === view.id); go(t ? { v: 'scritto', g: t.g, r: t.real ? 1 : 0 } : { v: 'scritto' }); } else if (view.g) go({ v: 'scritto' }); else go({ v: 'home', tab: 'sims' }); return true; } return b0 ? b0.apply(this, arguments) : false; }; }
+  /* dalla pagina delle simulazioni e dalla scelta della prova */
+  { const h0 = homeSims; homeSims = function () { h0.apply(this, arguments); const s = main.querySelector('.simh'); if (!s || view.list) return; const d = document.createElement('section'); d.className = 'scard'; d.innerHTML = '<h2 class="sh">Esame scritto</h2><p class="muted">Esercizi con i calcoli e teoria, da svolgere su carta: gli esami del prof. Fina, le altre prove e prove simili, con la correzione guidata.</p><button class="btn primary big">Vai allo scritto</button>'; d.querySelector('button').onclick = () => go({ v: 'scritto' }); s.appendChild(d); }; }
+  { const c0 = renderChoose; renderChoose = function () { c0.apply(this, arguments); const g = main.querySelector('.itgrid'); if (!g) return; const b = document.createElement('button'); b.className = 'itcard'; b.id = 'it-scritto'; b.style.setProperty('--gc', 'var(--g3)'); b.innerHTML = '<span class="sym">✎</span><span class="t">Esame scritto</span><span class="d"><b>Esercizi e teoria.</b> Gli esami del prof. Fina, le altre prove e prove simili, con la correzione passo per passo.</span><span class="go">Vai allo scritto</span>'; b.onclick = async () => { await selectIt(IT || +(localStorage.getItem(ITKEY) || 0) || 2); go({ v: 'scritto' }); }; g.appendChild(b); }; if (view.v === 'choose') renderChoose(); }
+  return { punti, num, giudica, get D() { return D; } };
 })();
 
 </script>

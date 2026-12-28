@@ -28,6 +28,8 @@ App web (PWA, funziona anche offline) che riunisce gli eserciziari del primo ann
 
 **Soluzioni di Analisi da toccare (4.6).** Parole e simboli sottolineati aprono la definizione (120 schede collegate, come in Chimica), ogni passaggio ha un «Perché?» che spiega perché si può fare, e i conti intermedi sono scritti per esteso (generati e ricalcolati con sympy in `build/an_conti.py`).
 
+**Chimica, esame scritto (5.0).** Nuova scheda «Scritto»: i 6 esami del prof. Fina e 10 prove simili, più le altre prove (temi d'esempio 2017/18, 2016/17, simulazione 3, quiz di Laib) e 6 simili. Per ogni punto: ragionamento, formule, calcoli, risposta da scrivere, errori tipici e lista di controllo con i punti; il risultato numerico si controlla da solo. Ci sono anche i PDF, con e senza correzioni.
+
 **Equazioni differenziali in sei sezioni (4.9).** L'argomento 21 di Analisi è diventato sei argomenti (21-26), ognuno con spiegazione, esercizi e PDF propri; i progressi già fatti restano. «Solo le formule» è un ricettario meccanico (nell'app, in PDF e in fondo alla Bibbia completa).
 
 **Isomeri e nomi tradizionali (4.8).** In Chimica, 2° itinere, gli argomenti 1 e 2 della Bibbia spiegano a fondo gli isomeri (di catena, posizione, funzione, cis-trans, ottici) e i nomi tradizionali, partendo dalle domande della raccolta: 85 sono risolte in fondo ai due PDF. Nell'app ci sono la macchina «Gira o non gira?» e due allenamenti a tema, «Isomeri» e «Nomi tradizionali e IUPAC».
