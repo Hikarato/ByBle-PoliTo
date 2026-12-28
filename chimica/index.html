@@ -8670,7 +8670,7 @@ const FLOW = (() => {
 /* ===== Chimica: esame scritto. Prove vere e simili, con correzione guidata =====
    Dati in scritto.json (creati da /home/claude/scritto/src/prove.py). Progressi in localStorage «byble-scritto». */
 const SCRITTO = (() => {
-  const KEY = 'byble-scritto', PDF = {"fina": {"t": {"f": "fina-testi.pdf", "n": "Chimica scritto - Prof Fina - testi.pdf", "p": 16}, "c": {"f": "fina-correzioni.pdf", "n": "Chimica scritto - Prof Fina - correzioni.pdf", "p": 107}}, "altri": {"t": {"f": "altri-testi.pdf", "n": "Chimica scritto - Altre prove - testi.pdf", "p": 17}, "c": {"f": "altri-correzioni.pdf", "n": "Chimica scritto - Altre prove - correzioni.pdf", "p": 66}}}; let D = null, P = null, last = null, home = null;
+  const KEY = 'byble-scritto', PDF = {"fina": {"t": {"f": "fina-testi.pdf", "n": "Chimica scritto - Prof Fina - testi.pdf", "p": 28}, "c": {"f": "fina-correzioni.pdf", "n": "Chimica scritto - Prof Fina - correzioni.pdf", "p": 181}}, "altri": {"t": {"f": "altri-testi.pdf", "n": "Chimica scritto - Altre prove - testi.pdf", "p": 26}, "c": {"f": "altri-correzioni.pdf", "n": "Chimica scritto - Altre prove - correzioni.pdf", "p": 122}}}; let D = null, P = null, last = null, home = null;
   const load = () => { try { P = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { P = {}; } P.p = P.p || {}; }, save = r => { if (r) { r.at = Date.now(); r.lww = 1; } try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
   const rec = id => (P.p[id] = P.p[id] || { op: {}, ck: {}, n: {}, mc: {} });
   const ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12v-9"/><path d="M9 12h3M9 16h6M9 8h2"/><path d="M20.5 3.5a1.8 1.8 0 0 0-2.6 0L13 8.4V11h2.6l4.9-4.9a1.8 1.8 0 0 0 0-2.6z"/></svg>';
@@ -8711,7 +8711,7 @@ const SCRITTO = (() => {
   }
 
   /* ---------------------------------------------------------------- pagine */
-  const G2 = { fina: { t: 'Prof. Alberto Fina', d: 'I suoi esami e prove nuove costruite sui suoi: stessi tipi di esercizio, stesso modo di chiedere.', v: 'I suoi esami', s: 'Simili ai suoi' }, altri: { t: 'Altre prove', d: 'Temi d’esempio del corso, prova 2016/17, simulazione 3, quiz di Laib e prove nuove dello stesso stile.', v: 'Uscite davvero', s: 'Simili' } };
+  const G2 = { fina: { t: 'Prof. Alberto Fina', d: 'I suoi esami e prove nuove costruite sui suoi: stessi tipi di esercizio, stesso modo di chiedere. In qualcuna c’è anche un argomento che non c’è nelle sue prove caricate: è segnalato.', v: 'I suoi esami', s: 'Simili ai suoi' }, altri: { t: 'Altre prove', d: 'Temi d’esempio del corso, prova 2016/17, simulazione 3, quiz di Laib e prove nuove dello stesso stile.', v: 'Uscite davvero', s: 'Simili' } };
   const lista = (g, re) => D.filter(t => t.g === g && (re == null || !!t.real === re));
   const pdfB = g => PDF[g] ? '<div class="scp"><a class="btn" href="scritto/' + PDF[g].t.f + '" download="' + PDF[g].t.n + '">Solo i testi<small>PDF, ' + PDF[g].t.p + ' pagine</small></a><a class="btn" href="scritto/' + PDF[g].c.f + '" download="' + PDF[g].c.n + '">Con le correzioni<small>PDF, ' + PDF[g].c.p + ' pagine</small></a></div>' : '';
   function pagHome() {
