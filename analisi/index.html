@@ -1435,6 +1435,11 @@ button.t2-simr { background: none; color: inherit; font: inherit; cursor: pointe
 .polt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 16px; } .polt > span { color: var(--muted); font-size: .92rem; } .polt .btn { min-height: 44px; } .polt small { color: var(--muted); margin-left: 4px; font-weight: 400; }
 
 .elesel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 12px 0; } .elesel label { color: var(--muted); font-size: .92rem; } .elesel select { flex: 1 1 240px; min-width: 0; max-width: 100%; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface, var(--card)); color: var(--ink); padding: 0 12px; font: inherit; font-weight: 600; }
+.nop { margin: 10px 0 4px; padding: 10px 12px; border-left: 3px solid var(--line); background: color-mix(in srgb, var(--ink) 4%, transparent); border-radius: 0 10px 10px 0; line-height: 1.55; }
+
+/* passaggi numerati, con aria tra uno e l'altro */
+.flow .sol ol.how { counter-reset: how; } .flow .sol ol.how > li { counter-increment: how; position: relative; padding-left: 34px; margin: 0 0 12px; line-height: 1.6; } .flow .sol ol.how > li:last-child { margin-bottom: 4px; }
+.flow .sol ol.how > li::before { content: counter(how); position: absolute; left: 0; top: 1px; width: 23px; height: 23px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); background: color-mix(in srgb, var(--ink) 10%, transparent); }
 
 /* Macchine: figure isometriche fatte con Anatomy */
 .an { --anatomy-paper: var(--surface); --anatomy-weight: .7px; --anatomy-halo: #000; --anatomy-halo-opacity: .5; --an-ink: var(--ink); --an-bg: var(--surface); --an-glass: #cfe3f5; --an-ge: #b9cfe2; --an-gf: .09; }
@@ -6998,7 +7003,7 @@ const T270 = (() => {
     while (out.length < types.length) { const v = ks.filter(k => by[k].length), tot = v.reduce((a, k) => a + 1 + (PESO[k] || 0), 0); let x = Math.random() * tot, k = v[0]; for (const y of v) { x -= 1 + (PESO[y] || 0); if (x <= 0) { k = y; break; } } out.push(by[k].pop()); }
     return out;
   }
-  function gemTypes(o) { const g = GEN(); if (!g) return []; return g.list().filter(t => { const G = g.G[t]; return inPool({ it: G.it, k: G.k }, o); }); }
+  function gemTypes(o) { const g = GEN(); if (!g) return []; return g.list().filter(t => { const G = g.G[t]; return !G.solo && inPool({ it: G.it, k: G.k }, o); }); }
   function twinOf(q) {
     if (q.g && q.g !== 'conc') { const x = gem(q.g, q.it); if (x) return x; }
     const nums = q.nums || [];
@@ -7060,7 +7065,7 @@ const T270 = (() => {
     for (let t = 0; t < 400 && out.length < N; t++) {
       const ks = Object.keys(W).map(Number).filter(k => (cnt[k] || 0) < max(k)); let x = Math.random() * ks.reduce((a, k) => a + W[k], 0), k = ks[0]; for (const y of ks) { x -= W[y]; if (x <= 0) { k = y; break; } }
       const real = () => fresh(REAL.filter(q => q.it === it && q.k === k))[0], prof = () => fresh(TWIN.filter(q => q.it === it && q.k === k))[0];
-      const gen = () => { const ty = shuffle(g.list().filter(z => g.G[z].it === it && g.G[z].k === k && !typ.has(z))); return ty.length ? gem(ty[0]) : null; }, bank = () => (window.FLOW ? FLOW.bankQ(k) : null);
+      const gen = () => { const ty = shuffle(g.list().filter(z => g.G[z].it === it && g.G[z].k === k && !g.G[z].solo && !typ.has(z))); return ty.length ? gem(ty[0]) : null; }, bank = () => (window.FLOW ? FLOW.bankQ(k) : null);
       const poli = () => { const L = POLI.filter(q => q.it === it && q.k === k), a = fresh(L.filter(q => q.f === 'pq')), b = fresh(L.filter(q => q.f !== 'pq')); return Math.random() < .85 ? a[0] || b[0] : b[0] || a[0]; };
       const r = Math.random(), ord = POLI.length && it === 2 ? (r < .5 ? [poli, real, gen, prof] : r < .7 ? [real, poli, gen, prof] : r < .92 ? [gen, poli, prof, real] : [prof, gen, poli, real]) : r < .42 ? [real, gen, prof, bank] : r < .62 ? [prof, gen, real, bank] : r < .92 ? [gen, prof, real, bank] : [bank, gen, prof, real];
       for (const f of ord) if (add(f())) break;
@@ -7076,7 +7081,7 @@ const T270 = (() => {
     const s = st(), g = GEN(), rec = s.rec || [], old = q => { const i = rec.lastIndexOf(q.id); return i < 0 ? (s.q[q.id] ? 0 : -1) : i + 1; }, byOld = a => shuffle(a).sort((x, y) => old(x) - old(y)), out = [], ids = new Set(), typ = new Set(), cnt = {};
     const add = (q, max) => { if (!q || ids.has(q.id) || (max && ((cnt[q.k] || 0) >= max || (q.g && q.g !== 'conc' && typ.has(q.g))))) return false; ids.add(q.id); if (q.g) typ.add(q.g); cnt[q.k] = (cnt[q.k] || 0) + 1; out.push(q); return true; };
     if (kd === 'new') {
-      const ty = sortTypes(g.list().filter(z => g.G[z].it === it)); for (const max of [2, 3, 0]) for (const t of ty) if (out.length < F.n) add(gem(t), max);
+      const ty = sortTypes(g.list().filter(z => g.G[z].it === it && !g.G[z].solo)); for (const max of [2, 3, 0]) for (const t of ty) if (out.length < F.n) add(gem(t), max);
     } else {
       let L = byOld((kd === 'pq' ? POLI.filter(q => q.f === 'pq') : REAL).filter(q => q.it === it)); if (kd === 'pq') { const w = new Map(L.map(q => [q, old(q) >= 0 ? 9 + old(q) : -Math.log(1 - Math.random()) / Math.max(1, q.n || 1)])); L = L.sort((a, b) => w.get(a) - w.get(b)); }
       for (const max of [2, 3, 0]) for (const q of L) if (out.length < F.n) add(q, max);
@@ -8703,7 +8708,7 @@ const FLOW = (() => {
   const baseT = k => (CH ? DB.topics[k - 1] : AN && ODE[k] ? ODE[k] : base0(k));
   if (AN) { GROUPS.push(['Equazioni differenziali', T2.EDO.map(z => z.k), '--g1']); T2.EDO.forEach(z => { TSYM[z.k] = z.s; }); }
   const MET = {}; if (T2) T2.AUTO.forEach(q => q.types.forEach(t => { if (!MET[t]) MET[t] = { met: q.met, trap: q.trap }; }));
-  function fromQ(q, S) { const a = T2.AUTO.find(x => x.id === q.id); return { t: q.q, o: q.o, c: q.c, m: q.e, S, I: q.id, Q: q, ty: q.g && q.g !== 'conc' ? q.g : null, met: a ? { met: a.met, trap: a.trap } : q.src === 'poli' ? null : MET[q.g] || null, cat: q.src === 'real' ? 'v' : q.src === 'poli' ? 'p' : 's', pf: q.f, pn: q.pq || q.n || 0 }; }
+  function fromQ(q, S) { const a = T2.AUTO.find(x => x.id === q.id); return { t: q.q, o: q.o, c: q.c, m: q.e, S, I: q.id, Q: q, ty: q.g && q.g !== 'conc' ? q.g : null, met: a ? { met: a.met, trap: a.trap } : (CH && q.it === 2 && +q.k === 20 && T2.GEN().MET20[KS(q)]) || (q.src === 'poli' ? null : MET[q.g] || null), cat: q.src === 'real' ? 'v' : q.src === 'poli' ? 'p' : 's', pf: q.f, pn: q.pq || q.n || 0 }; }
   function U(k) {
     const key = it_() + ':' + k; if (cache[key]) return cache[key];
     if (ELE[k]) { if (it_() !== 2) return null; const a = U(20), L = a.items.slice(0, a.n0).filter(x => sezX(x) === k); return (cache[key] = { k, title: ELE[k].t, items: L, gens: a.gens.filter(g => ELD.g[g] === k), n0: L.length }); }
@@ -8743,6 +8748,7 @@ const FLOW = (() => {
   const ses = k => SES[it_() + ':' + k] || (SES[it_() + ':' + k] = { n: 0, last: [], back: [] });
   function push(k, x) { const t = U(k); t.items.push(x); return t.items.length - 1; }
   function genItem(k, ty) { if (ELE[k] && ELD.g[ty] !== k) return -1; const x = T2.gem(ty); if (!x) return -1; return push(k, fromQ(x, 'g')); }
+  const PATE = ['p', 's', 'd', 's', 'v', 's', 'd'];      /* sottoargomenti di elettrochimica: tanti tipi con dati sempre nuovi */
   function byType(k, free) {                                    /* da sapere: il tipo visto meno volte; prima la versione base, poi quella difficile */
     const t = U(k), T = new Map();
     t.items.forEach((x, i) => { if (x.cat !== 'd' || x.dup || (x.S !== 'b' && x.S !== 'a')) return; const g = (x.S === 'a' ? 'a' : 'b') + (x.g != null ? x.g : 'x' + x.S), v = status(k, x); let e = T.get(g); if (!e) T.set(g, e = { n: 0, ok: 0, free: [], adv: x.S === 'a' }); if (v) { e.n++; if (v === 2) e.ok++; } else if (free.has(i)) e.free.push(i); });
@@ -8769,18 +8775,18 @@ const FLOW = (() => {
   }
   function pickNext(k) {
     const t = U(k), S = ses(k), rec = new Set(S.last.slice(-12)); S.n++;
-    const due = S.back.findIndex(b => b.at <= S.n); if (due >= 0) { const b = S.back.splice(due, 1)[0]; if (b.ty) { const i = genItem(k, b.ty); if (i >= 0) return i; } if (!rec.has(b.i) || S.last.slice(-2).indexOf(b.i) < 0) return b.i; }
+    const due = S.n - (S.rip || -9) < 3 && !S.back.some(b => b.at === 0) ? -1 : S.back.findIndex(b => b.at <= S.n); if (due >= 0) { S.rip = S.n; const b = S.back.splice(due, 1)[0]; if (b.ty) { const i = genItem(k, b.ty); if (i >= 0) return i; } if (!rec.has(b.i) || S.last.slice(-2).indexOf(b.i) < 0) return b.i; }
     const s = T2 ? T2.st() : null, free = new Set(), wrong = [], by = { v: [], s: [], p: [] };
     for (let i = 0; i < t.n0; i++) { const x = t.items[i]; if (x.dup || rec.has(i)) continue; const v = status(k, x, s); if (v === 3) wrong.push(i); if (!v) { free.add(i); if (x.cat !== 'd') by[x.cat].push(i); } }
     if (S.n % 6 === 0 && wrong.length) return rand(wrong);
-    const pol = by.p.length > 0, want = pol ? PATP[(S.n - 1) % PATP.length] : PATT[(S.n - 1) % PATT.length];
+    const pol = by.p.length > 0, want = ELE[k] ? PATE[(S.n - 1) % PATE.length] : pol ? PATP[(S.n - 1) % PATP.length] : PATT[(S.n - 1) % PATT.length];
     const F = {
       v: () => (by.v.length ? rand(by.v) : -1),
       p: () => bestP(t.items, by.p),
-      s: () => { if (t.gens.length && (!by.s.length || Math.random() < .55)) { const c = s ? s.g : {}, g = t.gens.map(y => [((c[y] || [0, 0])[1]) + Math.random() * 1.5, y]).sort((a, b) => a[0] - b[0])[0][1]; const i = genItem(k, g); if (i >= 0) return i; } return by.s.length ? rand(by.s) : -1; },
+      s: () => { if (t.gens.length && (!by.s.length || Math.random() < (ELE[k] ? .85 : .55))) { const c = s ? s.g : {}, g = t.gens.map(y => [((c[y] || [0, 0])[1]) + Math.random() * 1.5, y]).sort((a, b) => a[0] - b[0])[0][1]; const i = genItem(k, g); if (i >= 0) return i; } return by.s.length ? rand(by.s) : -1; },
       d: () => byType(k, free)
     };
-    for (const c of pol ? [want, 'p', 's', 'd'] : [want, 's', 'd', 'v']) { const i = F[c](); if (i >= 0) return i; }
+    for (const c of ELE[k] ? [want, 's', 'p', 'd'] : pol ? [want, 'p', 's', 'd'] : [want, 's', 'd', 'v']) { const i = F[c](); if (i >= 0) return i; }
     const all = []; for (let i = 0; i < t.n0; i++) if (!t.items[i].dup && !rec.has(i)) all.push(i);
     return all.length ? rand(all) : 0;
   }
@@ -8886,7 +8892,7 @@ const FLOW = (() => {
     if (view.sch) { const bk = $('#back'); bk.textContent = '← Scheda 13'; bk.onclick = () => go({ v: 'scheda' }); }
     const sa = $('#same'); if (sa) sa.onclick = () => gotoEx(k, same(k, x));
     $$('.opt').forEach(b => b.onclick = () => { const y = window.scrollY; view.sel = +b.dataset.j; renderTopic(); window.scrollTo(0, y); });
-    const wrongBack = () => { if (!S.back.some(b => b.i === i)) S.back.push({ i, ty: x.ty && T2.GEN().G[x.ty] ? x.ty : null, at: S.n + 4 }); };
+    const wrongBack = () => { const ty = x.ty && T2.GEN().G[x.ty] ? x.ty : null, c = ty || i; if (S.back.some(b => (b.ty || b.i) === c)) return; S.nb = S.nb || {}; const n = S.nb[c] = (S.nb[c] || 0) + 1; if (n < 3) S.back.push({ i, ty, at: S.n + (n === 1 ? 4 : 10) });      /* lo sbagliato torna due volte, poi rientra nel giro normale: se no si vedono sempre gli stessi tipi */ };
     $$('.self button').forEach(b => b.onclick = () => {
       const v = +b.dataset.v, old = status(k, x), s0 = stars(); setSt(k, x, v); if (v === 3) wrongBack();
       const r = v === 2 && old !== 2 ? G.answer('self') : null; if (r) view.fb = r; const y = window.scrollY; renderTopic(); window.scrollTo(0, y);
