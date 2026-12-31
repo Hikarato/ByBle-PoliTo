@@ -6963,6 +6963,26 @@ const VF = (() => {
     s += T(148, 313, 'riduzione', 'c1 b') + T(312, 313, 'ossidazione', 'c2 b');
     return svg(W, H, s, 'elettrolisi: il generatore spinge elettroni nel catodo e li toglie dall’anodo');
   };
+  /* scala dei potenziali: gli elettroni vanno a chi sta più in alto. l = [[coppia, volt, 1 vince · 2 acqua · 0 perde]] */
+  F.gara = p => {
+    const W = 460, rh = 40, H = 40 + p.l.length * rh + 34; let s = arrow(46, 34, 46, H - 40, 'k1') + T(46, 24, 'e^-', 'c1 b');
+    p.l.forEach((q, i) => { const y = 36 + i * rh; s += B(76, y, 266, 32, q[2] === 2 ? 'bon' : 'bx', 8) + T(92, y + 21, q[0], q[2] === 0 ? 'mu' : 'b', 'start', 14) + T(328, y + 21, q[1] + ' V', q[2] === 0 ? 'mu' : 'b', 'end', 13) + T(354, y + 21, q[2] === 2 ? 'l’acqua' : q[2] ? 'si deposita' : 'resta ione', q[2] === 0 ? 'mu' : 'c1', 'start', 13); });
+    return svg(W, H, s + T(W / 2, H - 10, p.a, 'mu', 'middle', 13), 'scala dei potenziali: in alto chi prende gli elettroni per primo');
+  };
+  /* metallo in un acido: il metallo cede elettroni, H+ li prende e diventa H2 */
+  F.acido = p => {
+    const W = 460, H = 300; let s = '<path class="liq q1" d="M70 96h320v176q0 12-12 12h-296q-12 0-12-12Z"/><path class="gl" d="M70 60v212q0 12 12 12h296q12 0 12-12V60"/>' + B(196, 40, 44, 200, 'el', 4) + T(218, 72, p.m, 'bt b');
+    s += arrow(192, 168, 142, 186, 'k2') + C(118, 192, 22, 'fo') + T(118, 197, p.i, 'b', 'middle', 13) + T(118, 156, 'si scioglie', 'mu', 'middle', 12);
+    [128, 176].forEach(y => { s += C(330, y, 17, 'fo') + T(330, y + 5, 'H^+', 'b', 'middle', 14) + arrow(244, y + 6, 306, y + 2, 'k1') + T(274, y - 6, 'e^-', 'c1 b', 'middle', 14); });
+    s += C(286, 60, 9, 'fo') + C(303, 60, 9, 'fo') + T(322, 65, 'H_2', 'b', 'start', 14) + T(330, 214, 'diventano H_2', 'mu', 'middle', 12) + T(230, 264, p.t || 'il metallo cede 2 e^-, i due H^+ li prendono', 'mu', 'middle', 12);
+    return svg(W, H, s, 'un metallo in un acido: cede elettroni agli ioni H+, che diventano idrogeno gassoso');
+  };
+  /* uno ione + z elettroni = un atomo */
+  F.conta = p => {
+    const W = 440, rh = 52, H = p.n * rh + 34; let s = '';
+    for (let i = 0; i < p.n; i++) { const y = 28 + i * rh, x0 = 170; s += C(80, y, 21, 'fo') + T(80, y + 5, p.i, 'b', 'middle', 13) + T(128, y + 6, '+', 'b', 'middle', 18); for (let j = 0; j < p.z; j++) s += C(x0 + j * 34, y, 13, 'fo') + T(x0 + j * 34, y + 5, 'e^-', 'c1 b', 'middle', 13); s += arrow(x0 + p.z * 34 + 2, y, x0 + p.z * 34 + 60, y, 'k1') + C(x0 + p.z * 34 + 96, y, 21, 'fo') + T(x0 + p.z * 34 + 96, y + 5, p.m, 'b', 'middle', 14); }
+    return svg(W, H, s + T(W / 2, H - 8, p.n + ' atomi, ' + p.n * p.z + ' elettroni', 'mu', 'middle', 13), 'ogni ione prende ' + p.z + ' elettroni e diventa un atomo');
+  };
   F.ph = p => {
     const W = 460, X = v => 18 + v / 14 * (W - 36); let s = ''; for (let i = 0; i < 14; i++) s += '<rect x="' + f1(X(i)) + '" y="50" width="' + f1(X(1) - X(0) + .4) + '" height="30" fill="hsl(' + Math.round(8 + i * 19) + ' 62% 52%)"/>';
     for (let i = 0; i <= 14; i++) s += T(X(i), 98, i, i === 7 ? 'b' : 'mu', 'middle', 13); s += T(X(2.5), 120, 'acido', 'mu') + T(X(7), 120, 'neutro', 'mu') + T(X(11.5), 120, 'basico', 'mu');
