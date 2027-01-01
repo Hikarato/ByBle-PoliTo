@@ -7927,6 +7927,8 @@ const FLOW = (() => {
     else when(function () { return has('FLOW') && has('DB') && !busy(); }, opens);
     return;
   }
+  /* #teoria apre la sezione Teoria di Analisi */
+  if (h === '#teoria' && ID === 'analisi') { clear(); when(function () { return has('TEORIA') && has('DB') && !busy(); }, function () { eval('TEORIA').apri(); }); return; }
   /* #impara apre l'elenco per studiare, #impara=c2.14 un argomento */
   if ((m = /^#impara(?:=(?:([a-z0-9]+)\.(\d+)))?$/.exec(h))) {
     clear();

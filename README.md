@@ -34,6 +34,8 @@ App web (PWA, funziona anche offline) che riunisce gli eserciziari del primo ann
 
 **Equazioni differenziali in sei sezioni (4.9).** L'argomento 21 di Analisi è diventato sei argomenti (21-26), ognuno con spiegazione, esercizi e PDF propri; i progressi già fatti restano. «Solo le formule» è un ricettario meccanico (nell'app, in PDF e in fondo alla Bibbia completa).
 
+**Analisi: la sezione Teoria (5.9).** 195 voci in 18 capitoli, nell'ordine e con le definizioni del corso: 53 tra definizioni e assiomi, 142 teoremi, 140 dimostrazioni passo per passo (le altre due sono solo enunciate). Nell'app ogni dimostrazione si apre quando serve, i rimandi si toccano, si cerca per nome e si segna quali si sanno rifare. Tutto è anche in un PDF di 77 pagine con indice e segnalibri.
+
 **Tutte le materie divise in parti (5.8).** Come Chimica, anche Analisi (114 parti negli argomenti 1-20, `data/parti_an.txt`) e Informatica (74 parti, `data/parti_in.txt`, ognuna con una spiegazione breve). Esercizi e progressi restano quelli di prima: `build/parti2.py` dice solo a quale parte appartiene ogni esercizio. Anche le quattro Bibbie in PDF seguono le stesse parti, con gli stessi numeri, nell'indice e nei segnalibri.
 
 **Elettrolisi e Faraday riscritte, e il ruolo degli acidi (5.7).** Nella Bibbia e nell'app le due parti sono riscritte da capo seguendo un solo esempio (gli elettroni nel giro, la gara con l'acqua, le quattro domande di Faraday). Nuova parte 20.9 sui quattro ruoli degli acidi in elettrochimica, con il suo PDF e 6 tipi di esercizio nuovi (`src/t270-ch6.js`).

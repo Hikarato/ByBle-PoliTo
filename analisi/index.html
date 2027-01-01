@@ -1463,6 +1463,27 @@ button.t2-simr { background: none; color: inherit; font: inherit; cursor: pointe
 .csf-t { padding: 2px 14px 14px; line-height: 1.6; } .csf-t p, .csf-t ul { margin: 0 0 10px; max-width: 68ch; } .csf-t ul { padding-left: 20px; } .csf-t li { margin: 3px 0; } .csf-t code { font-size: .92em; } .csf-t pre { margin: 0 0 12px; padding: 12px 14px; overflow-x: auto; border-radius: 10px; background: var(--surface2, var(--hover)); font-size: .88rem; line-height: 1.55; } .csf-t pre code { font-size: inherit; background: none; padding: 0; border: 0; white-space: pre; }
 .prt { scroll-margin-top: 76px; }
 
+/* ===== Analisi: sezione Teoria ===== */
+.te-pdf { display: grid; justify-items: start; gap: 1px; padding: 10px 18px; min-height: 52px; line-height: 1.25; width: fit-content; max-width: 100%; text-decoration: none; margin: 0 0 20px; } .te-pdf small { font-weight: 400; font-size: .84rem; opacity: .9; }
+.te-c { display: grid; gap: 6px; margin: 0 0 14px; } .te-c span { font-size: .92rem; color: var(--muted); } .te-c input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 10px 14px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line2); border-radius: 10px; }
+.te-tot { color: var(--muted); margin: 18px 0 10px; } .te-tot b { color: var(--ink); } .te-caps, .te-l { display: grid; gap: 8px; } .te-caps[hidden] { display: none; } .te-l { margin-bottom: 18px; }
+.te-cap { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; cursor: pointer; min-height: 58px; } .te-cap .n { font-weight: 700; color: var(--accent); font-size: 1.1rem; } .te-cap b, .te-cap small { display: block; } .te-cap small, .te-cap .v { color: var(--muted); font-size: .88rem; }
+.te-cap:hover, .te-r:hover { border-color: var(--accent); }
+.te-r { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 10px 14px; min-height: 46px; cursor: pointer; } .te-ok { color: var(--ok); font-weight: 700; }
+.te-k { --tk: #19704b; display: inline-block; font: 700 .76rem/1.2 var(--font-body); color: #fff; background: var(--tk); border-radius: 5px; padding: 4px 8px; white-space: nowrap; vertical-align: 2px; } .te-k.def, .te-k.ass { --tk: #2c54a3; } .te-k.prop, .te-k.cor { --tk: #4d6f3d; }
+.te-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin: 4px 0 18px; } .te-bar .filters { margin: 0; }
+.te-v { margin: 0 0 26px; scroll-margin-top: 84px; line-height: 1.65; } .te-v h2 { font: 700 1.1rem/1.45 var(--font-body); margin: 0 0 8px; letter-spacing: 0; } .te-v p { margin: 0 0 10px; } .te-v ul, .te-v ol { margin: 4px 0 10px; padding-left: 22px; } .te-v li { margin: 6px 0; } .te-v li::marker { color: var(--accent); font-weight: 700; }
+.te-e { --bg: #19704b; background: color-mix(in srgb, var(--bg) 9%, var(--surface)); border-radius: 12px; padding: 14px 18px 6px; } .te-v.def .te-e, .te-v.ass .te-e { --bg: #2c62c9; } .te-v.prop .te-e, .te-v.cor .te-e { --bg: #7d9a52; }
+.te-v.te-qui .te-e { outline: 2px solid var(--accent); outline-offset: 2px; }
+.te-d { border: 1px solid var(--line); border-radius: 12px; margin-top: 8px; background: var(--surface); } .te-d summary { cursor: pointer; padding: 11px 18px; min-height: 24px; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 0 10px; } .te-d summary::-webkit-details-marker { display: none; } .te-d summary b { color: var(--accent); } .te-d summary span { font-weight: 400; } .te-d summary > span { grid-column: 1; color: var(--muted); font-size: .96rem; } .te-d summary::after { content: '+'; grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 1.4rem; line-height: 1; color: var(--muted); } .te-d[open] summary::after { content: '−'; }
+.te-p { padding: 2px 18px 12px; border-top: 1px solid var(--line); } .te-p > ol { margin-top: 10px; } .te-so { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; } .te-so input { width: 20px; height: 20px; accent-color: var(--accent); }
+.te-o { margin-top: 8px; padding: 12px 18px 4px; border-radius: 12px; background: color-mix(in srgb, #d08a1e 11%, var(--surface)); } .te-o h3 { font: 700 .98rem/1.4 var(--font-body); margin: 0 0 4px; } .te-no { margin: 8px 18px !important; color: var(--muted); }
+.teo .dm { overflow-x: auto; overflow-y: hidden; } .teo .katex-display { margin: .5em 0; } .teo .tw { overflow-x: auto; } .teo .tw table { border-collapse: collapse; margin: 4px 0 10px; } .teo .tw td, .teo .tw th { padding: 8px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.teo .bx { background: var(--surface); border-radius: 9px; padding: 10px 14px; margin: 8px 0 12px; } .teo .bx .bt { font-weight: 700; color: var(--accent); } .teo .figs { display: flex; justify-content: center; } .teo .figx { width: 100%; max-width: 360px; } .teo a.rf { color: var(--accent); white-space: nowrap; }
+.te-es { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; } .te-es h2 { width: 100%; font-size: 1.1rem; margin: 0 0 4px; } .te-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 20px; } .te-nav .btn { max-width: 100%; white-space: normal; text-align: left; }
+.te-lk { color: var(--muted); font-size: .95rem; margin: 6px 0 14px; } .te-lk .lk { font: inherit; color: var(--accent); background: none; border: 0; padding: 6px 2px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+@media (max-width: 480px) { .te-e, .te-p, .te-o { padding-left: 14px; padding-right: 14px; } .te-d summary { padding: 11px 14px; } .te-bar .btn { width: 100%; } }
+
 /* Macchine: figure isometriche fatte con Anatomy */
 .an { --anatomy-paper: var(--surface); --anatomy-weight: .7px; --anatomy-halo: #000; --anatomy-halo-opacity: .5; --an-ink: var(--ink); --an-bg: var(--surface); --an-glass: #cfe3f5; --an-ge: #b9cfe2; --an-gf: .09; }
 :root[data-theme="light"] .an { --anatomy-halo: #3f4654; --anatomy-halo-opacity: .3; --an-glass: #7fa3c4; --an-ge: #6d88a3; --an-gf: .12; }
@@ -9255,6 +9276,92 @@ const FLOW = (() => {
 
 </script>
 <script>
+/* ===== Analisi: sezione Teoria. Definizioni, teoremi e dimostrazioni =====
+   Dati in teoria-an1.json (da data/teoria_an1.txt, con /home/claude/bibbia/teoria/build_teoria.py). «La so» in localStorage «byble-teoria». */
+const TEORIA = (() => {
+  const KEY = 'byble-teoria', PDF = {"f": "bibbia/teoria-an1.pdf", "n": "Analisi 1 - Teoria e dimostrazioni.pdf", "p": 77, "mb": 0.9}, NM = { def: 'Definizione', ass: 'Assioma', teo: 'Teorema', prop: 'Proposizione', cor: 'Corollario' };
+  let D = null, ID = {}, P = {}, filtro = 'tutto', cerca = '', da = null;
+  const load = () => { try { P = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { P = {}; } P.so = P.so || {}; }, sa = id => !!P.so[id];
+  const segna = (id, v) => { load(); P.so[id] = v ? 1 : 0; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+  const ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg>';
+  const M = h => h.replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, (m, a, b) => { const x = (a || b).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'); try { return katex.renderToString(x, { throwOnError: false, strict: 'ignore', displayMode: !!a }); } catch (e) { return esc(x); } });
+  const nudo = s => s.replace(/<[^>]+>|\\[a-z]+|[${}]/gi, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const dim = L => L.filter(x => x.d), conta = L => dim(L).filter(x => sa(x.id)).length;
+  const tit = k => { const t = DB.topics.find(x => x.k === k); return t ? t.title : ''; };
+
+  function riga(x, c) { return '<button class="te-r" data-id="' + x.id + '" data-n="' + c.n + '"><span class="te-k ' + x.k + '">' + x.n + '</span><span>' + M(x.t) + '</span>' + (x.d && sa(x.id) ? '<span class="te-ok" aria-label="la so">✓</span>' : '') + '</button>'; }
+  function risultati() {
+    const q = nudo(cerca).split(/\s+/).filter(Boolean), R = []; D.forEach(c => c.L.forEach(x => { const t = nudo(NM[x.k] + ' ' + x.t), tt = t + ' ' + nudo(x.s); if (q.every(w => tt.includes(w))) R.push([q.every(w => t.includes(w)) ? 0 : 1, x, c]); }));
+    R.sort((a, b) => a[0] - b[0]); return R.length ? '<div class="te-l">' + R.slice(0, 40).map(r => riga(r[1], r[2])).join('') + '</div>' : '<p class="muted">Niente con queste parole. Prova con il nome del teorema, per esempio «Lagrange», o con l’argomento.</p>';
+  }
+  function pagHome() {
+    const tutte = D.flatMap(c => c.L), nd = dim(tutte).length, f = conta(tutte);
+    main.innerHTML = '<div class="narrow teo"><div class="sechead"><h1>Teoria</h1><p>Tutte le definizioni e i teoremi di Analisi 1, con le dimostrazioni spiegate passo per passo.</p></div>' +
+      '<a class="btn primary te-pdf" href="' + PDF.f + '" download="' + PDF.n + '">Scarica tutto in PDF<small>' + PDF.p + ' pagine, ' + String(PDF.mb).replace('.', ',') + ' MB</small></a>' +
+      '<label class="te-c"><span>Cerca una definizione o un teorema</span><input type="search" id="te-q" autocomplete="off" placeholder="per esempio: Weierstrass" value="' + esc(cerca) + '"></label><div id="te-out"></div>' +
+      '<p class="te-tot">Dimostrazioni che sai rifare: <b class="num">' + f + '</b> su <span class="num">' + nd + '</span></p><div class="te-caps">' +
+      D.map(c => { const d = dim(c.L).length, s = conta(c.L); return '<button class="te-cap" data-cap="' + c.n + '"><span class="n num">' + c.n + '</span><span class="t"><b>' + M(c.t) + '</b><small>' + c.L.filter(x => x.k === 'def' || x.k === 'ass').length + ' definizioni · ' + c.L.filter(x => x.k !== 'def' && x.k !== 'ass').length + ' teoremi</small></span><span class="v num">' + (d ? s + '/' + d : '') + '</span></button>'; }).join('') + '</div></div>';
+    const inp = $('#te-q'), out = $('#te-out'), agg = () => { cerca = inp.value; const on = cerca.trim().length > 1; out.innerHTML = on ? risultati() : ''; main.querySelector('.te-caps').hidden = on; main.querySelector('.te-tot').hidden = on; out.querySelectorAll('[data-id]').forEach(b => b.onclick = () => go({ v: 'teoria', n: +b.dataset.n, id: b.dataset.id })); };
+    inp.oninput = agg; agg(); main.querySelectorAll('[data-cap]').forEach(b => b.onclick = () => go({ v: 'teoria', n: +b.dataset.cap }));
+  }
+  function voce(x) {
+    return '<article class="te-v ' + x.k + '" id="te-' + x.id + '"><div class="te-e"><h2><span class="te-k ' + x.k + '">' + NM[x.k] + ' ' + x.n + '</span> ' + M(x.t) + '</h2>' + M(x.s) + '</div>' + (x.no ? '<p class="te-no"><b>Solo enunciato.</b> ' + M(x.no) + '</p>' : '') +
+      (x.d ? '<details class="te-d"><summary><b>Dimostrazione</b><span>' + M(x.d[0]) + '</span></summary><div class="te-p">' + M(x.d[1]) + '<label class="te-so"><input type="checkbox" data-so="' + x.id + '"' + (sa(x.id) ? ' checked' : '') + '> La so rifare senza guardare</label></div></details>' : '') +
+      (x.o || []).map(o => '<div class="te-o"><h3>' + M(o[0]) + '</h3>' + M(o[1]) + '</div>').join('') + '</article>';
+  }
+  function pagCap() {
+    const c = D.find(x => x.n === view.n) || D[0], pr = D.find(x => x.n === c.n - 1), su = D.find(x => x.n === c.n + 1), L = c.L.filter(x => filtro === 'tutto' || (filtro === 'def') === (x.k === 'def' || x.k === 'ass') || x.id === view.id);
+    main.innerHTML = '<div class="narrow teo"><button class="btn ghost" id="te-b">' + (da ? '← Torna a dov’eri' : '← Teoria') + '</button><div class="sechead"><h1>' + c.n + '. ' + M(c.t) + '</h1><p>' + M(c.i) + '</p></div>' +
+      '<div class="te-bar"><div class="filters" role="group" aria-label="Che cosa mostrare">' + [['tutto', 'Tutto'], ['def', 'Definizioni'], ['teo', 'Teoremi']].map(f => '<button class="chip" data-f="' + f[0] + '" aria-pressed="' + (f[0] === filtro) + '">' + f[1] + '</button>').join('') + '</div><button class="btn" id="te-a">Apri le dimostrazioni</button></div>' +
+      L.map(voce).join('') + '<section class="te-es"><h2>Gli esercizi su questo capitolo</h2>' + c.a.map(k => '<button class="btn" data-arg="' + k + '">' + esc(tit(k)) + '</button>').join('') + '</section><div class="row te-nav">' + (pr ? '<button class="btn" data-cap="' + pr.n + '">← ' + pr.n + '. ' + M(pr.t) + '</button>' : '<span></span>') + (su ? '<button class="btn primary" data-cap="' + su.n + '">' + su.n + '. ' + M(su.t) + ' →</button>' : '') + '</div></div>';
+    $('#te-b').onclick = indietro;
+    main.querySelectorAll('.teo table').forEach(t => { const w = document.createElement('div'); w.className = 'tw'; t.replaceWith(w); w.appendChild(t); });
+    main.querySelectorAll('.figx').forEach(el => { el.innerHTML = VF.html(el.dataset.n, (0, eval)('(' + el.dataset.p + ')')); });
+    main.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtro = b.dataset.f; go({ v: 'teoria', n: c.n }); });
+    main.querySelectorAll('[data-cap]').forEach(b => b.onclick = () => { da = null; go({ v: 'teoria', n: +b.dataset.cap }); });
+    main.querySelectorAll('[data-arg]').forEach(b => b.onclick = () => go({ v: 'arg', k: +b.dataset.arg }));
+    main.querySelectorAll('[data-so]').forEach(b => b.onchange = () => segna(b.dataset.so, b.checked));
+    main.querySelectorAll('a.rf').forEach(a => a.onclick = e => { e.preventDefault(); vai(a.getAttribute('href').slice(1), a.closest('.te-v')); });
+    const all = [...main.querySelectorAll('.te-d')], A = $('#te-a'), lab = () => { A.textContent = all.every(d => d.open) ? 'Chiudi le dimostrazioni' : 'Apri le dimostrazioni'; }; if (!all.length) A.hidden = true;
+    A.onclick = () => { const o = !all.every(d => d.open); all.forEach(d => { d.open = o; }); lab(); }; all.forEach(d => d.addEventListener('toggle', () => { lab(); strette(d); }));
+    strette(main); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => strette(main));
+    if (view.id) mostraVoce(view.id, view.op);
+  }
+  /* le formule più larghe della riga scorrono di lato da sole */
+  function strette(r) { r.querySelectorAll('.teo .katex, .te-d .katex').forEach(x => { if (x.dataset.st || !x.offsetParent || x.closest('.tw')) return; const c = x.closest('p,li,.katex-display,summary,div'); if (c && x.getBoundingClientRect().right > c.getBoundingClientRect().right + 1) { x.dataset.st = 1; x.style.cssText = 'display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0;vertical-align:middle'; } }); }
+  function mostraVoce(id, op) { const e = document.getElementById('te-' + id); if (!e) return; if (op) { const d = e.querySelector('.te-d'); if (d) d.open = true; } e.classList.add('te-qui'); requestAnimationFrame(() => e.scrollIntoView({ block: 'start' })); setTimeout(() => e.classList.remove('te-qui'), 2200); }
+  function vai(id, art) { const x = ID[id]; if (!x) return; da = { n: view.n, id: art ? art.id.slice(3) : null, prima: da }; go({ v: 'teoria', n: x.c, id }); }
+  function indietro() { if (da) { const d = da; da = d.prima; go({ v: 'teoria', n: d.n, id: d.id, op: 1 }); } else go({ v: 'teoria' }); }
+  async function mostra() {
+    const v = view; load();
+    if (!D) { main.innerHTML = '<p class="muted">Apro la teoria…</p>'; try { const q = await fetch('teoria-an1.json'); if (!q.ok) throw 0; D = await q.json(); D.forEach(c => c.L.forEach(x => { ID[x.id] = { c: c.n }; })); } catch (e) { if (view === v) main.innerHTML = '<p>Non riesco ad aprire la teoria: controlla la connessione e riprova.</p>'; return; } if (view !== v) return; }
+    if (v.n) pagCap(); else { da = null; pagHome(); }
+  }
+
+  /* ---------------------------------------------------------------- voce di menu e navigazione */
+  const apri = () => { cerca = ''; filtro = 'tutto'; go({ v: 'teoria' }); };
+  { const a = document.querySelector('.main-tabs #tab-quiz'), b = document.querySelector('#dock [data-dock="quiz"]');
+    if (a) { a.insertAdjacentHTML('afterend', '<button id="tab-teoria" role="tab" aria-selected="false">' + ICO + 'Teoria</button>'); $('#tab-teoria').onclick = apri; }
+    if (b) { b.insertAdjacentHTML('afterend', '<button data-dock="teoria">' + ICO + '<span>Teoria</span></button>'); document.querySelector('#dock [data-dock="teoria"]').onclick = apri; } }
+  { const g0 = go; go = function (v) {
+      const r = g0.call(this, v), on = view.v === 'teoria', tb = $('#tab-teoria'), dk = document.querySelector('#dock [data-dock="teoria"]');
+      if (tb) tb.setAttribute('aria-selected', on); if (dk && !on) dk.removeAttribute('aria-current');
+      if (on) { document.querySelectorAll('.main-tabs button:not(#tab-teoria)').forEach(x => x.setAttribute('aria-selected', false)); document.querySelectorAll('#dock button').forEach(x => (x === dk ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'))); document.body.classList.toggle('at-home', !view.n); window.scrollTo(0, 0); mostra(); }
+      else if (view.v === 'theory' || view.v === 'arg') { const v1 = view; [0, 150, 500, 1200, 2500].forEach(t => setTimeout(() => { if (view === v1) rimando(); }, t)); }
+      return r; }; }
+  { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML && view.v === 'teoria') { if (view.n) indietro(); else go({ v: 'home', tab: 'quiz' }); return true; } return b0 ? b0.apply(this, arguments) : false; }; }
+  /* dalla pagina di un argomento e dalla sua spiegazione si arriva alle definizioni e ai teoremi giusti */
+  const CAP = [[1, "Logica, insiemi, funzioni", [2, 6]], [2, "Numeri naturali, induzione, polinomi", [1, 3]], [3, "I numeri reali: sup, inf, completezza", [3]], [4, "Numeri complessi", [4, 5]], [5, "Successioni", [8]], [6, "Limiti di funzioni", [9]], [7, "Continuità", [10]], [8, "Funzioni continue su un intervallo", [11]], [9, "Simboli di Landau, ordini, asintoti", [12]], [10, "Derivate", [13]], [11, "Teoremi del calcolo differenziale", [14, 15]], [12, "Formula di Taylor", [16, 17]], [13, "Convessità e flessi", [18]], [14, "Integrale di Riemann", [19, 20]], [15, "Primitive e teorema fondamentale del calcolo", [19, 20]], [16, "Integrali impropri", [20]], [17, "Equazioni differenziali del primo ordine", [21, 22, 23, 24]], [18, "Equazioni lineari del secondo ordine", [25, 26]]];
+  function rimando() {
+    const k = view.k >= 100 ? Math.floor(view.k / 100) : view.k, C = CAP.filter(c => c[2].includes(k)), box = main.querySelector('.narrow') || main; if (!C.length || main.querySelector('.te-lk') || view.v === 'teoria') return;
+    const h = '<p class="te-lk">Definizioni e dimostrazioni: ' + C.map(c => '<button class="lk" data-tc="' + c[0] + '">' + c[1] + '</button>').join(' · ') + '</p>', p = box.querySelector('h1'); if (!p) return;
+    const q = p.nextElementSibling && /^P$/.test(p.nextElementSibling.tagName) ? p.nextElementSibling : p; q.insertAdjacentHTML('afterend', h); box.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => { da = null; go({ v: 'teoria', n: +b.dataset.tc }); });
+  }
+  return { apri, vai: id => { const c = D && ID[id]; go(c ? { v: 'teoria', n: c.c, id } : { v: 'teoria' }); } };
+})();
+
+</script>
+<script>
 /* ===== ByBle PoliTo: collegamento di una materia con la home
    - ricorda l'ultima visita
    - #vai=tab-esame,...   clicca in sequenza pulsanti della materia (scorciatoie della home)
@@ -9349,6 +9456,8 @@ const FLOW = (() => {
     else when(function () { return has('FLOW') && has('DB') && !busy(); }, opens);
     return;
   }
+  /* #teoria apre la sezione Teoria di Analisi */
+  if (h === '#teoria' && ID === 'analisi') { clear(); when(function () { return has('TEORIA') && has('DB') && !busy(); }, function () { eval('TEORIA').apri(); }); return; }
   /* #impara apre l'elenco per studiare, #impara=c2.14 un argomento */
   if ((m = /^#impara(?:=(?:([a-z0-9]+)\.(\d+)))?$/.exec(h))) {
     clear();
