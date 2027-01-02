@@ -7334,6 +7334,7 @@ const FLOW = (() => {
   /* sottoargomento di una domanda; per tutte le altre è l'argomento di sempre */
   const KS = q => {
     if (!CH) { const M = PK[0][+q.k]; return M ? M.q[q.id] || M.g[q.g] || +q.k : +q.k; } const it = q.it || it_(), k = +q.k, M = PK[it][k];
+    { const g = q.src === 'gem' && T2.GEN().G[q.g]; if (g && g.dif) return !g.pt ? k : k === 20 ? (ELD ? ELD.sez[g.pt - 1].k : k) : M ? M.L[g.pt - 1] : k; }
     if (it === 2 && k === 20) { if (!ELD) return k; if (q.src === 'gem') return ELD.g[q.g] || 20; if (q.src === 'bank') return ELD.a[+String(q.id).split('.')[2]] || 20; return ELD.q[q.id] || ELD.g[q.g] || 20; }
     if (!M) return k; if (q.src === 'pdf') return M.b[q.bg] || M.t; if (q.src === 'bank') { const A = it === it_() && ADV && ADV.T[k], x = A && A.items[+String(q.id).split('.')[2]]; return x ? M.a[x.g] || M.t : k; }
     return M.g[q.g] || M.q[q.id] || M.t;
@@ -7612,7 +7613,7 @@ const FLOW = (() => {
 
   /* ---------------------------------------------------------------- simulazioni: test e scritto separati, e si sceglie quale fare */
   const TAB = CH ? 'sims' : AN ? 'exam' : 'esame'; let LST = null, LSV = {};
-  const KN = { real: 'uscite', pq: 'Poliquiz', new: 'nuove', ord: 'come all’esame', ex: 'Exercise', su: 'Suria' };
+  const KN = { real: 'uscite', pq: 'Poliquiz', new: 'nuove', dif: 'difficile', ord: 'come all’esame', ex: 'Exercise', su: 'Suria' };
   const storia = (L, max, pass, f, t) => (L.length ? '<h3 class="simh-u">' + t + '</h3><div class="t2-sims">' + L.slice(-8).map(x => { const c = x.v || PROVE.has(x.t), tg = c ? 'button' : 'div'; return '<' + tg + ' class="t2-simr' + (x.p >= pass ? ' ok' : '') + '"' + (c ? ' data-pr="' + (x.v || x.t) + '"' : '') + '><b class="num">' + f(x.p) + '</b><span>' + new Date(x.t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + (x.kd ? '<br>' + KN[x.kd] : '') + '</span></' + tg + '>'; }).join('') + '</div>' : '');
   /* ---------- prove passate: si riaprono con le risposte date, le giuste e le spiegazioni */
   function recupera() {   /* quello che c'era già prima dell'archivio: l'ultimo test, i test numerati di Chimica, l'ultimo esame di Informatica */
@@ -7643,7 +7644,7 @@ const FLOW = (() => {
   function kindTxt(k) {
     if (AN) { const c = f => T2.POLI.filter(q => q.f === f).length, R1 = T2.REAL.filter(q => q.it <= 15).length; return { '': 'Pesca da tutto: ' + (R1 + T2.POLI.length) + ' domande più quelle nuove. Argomenti e ordine cambiano ogni volta, e i modelli di domanda delle ultime prove non tornano subito.', ord: 'Una domanda per ogni posizione del test, nello stesso ordine dell’esame. La fonte cambia ogni volta.', real: 'Solo le ' + R1 + ' domande uscite davvero. Prima quelle che non hai ancora visto.', ex: 'Solo i ' + c('ex') + ' quiz di Exercise. Prima quelli che non hai ancora visto.', su: 'Solo le ' + c('su') + ' domande della raccolta di Paola Suria. Prima quelle che non hai ancora visto.', new: 'Solo domande nuove, costruite sui tipi del test: i numeri cambiano sempre.' }[k]; }
     const n = T2.REAL.filter(q => q.it === it_()).length;
-    return { '': 'Pesca da tutto: ' + (it_() === 2 ? 'domande uscite, Poliquiz, prove dei prof e della tutor, banca del corso' : 'domande uscite, i 20 test del PDF, banca del corso') + ' e domande nuove. Escono tutti i 20 argomenti, e domande e tipi delle ultime prove non tornano subito.', ord: 'Gli argomenti escono con la frequenza delle prove vere, quindi quelli che capitano spesso tornano spesso. Le domande cambiano.', real: 'Solo le ' + n + ' domande uscite alle prove vere, prima quelle che non hai ancora visto. Dopo ' + Math.floor(n / 15) + ' test le hai viste quasi tutte e ricominciano.', pq: 'Solo domande del Poliquiz, più spesso quelle che tornano di più.', new: 'Solo domande nuove: quelle costruite sui tipi d’esame, con numeri sempre diversi, e quelle della banca del corso.' }[k];
+    return { '': 'Pesca da tutto: ' + (it_() === 2 ? 'domande uscite, Poliquiz, prove dei prof e della tutor, banca del corso' : 'domande uscite, i 20 test del PDF, banca del corso') + ' e domande nuove. Escono tutti i 20 argomenti, e domande e tipi delle ultime prove non tornano subito. Le domande della banca con i conti da calcolatrice restano fuori.', ord: 'Gli argomenti escono con la frequenza delle prove vere, quindi quelli che capitano spesso tornano spesso. Le domande cambiano.', real: 'Solo le ' + n + ' domande uscite alle prove vere, prima quelle che non hai ancora visto. Dopo ' + Math.floor(n / 15) + ' test le hai viste quasi tutte e ricominciano.', pq: 'Solo domande del Poliquiz, più spesso quelle che tornano di più.', new: 'Solo domande nuove: quelle costruite sui tipi d’esame, con numeri sempre diversi, e quelle della banca del corso.', dif: 'Più difficili del test vero, ma senza calcolatrice: due concetti insieme, affermazioni da valutare, errori da trovare. Qui è normale prendere meno.' }[k];
   }
   const on = (q, f) => { const b = main.querySelector(q); if (b) b.onclick = f; }, all = (q, f) => main.querySelectorAll(q).forEach(b => b.onclick = () => f(b));
   function simHome() {
@@ -7737,11 +7738,14 @@ const FLOW = (() => {
   /* le domande della banca (e dei 20 test del PDF, 1° itinere) che stanno bene in una prova: a scelta multipla con 4 o 5 risposte.
      La domanda completa si prepara solo quando viene scelta (pronta) */
   const BNC = {};
+  /* conti scomodi: almeno tre risposte con tre o piu cifre significative. Al test non c'e la calcolatrice: nelle prove vere di chimica sono rarissimi, quindi nelle simulazioni quelle della banca non entrano */
+  const cifre = o => { const t = String(o).replace(/\\ce\{[^}]*\}|\^\{?[-−]?\d+\}?|_\{?\d+\}?/g, ' ').replace(/\{,\}/g, '.'); return Math.max(0, ...(t.match(/\d+(?:[.,]\d+)?/g) || []).map(x => x.replace(/[.,]/, '').replace(/^0+|0+$/g, '').length)); };
+  const scomodi = x => x.o.filter(o => cifre(o) >= 3).length >= 3;
   function banca(it) {
     if (!CH || it !== it_() || !ADV || !ADV.T || !DB) return []; if (BNC[it]) return BNC[it]; const L = [];
     const idea = (D, x) => (D.M && x.g != null && D.M[x.g] ? D.M[x.g][0] + '<br>' : ''), testo = x => (Array.isArray(x.m) ? x.m.join('<br>') : x.m || '');
     const una = (id, k, src, x, D, l) => { if (!x.o || x.o.length < 4 || x.o.length > 5 || x.c == null) return; const q = { id, it, k: +k, src, q: x.t, ty9: l + k + ':' + x.g, bg: x.g }; q.pronta = () => ({ id, it, k: +k, src, q: x.t, o: x.o, c: x.c, bg: x.g, ty9: q.ty9, e: idea(D, x) + testo(x) }); L.push(q); };
-    for (let k = 1; k <= 20; k++) { const t = ADV.T[k]; if (t) t.items.forEach((x, i) => una('b' + it + '.' + k + '.' + i, k, 'bank', x, ADV, 'a')); }
+    for (let k = 1; k <= 20; k++) { const t = ADV.T[k]; if (t) t.items.forEach((x, i) => x.o && !scomodi(x) && una('b' + it + '.' + k + '.' + i, k, 'bank', x, ADV, 'a')); }
     if (it === 1) DB.sims.forEach(z => { if (z.src === 'pdf') z.q.forEach((x, j) => una('p1.' + x.k + '.' + z.n + '-' + j, x.k, 'pdf', x, DB, 'b')); });
     return (BNC[it] = L);
   }
