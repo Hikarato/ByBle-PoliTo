@@ -34,6 +34,8 @@ App web (PWA, funziona anche offline) che riunisce gli eserciziari del primo ann
 
 **Equazioni differenziali in sei sezioni (4.9).** L'argomento 21 di Analisi è diventato sei argomenti (21-26), ognuno con spiegazione, esercizi e PDF propri; i progressi già fatti restano. «Solo le formule» è un ricettario meccanico (nell'app, in PDF e in fondo alla Bibbia completa).
 
+**Informatica: «Completamente giusto» (6.3).** Nella correzione delle simulazioni ogni programma con un output diverso da quello atteso si può valutare anche come completamente giusto, a punteggio pieno. Vale anche per i test già consegnati.
+
 **Chimica: test difficili (6.2).** Nelle simulazioni del 2° itinere c'è la scelta «Difficile»: 80 tipi di domanda nuovi su tutti i 20 argomenti (affermazioni da valutare insieme, errori da trovare in uno svolgimento, due concetti nella stessa domanda, problemi al contrario), con numeri che si fanno a mano. Le altre simulazioni restano com'erano.
 
 **Chimica: simulazioni senza ripetizioni (6.0).** La scelta delle domande è rifatta (`buildChim` in `src/t270.js`): prima l'argomento, poi la fonte, poi la domanda. Entrano tutte le fonti, anche i 20 test del PDF (1° itinere), la banca del corso e i tipi di elettrochimica che prima servivano solo per allenarsi. Ogni itinere ricorda domande, tipi e argomenti delle ultime prove. «Varia» fa uscire tutti i 20 argomenti, «Come al test» segue le frequenze delle prove vere. Nella correzione ogni domanda dice da dove viene.

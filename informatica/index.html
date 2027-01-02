@@ -5097,8 +5097,8 @@ function renderResult() {
     h += '<article class="resq glass"><div class="rh"><b>' + p.id + ' · ' + R(t.title) + '</b>' + (p.ok ? '<span class="pill ok">' + (p.lv === 'fmt' ? 'Giusto, scritto un po’ diverso' : 'Output identico') + '</span>' : p.lv === 'quasi' ? '<span class="pill mid">Dati giusti, parole diverse</span>' : p.manual ? '<span class="pill n">Da confrontare a occhio</span>' : '<span class="pill bad">Output diverso' + (p.killed ? ' (non termina)' : p.rc ? ' (errore)' : '') + '</span>') + '<span class="pts">' + fmtGrade(pts) + '/' + fmtGrade(pq) + '</span></div>';
     if (!p.ok) {
       if (p.mine != null) h += '<div class="tbw" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px"><div><p class="muted small">Il tuo output</p><pre class="out" style="max-height:260px;overflow:auto">' + esc(p.mine || '(vuoto)') + '</pre></div><div><p class="muted small">Output atteso</p><pre class="out" style="max-height:260px;overflow:auto">' + esc(p.ref) + '</pre></div></div>';
-      if (p.lv === 'quasi') h += '<p class="muted small">' + esc(p.why || '') + ' Se per te è solo questione di parole, scegli «È giusto».</p>';
-      h += '<div class="self"><span>Come valuti il programma?</span>' + (p.lv === 'quasi' ? '<button class="g" data-pp="' + j + '" data-v="3" aria-pressed="' + (p.self === 3) + '">È giusto</button>' : '') + [[2, 'Quasi giusto'], [1, 'Parziale'], [0, 'Non funziona']].map(([v, l]) => '<button class="' + (v === 2 ? 'g' : 'b') + '" data-pp="' + j + '" data-v="' + v + '" aria-pressed="' + (p.self === v) + '">' + l + '</button>').join('') + '</div>';
+      if (p.lv === 'quasi') h += '<p class="muted small">' + esc(p.why || '') + ' Se per te è solo questione di parole, scegli «Completamente giusto».</p>';
+      h += '<div class="self"><span>Come valuti il programma?</span>' + [[3, 'Completamente giusto'], [2, 'Quasi giusto'], [1, 'Parziale'], [0, 'Non funziona']].map(([v, l]) => '<button class="' + (v >= 2 ? 'g' : 'b') + '" data-pp="' + j + '" data-v="' + v + '" aria-pressed="' + (p.self === v) + '">' + l + '</button>').join('') + '</div>';
     }
     h += '<details class="xs"><summary>Il tuo codice</summary><pre class="code py">' + esc(p.code) + '</pre></details><details class="xs"><summary>Soluzione e ragionamento</summary>' + R(t.ragiona) + '<pre class="code py">' + esc(t.code) + '</pre></details>' +
       '<div class="row" style="margin-top:8px"><button class="btn" data-open="' + p.id + '">Riprova nel laboratorio</button></div></article>';
@@ -5107,7 +5107,7 @@ function renderResult() {
   main.innerHTML = h;
   decorate(main);
   const commit = () => {
-    const gg = gradeOf(res); PROVE.esame(res, gg); if (res.old) return;
+    const gg = gradeOf(res); PROVE.esame(res, gg); if (res.old && (store.sims[res.n] || {}).at !== res.at) return;      /* una prova riaperta aggiorna il miglior voto solo se e l'ultima fatta */
     store.sims[res.n] = { best: Math.max(res.prevBest || 0, gg), last: gg, at: res.at };
     store.lastRes = res; save();
   };
