@@ -5793,7 +5793,7 @@ const PROVE = (() => {
   }
   let IX = null;
   const byId = id => { if (!IX) { IX = {}; if (typeof T270 !== 'undefined') T270.REAL.concat(T270.TWIN, T270.POLI).forEach(q => { IX[q.id] = q; }); } return IX[id]; };
-  const chiudi = q => (q.src !== 'gem' && q.src !== 'bank' && byId(q.id) ? { r: q.id } : { g: q.g, k: q.k, it: q.it, src: q.src, q: q.q, o: q.o, c: q.c, e: q.e });
+  const chiudi = q => (q.src !== 'gem' && q.src !== 'bank' && q.src !== 'pdf' && byId(q.id) ? { r: q.id } : { id: q.src === 'bank' || q.src === 'pdf' ? q.id : undefined, bg: q.bg, g: q.g, k: q.k, it: q.it, src: q.src, q: q.q, o: q.o, c: q.c, e: q.e });
   const apri = q => (q.r != null ? byId(q.r) : q);
   function put(x) { const o = rd(), i = o.a.findIndex(y => y.t === x.t && y.s === x.s); if (i >= 0) o.a[i] = x; else o.a.push(x); wr(o); }
   const has = t => rd().a.some(x => x.t === t && x.s === SID);
@@ -7335,7 +7335,7 @@ const FLOW = (() => {
   const KS = q => {
     if (!CH) { const M = PK[0][+q.k]; return M ? M.q[q.id] || M.g[q.g] || +q.k : +q.k; } const it = q.it || it_(), k = +q.k, M = PK[it][k];
     if (it === 2 && k === 20) { if (!ELD) return k; if (q.src === 'gem') return ELD.g[q.g] || 20; if (q.src === 'bank') return ELD.a[+String(q.id).split('.')[2]] || 20; return ELD.q[q.id] || ELD.g[q.g] || 20; }
-    if (!M) return k; if (q.src === 'bank') { const A = it === it_() && ADV && ADV.T[k], x = A && A.items[+String(q.id).split('.')[2]]; return x ? M.a[x.g] || M.t : k; }
+    if (!M) return k; if (q.src === 'pdf') return M.b[q.bg] || M.t; if (q.src === 'bank') { const A = it === it_() && ADV && ADV.T[k], x = A && A.items[+String(q.id).split('.')[2]]; return x ? M.a[x.g] || M.t : k; }
     return M.g[q.g] || M.q[q.id] || M.t;
   };
   const sezX = (x, k) => { if (x.Q) return KS(x.Q); if (!CH) return k * 100 + 1 + +PK[0][k].B[x.I]; if (it_() === 2 && k === 20) return x.S === 'b' ? ELD.b[x.I] : ELD.a[x.I]; const M = PK[it_()][k]; return (x.S === 'b' ? M.b : M.a)[x.g] || M.t; };
@@ -7643,7 +7643,7 @@ const FLOW = (() => {
   function kindTxt(k) {
     if (AN) { const c = f => T2.POLI.filter(q => q.f === f).length, R1 = T2.REAL.filter(q => q.it <= 15).length; return { '': 'Pesca da tutto: ' + (R1 + T2.POLI.length) + ' domande più quelle nuove. Argomenti e ordine cambiano ogni volta, e i modelli di domanda delle ultime prove non tornano subito.', ord: 'Una domanda per ogni posizione del test, nello stesso ordine dell’esame. La fonte cambia ogni volta.', real: 'Solo le ' + R1 + ' domande uscite davvero. Prima quelle che non hai ancora visto.', ex: 'Solo i ' + c('ex') + ' quiz di Exercise. Prima quelli che non hai ancora visto.', su: 'Solo le ' + c('su') + ' domande della raccolta di Paola Suria. Prima quelle che non hai ancora visto.', new: 'Solo domande nuove, costruite sui tipi del test: i numeri cambiano sempre.' }[k]; }
     const n = T2.REAL.filter(q => q.it === it_()).length;
-    return { '': it_() === 2 ? 'Circa metà dal Poliquiz, le altre uscite all’esame o nuove dello stesso tipo.' : 'Domande uscite davvero mescolate a domande nuove dello stesso tipo.', real: 'Solo le ' + n + ' domande uscite alle prove vere. Prima quelle che non hai ancora visto.', pq: 'Solo domande del Poliquiz, più spesso quelle che tornano di più.', new: 'Solo domande nuove, costruite sui tipi d’esame: ogni volta cambiano.' }[k];
+    return { '': 'Pesca da tutto: ' + (it_() === 2 ? 'domande uscite, Poliquiz, prove dei prof e della tutor, banca del corso' : 'domande uscite, i 20 test del PDF, banca del corso') + ' e domande nuove. Escono tutti i 20 argomenti, e domande e tipi delle ultime prove non tornano subito.', ord: 'Gli argomenti escono con la frequenza delle prove vere, quindi quelli che capitano spesso tornano spesso. Le domande cambiano.', real: 'Solo le ' + n + ' domande uscite alle prove vere, prima quelle che non hai ancora visto. Dopo ' + Math.floor(n / 15) + ' test le hai viste quasi tutte e ricominciano.', pq: 'Solo domande del Poliquiz, più spesso quelle che tornano di più.', new: 'Solo domande nuove: quelle costruite sui tipi d’esame, con numeri sempre diversi, e quelle della banca del corso.' }[k];
   }
   const on = (q, f) => { const b = main.querySelector(q); if (b) b.onclick = f; }, all = (q, f) => main.querySelectorAll(q).forEach(b => b.onclick = () => f(b));
   function simHome() {
@@ -7734,8 +7734,19 @@ const FLOW = (() => {
     const n = $('#tnext2'), k = EX[view.i].k, nx = L ? EX.findIndex((t, i) => i > view.i && (t.k === 'real') === (k === 'real')) : 0; n.disabled = nx < 0; n.textContent = L ? 'Traccia successiva →' : 'Un’altra a caso →'; n.onclick = () => (L ? go({ v: 'trace', i: nx }) : nextTrace());
     const e = store.ex[EX[view.i].id], sc = exScore(EX[view.i]); if (e && sc && sc.n === sc.all && !e.at) { e.at = Date.now(); save(); } }; }
   /* domanda di riserva per la simulazione di chimica, dagli argomenti senza domande vere */
-  function bankQ(k) { const L = ADV && ADV.T[k] ? ADV.T[k].items : null; if (!L) return null; const i = Math.floor(Math.random() * L.length), x = L[i]; if (!x.o || x.o.length !== 5) return null; const M = x.g != null && ADV.M ? ADV.M[x.g] : null; return { id: 'b' + it_() + '.' + k + '.' + i, it: it_(), k, src: 'bank', q: x.t, o: x.o, c: x.c, e: (M ? M[0] + '<br>' : '') + (Array.isArray(x.m) ? x.m.join('<br>') : x.m) }; }
-  function redo(qs) { const q = qs.shift(); if (!q) { go({ v: 'home', tab: AN ? 'exam' : 'sims' }); return; } const k = KS(q); let x = q.src === 'bank' ? null : T2.twinOf(q); if (x && KS(x) !== k) x = null; qs.forEach(z => { if (z.g && T2.GEN().G[z.g]) ses(KS(z)).back.push({ i: -1, ty: z.g, at: 0 }); }); if (x && U(k)) go(blank(k, push(k, fromQ(x, 'g')), [])); else allena(k); }
+  /* le domande della banca (e dei 20 test del PDF, 1° itinere) che stanno bene in una prova: a scelta multipla con 4 o 5 risposte.
+     La domanda completa si prepara solo quando viene scelta (pronta) */
+  const BNC = {};
+  function banca(it) {
+    if (!CH || it !== it_() || !ADV || !ADV.T || !DB) return []; if (BNC[it]) return BNC[it]; const L = [];
+    const idea = (D, x) => (D.M && x.g != null && D.M[x.g] ? D.M[x.g][0] + '<br>' : ''), testo = x => (Array.isArray(x.m) ? x.m.join('<br>') : x.m || '');
+    const una = (id, k, src, x, D, l) => { if (!x.o || x.o.length < 4 || x.o.length > 5 || x.c == null) return; const q = { id, it, k: +k, src, q: x.t, ty9: l + k + ':' + x.g, bg: x.g }; q.pronta = () => ({ id, it, k: +k, src, q: x.t, o: x.o, c: x.c, bg: x.g, ty9: q.ty9, e: idea(D, x) + testo(x) }); L.push(q); };
+    for (let k = 1; k <= 20; k++) { const t = ADV.T[k]; if (t) t.items.forEach((x, i) => una('b' + it + '.' + k + '.' + i, k, 'bank', x, ADV, 'a')); }
+    if (it === 1) DB.sims.forEach(z => { if (z.src === 'pdf') z.q.forEach((x, j) => una('p1.' + x.k + '.' + z.n + '-' + j, x.k, 'pdf', x, DB, 'b')); });
+    return (BNC[it] = L);
+  }
+  const dellaBanca = q => { if (q.src === 'bank') { const a = String(q.id).split('.'); return +a[0].slice(1) === it_() && ADV && ADV.T[a[1]] ? [ADV.T[a[1]].items[+a[2]], 'adv'] : null; } if (q.src === 'pdf' && it_() === 1 && DB) { const m = /\.(\d+)-(\d+)$/.exec(q.id), z = m && DB.sims.find(y => y.src === 'pdf' && y.n === +m[1]); return z ? [z.q[+m[2]], 'base'] : null; } return null; };
+  function redo(qs) { const q = qs.shift(); if (!q) { go({ v: 'home', tab: AN ? 'exam' : 'sims' }); return; } const k = KS(q); let x = q.src === 'bank' || q.src === 'pdf' ? null : T2.twinOf(q); if (x && KS(x) !== k) x = null; qs.forEach(z => { if (z.g && T2.GEN().G[z.g]) ses(KS(z)).back.push({ i: -1, ty: z.g, at: 0 }); }); if (x && U(k)) go(blank(k, push(k, fromQ(x, 'g')), [])); else allena(k); }
 
   /* ---------------------------------------------------------------- pagina degli argomenti */
   const FQ = {}; if (T2) T2.REAL.forEach(q => { const key = (CH ? q.it + ':' : '') + q.k; FQ[key] = (FQ[key] || 0) + Math.max(1, (q.nums || []).length); if (KS(q) !== q.k) FQ[(q.it || 2) + ':' + KS(q)] = (FQ[(q.it || 2) + ':' + KS(q)] || 0) + 1; }); POL.forEach(q => { if (q.f === 'pq') FQ['2:' + q.k] = (FQ['2:' + q.k] || 0) + q.n * .12; });
@@ -7828,7 +7839,7 @@ const FLOW = (() => {
   { const g4 = go; go = function (v) { const r = g4.call(this, v); if (view.v === 'arg') { if (typeof setTab === 'function') setTab(AN ? 'quiz' : 'topics'); renderArg(); window.scrollTo(0, 0); } return r; }; }
   { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML) { if (view.v === 'topic' && !view.poli && !view.sch) { go({ v: 'arg', k: view.k >= 100 ? par(view.k) : view.k }); return true; } if (view.v === 'arg') { go({ v: 'home', tab: AN ? 'quiz' : 'topics' }); return true; } } return b0 ? b0.apply(this, arguments) : false; }; }
   const num = k => (ELE(k) ? ELE(k).p + '.' + ELE(k).n : k);
-  return { studia, KS, num, par, allena, tipi, partiDi, U, pickNext, nextPoli, polStat, simHome, sol: q => soluz(fromQ(q, q.src === 'gem' ? 'g' : 'r'), +q.k), simStart, nextTrace, redo, bankQ, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => (x.S === 'a' && x.I === i) || (x.Q && x.Q.ai === i && x.S === 'r')), clear: () => { for (const k in cache) delete cache[k]; } };
+  return { studia, KS, num, par, allena, tipi, partiDi, U, pickNext, nextPoli, polStat, simHome, sol: q => { const b = CH ? dellaBanca(q) : null; return b && b[0] && b[0].t === q.q ? solHTML(b[0], b[1]) : soluz(fromQ(q, q.src === 'gem' ? 'g' : 'r'), +q.k); }, simStart, nextTrace, redo, banca, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => (x.S === 'a' && x.I === i) || (x.Q && x.Q.ai === i && x.S === 'r')), clear: () => { for (const k in cache) delete cache[k]; } };
 })();
 
 </script>

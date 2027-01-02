@@ -5180,7 +5180,7 @@ const PROVE = (() => {
   }
   let IX = null;
   const byId = id => { if (!IX) { IX = {}; if (typeof T270 !== 'undefined') T270.REAL.concat(T270.TWIN, T270.POLI).forEach(q => { IX[q.id] = q; }); } return IX[id]; };
-  const chiudi = q => (q.src !== 'gem' && q.src !== 'bank' && byId(q.id) ? { r: q.id } : { g: q.g, k: q.k, it: q.it, src: q.src, q: q.q, o: q.o, c: q.c, e: q.e });
+  const chiudi = q => (q.src !== 'gem' && q.src !== 'bank' && q.src !== 'pdf' && byId(q.id) ? { r: q.id } : { id: q.src === 'bank' || q.src === 'pdf' ? q.id : undefined, bg: q.bg, g: q.g, k: q.k, it: q.it, src: q.src, q: q.q, o: q.o, c: q.c, e: q.e });
   const apri = q => (q.r != null ? byId(q.r) : q);
   function put(x) { const o = rd(), i = o.a.findIndex(y => y.t === x.t && y.s === x.s); if (i >= 0) o.a[i] = x; else o.a.push(x); wr(o); }
   const has = t => rd().a.some(x => x.t === t && x.s === SID);
@@ -7004,45 +7004,48 @@ const T270 = (() => {
     });
     const out = C.salva(); return kd === 'ord' ? out : shuffle(out);
   }
-  /* Chimica: gli argomenti escono con la frequenza che hanno nelle prove vere; per ognuno una domanda uscita, una dei prof o una dello stesso tipo.
-     Le domande viste nelle ultime simulazioni non tornano subito. */
-  function buildSim(it) {
-    if (SLOTS) return buildSlots('');
-    const N = F.n, s = st(), rec = new Set(s.rec || []), g = GEN(), W = {}, cnt = {}, out = [], ids = new Set(), typ = new Set();
-    Object.keys(D.topics).forEach(key => { const [a, k] = key.split(':').map(Number); if (a === it && k <= 20) W[k] = .4; });
-    REAL.forEach(q => { if (q.it === it) W[q.k] += Math.max(1, (q.nums || []).length); });
-    POLI.forEach(q => { if (q.it === it && q.f === 'pq') W[q.k] = (W[q.k] || .4) + q.n * .12; });
-    TWIN.forEach(q => { if (q.it === it) W[q.k] = (W[q.k] || .4) + (q.src === 'auto' ? .5 : .15); });
-    const add = q => { if (!q || ids.has(q.id) || (q.g && q.g !== 'conc' && typ.has(q.g))) return false; ids.add(q.id); if (q.g) typ.add(q.g); out.push(q); cnt[q.k] = (cnt[q.k] || 0) + 1; return true; };
-    const fresh = a => { const f = a.filter(q => !rec.has(q.id) && !ids.has(q.id)); return shuffle(f.length ? f : a.filter(q => !ids.has(q.id))); };
-    const max = k => (W[k] >= 7 ? 3 : 2);
-    for (let t = 0; t < 400 && out.length < N; t++) {
-      const ks = Object.keys(W).map(Number).filter(k => (cnt[k] || 0) < max(k)); let x = Math.random() * ks.reduce((a, k) => a + W[k], 0), k = ks[0]; for (const y of ks) { x -= W[y]; if (x <= 0) { k = y; break; } }
-      const real = () => fresh(REAL.filter(q => q.it === it && q.k === k))[0], prof = () => fresh(TWIN.filter(q => q.it === it && q.k === k))[0];
-      const gen = () => { const ty = shuffle(g.list().filter(z => g.G[z].it === it && g.G[z].k === k && !g.G[z].solo && !typ.has(z))); return ty.length ? gem(ty[0]) : null; }, bank = () => (window.FLOW ? FLOW.bankQ(k) : null);
-      const poli = () => { const L = POLI.filter(q => q.it === it && q.k === k), a = fresh(L.filter(q => q.f === 'pq')), b = fresh(L.filter(q => q.f !== 'pq')); return Math.random() < .85 ? a[0] || b[0] : b[0] || a[0]; };
-      const r = Math.random(), ord = POLI.length && it === 2 ? (r < .5 ? [poli, real, gen, prof] : r < .7 ? [real, poli, gen, prof] : r < .92 ? [gen, poli, prof, real] : [prof, gen, poli, real]) : r < .42 ? [real, gen, prof, bank] : r < .62 ? [prof, gen, real, bank] : r < .92 ? [gen, prof, real, bank] : [bank, gen, prof, real];
-      for (const f of ord) if (add(f())) break;
+  /* ---------- Chimica: la scelta delle domande ----------
+     Prima l'argomento, poi la fonte, poi la domanda. Entrano tutte le fonti: domande uscite, Poliquiz, prove dei prof e della tutor,
+     test del PDF del corso, banca del corso e tutti i tipi generati. Ogni itinere ricorda domande, tipi e argomenti delle ultime prove:
+     quello che è appena uscito torna solo quando non c'è di meglio. */
+  const CQ = 900, CT = 240, CK = 60;      /* memoria: 60 prove di domande, 16 di tipi, 4 di argomenti */
+  const tipoQ = q => q.ty9 || (q.g && q.g !== 'conc' ? 'g:' + (ALIAS[q.g] || q.g) : 'm:' + modello(q));
+  const PEX = {}; REAL.forEach(q => { const a = PEX[q.it] = PEX[q.it] || {}; a[q.k] = (a[q.k] || 0) + Math.max(1, (q.nums || []).length); }); POLI.forEach(q => { if (q.f === 'pq') { const a = PEX[q.it] = PEX[q.it] || {}; a[q.k] = (a[q.k] || 0) + (q.n || 1) * .12; } });
+  const QUOTE = { 1: { '': { real: .28, pdf: .22, gen: .24, banca: .26 }, ord: { real: .42, gen: .28, pdf: .16, banca: .14 } },
+    2: { '': { pq: .38, real: .17, prof: .11, gen: .18, banca: .1, q6: .06 }, ord: { pq: .48, real: .2, prof: .08, gen: .22, q6: .02 } } };
+  const NUOVE = { gen: .6, banca: .4 };
+  function buildChim(it, kd) {
+    const s = st(), g = GEN(), N = F.n, mem = (s.cr = s.cr || {})[it] || { q: (s.rec || []).slice(), t: [], k: [] };
+    const eta = L => { const m = new Map(); L.forEach((x, i) => m.set(x, (i + 1) / L.length)); return m; }, mq = eta(mem.q), mt = eta(mem.t);
+    const ids = new Set(), tt = new Set(), cnt = {}, out = [], banca = (typeof FLOW !== 'undefined' && FLOW.banca ? FLOW.banca(it) : []);
+    const vt = t => (tt.has(t) ? 20 : mt.has(t) ? 1.5 + 4 * mt.get(t) : 0);
+    const voto = (q, c) => (mq.has(q.id) ? 5 + 6 * mq.get(q.id) : s.q[q.id] ? 1.2 : 0) + vt(tipoQ(q)) + (c ? -Math.log(1 - Math.random()) / Math.max(1, q.n || 1) * 2 : Math.random() * 1.2);
+    const meglio = (L, c, piu) => { let b = null, v = 1e9; for (const q of L) { if (ids.has(q.id)) continue; const x = voto(q, c) + (piu ? piu(q) : 0); if (x < v) { v = x; b = q; } } return b && { q: b, v }; };
+    const metti = q => { ids.add(q.id); tt.add(tipoQ(q)); if (q.g && q.g !== 'conc') tt.add('g:' + (ALIAS[q.g] || q.g)); tt.add('m:' + modello(q)); cnt[q.k] = (cnt[q.k] || 0) + 1; out.push(q); };
+    const mie = (L, f) => L.filter(q => q.it === it && (!f || q.f === f));
+    const FON = { real: mie(REAL).concat(it === 1 ? mie(TWIN) : []), prof: mie(TWIN), pq: mie(POLI, 'pq'), q6: mie(POLI, 'q6'), pdf: banca.filter(q => q.src === 'pdf'), banca: banca.filter(q => q.src === 'bank') };
+    const genera = k => { const T = g.list().filter(z => g.G[z].it === it && g.G[z].k === k).map(z => [z, vt('g:' + z) + Math.random() * 1.2]).sort((a, b) => a[1] - b[1]); for (const [z, v] of T.slice(0, 4)) { for (let n = 0; n < 2; n++) { const q = gem(z, it); if (!q) break; const m = 'm:' + modello(q); if (!tt.has(m) || n) return { q, v: v + (tt.has(m) ? 20 : 0) }; } } return null; };
+    if (kd === 'real' || kd === 'pq') {      /* una fonte sola: prima quelle mai viste, al massimo due o tre per argomento */
+      const L = kd === 'pq' ? FON.pq : mie(REAL); while (out.length < N) { const b = meglio(L, kd === 'pq', q => [0, 2.5, 6, 11, 17][Math.min(4, cnt[q.k] || 0)]); if (!b) break; metti(b.q); }
+    } else {
+      /* quali argomenti: pesati sulle prove vere, ma chi manca da più prove passa avanti; il secondo posto nella stessa prova solo agli argomenti che escono tanto */
+      const ord = kd === 'ord', P = PEX[it] || {}, tot = Object.values(P).reduce((a, b) => a + b, 0) || 1, ult = k => { const i = mem.k.lastIndexOf(k); return i < 0 ? 3 : Math.min(3, Math.floor((mem.k.length - 1 - i) / N)); }, E = [];
+      for (let k = 1; k <= 20; k++) { const x = 20 * (P[k] || 0) / tot, w = ord ? x + .12 : .55 + Math.sqrt(x), b = ord ? [.8, 1.3, 1.8, 2.2][ult(k)] : [.55, 1.4, 3, 6][ult(k)]; let t = 0; for (let n = 0; n < (x > 1.6 ? 3 : 2); n++) { t += -Math.log(1 - Math.random()) / (w * b * (n ? (ord ? .7 : .3) : 1)); E.push([t, k]); } }
+      const ks = E.sort((a, b) => a[0] - b[0]).slice(0, N).map(x => x[1]), Q = kd === 'new' ? NUOVE : QUOTE[it][ord ? 'ord' : ''];
+      shuffle(ks).forEach(k => {
+        let r = Math.random(), f0 = ''; for (const f in Q) { r -= Q[f]; if (r <= 0) { f0 = f; break; } } let b = null;
+        for (const f in Q) { const c = f === 'gen' ? genera(k) : meglio(FON[f].filter(q => q.k === k), f === 'pq'); if (!c) continue; c.v += f === f0 ? 0 : (f === 'banca' ? 4.6 : f === 'q6' ? 3.4 : 1.6) + Math.random(); if (!b || c.v < b.v) b = c; }
+        if (b) metti(b.q.pronta ? b.q.pronta() : b.q);
+      });
     }
-    s.rec = (s.rec || []).concat(out.filter(q => q.src !== 'gem').map(q => q.id)).slice(-150); sv(s);
-    return shuffle(out);
+    mem.q = mem.q.concat(out.filter(q => q.src !== 'gem').map(q => q.id)).slice(-CQ); mem.t = mem.t.concat([...tt]).slice(-CT * 2); mem.k = mem.k.concat(out.map(q => q.k)).slice(-CK);
+    s.cr[it] = mem; sv(s); return shuffle(out);
   }
 
   /* che domande vuoi: 'real' solo quelle uscite all'esame, 'pq' solo il Poliquiz, 'new' solo nuove, altrimenti miste come all'esame */
-  const kinds = it => SLOTS ? [['', 'Varia'], ['ord', 'Come al test'], ['real', 'Solo uscite al test'], ['ex', 'Solo Exercise'], ['su', 'Solo Suria'], ['new', 'Solo nuove']] : [['', 'Come al test'], ['real', 'Solo uscite al test']].concat(!SLOTS && it === 2 && POLI.length ? [['pq', 'Solo Poliquiz']] : [], [['new', 'Solo nuove']]);
-  function buildKind(it, kd) {
-    if (SLOTS) return buildSlots(kd || ''); if (!kd) return buildSim(it);
-    const s = st(), g = GEN(), rec = s.rec || [], old = q => { const i = rec.lastIndexOf(q.id); return i < 0 ? (s.q[q.id] ? 0 : -1) : i + 1; }, byOld = a => shuffle(a).sort((x, y) => old(x) - old(y)), out = [], ids = new Set(), typ = new Set(), cnt = {};
-    const add = (q, max) => { if (!q || ids.has(q.id) || (max && ((cnt[q.k] || 0) >= max || (q.g && q.g !== 'conc' && typ.has(q.g))))) return false; ids.add(q.id); if (q.g) typ.add(q.g); cnt[q.k] = (cnt[q.k] || 0) + 1; out.push(q); return true; };
-    if (kd === 'new') {
-      const ty = sortTypes(g.list().filter(z => g.G[z].it === it && !g.G[z].solo)); for (const max of [2, 3, 0]) for (const t of ty) if (out.length < F.n) add(gem(t), max);
-    } else {
-      let L = byOld((kd === 'pq' ? POLI.filter(q => q.f === 'pq') : REAL).filter(q => q.it === it)); if (kd === 'pq') { const w = new Map(L.map(q => [q, old(q) >= 0 ? 9 + old(q) : -Math.log(1 - Math.random()) / Math.max(1, q.n || 1)])); L = L.sort((a, b) => w.get(a) - w.get(b)); }
-      for (const max of [2, 3, 0]) for (const q of L) if (out.length < F.n) add(q, max);
-    }
-    s.rec = rec.concat(out.filter(q => q.src !== 'gem').map(q => q.id)).slice(-150); sv(s);
-    return shuffle(out);
-  }
+  const kinds = it => SLOTS ? [['', 'Varia'], ['ord', 'Come al test'], ['real', 'Solo uscite al test'], ['ex', 'Solo Exercise'], ['su', 'Solo Suria'], ['new', 'Solo nuove']] : [['', 'Varia'], ['ord', 'Come al test'], ['real', 'Solo uscite al test']].concat(!SLOTS && it === 2 && POLI.length ? [['pq', 'Solo Poliquiz']] : [], [['new', 'Solo nuove']]);
+  const buildSim = it => (SLOTS ? buildSlots('') : buildChim(it, ''));
+  const buildKind = (it, kd) => (SLOTS ? buildSlots(kd || '') : buildChim(it, kd || ''));
 
   /* ---------------------------------------------------------------- navigazione */
   let mainEl = null, tick = 0;
@@ -7073,7 +7076,7 @@ const T270 = (() => {
   /* ---------------------------------------------------------------- domanda (allenamento) */
   function qHTML(q, idx, opt) {
     opt = opt || {};
-    const lab = q.src === 'real' ? 'Domanda vera' + (q.nums && q.nums.length > 1 ? ' (uscita ' + q.nums.length + ' volte)' : '') + (q.tut ? ' · ripresa dalla tutor' : '') : q.src === 'auto' ? 'Autovalutazione dei prof, n. ' + q.n : q.src === 'poli' ? ({ pq: 'Dal Poliquiz', ex: 'Dai quiz Exercise', su: 'Raccolta Suria' }[q.f] || 'Dalla banca di quiz') : q.src === 'tutor' ? 'Prova della tutor' : q.src === 'twin' ? 'Gemella scritta a mano' : 'Gemella generata';
+    const lab = q.src === 'real' ? 'Domanda vera' + (q.nums && q.nums.length > 1 ? ' (uscita ' + q.nums.length + ' volte)' : '') + (q.tut ? ' · ripresa dalla tutor' : '') : q.src === 'auto' ? 'Autovalutazione dei prof, n. ' + q.n : q.src === 'poli' ? ({ pq: 'Dal Poliquiz', ex: 'Dai quiz Exercise', su: 'Raccolta Suria' }[q.f] || 'Dalla banca di quiz') : q.src === 'tutor' ? 'Prova della tutor' : q.src === 'bank' ? 'Dalla banca del corso' : q.src === 'pdf' ? 'Dai test del PDF del corso' : q.src === 'twin' ? 'Gemella scritta a mano' : 'Gemella generata';
     return '<article class="t2-q"><div class="t2-kick"><span class="t2-src ' + q.src + '">' + lab + '</span><span>' + esc(kickName(q)) + '</span></div>' +
       '<div class="t2-stem">' + Rx(q.q) + '</div><div class="t2-opts" role="radiogroup">' +
       q.o.map((o, i) => '<button class="t2-o" role="radio" aria-checked="' + (opt.sel === i) + '" data-o="' + i + '"><span class="t2-l">(' + L5[i] + ')</span><span class="t2-t">' + Rx(o) + '</span></button>').join('') + '</div>' +
@@ -7122,11 +7125,11 @@ const T270 = (() => {
   const conti = r => { const b = r.n - r.ok - r.bad; return r.ok + (r.ok === 1 ? ' giusta' : ' giuste') + ', ' + r.bad + (r.bad === 1 ? ' sbagliata' : ' sbagliate') + (b ? ', ' + b + ' in bianco' : ''); };
   /* una domanda corretta: opzioni, la tua, la giusta, spiegazione */
   const spiegaQ = q => { let h = ''; try { h = typeof FLOW !== 'undefined' && FLOW.sol ? FLOW.sol(q) : ''; } catch (e) { h = ''; } return h ? '<div class="flow t2-sol"><div class="sol">' + h + '</div></div>' : '<div class="t2-exp"><div class="bt">Perché</div><p>' + Rx(q.e) + '</p></div>'; };
-  const fonte = q => (q.src === 'real' ? 'Uscita al test' : q.f === 'ex' ? 'Dai quiz Exercise' : q.f === 'su' ? 'Raccolta Suria' : 'Domanda nuova') + ' · ' + esc(topicName(q.it, q.k));
+  const fonte = q => (q.src === 'real' ? 'Uscita al test' : q.src === 'bank' ? 'Dalla banca del corso' : q.src === 'pdf' ? 'Dai test del PDF del corso' : q.src === 'tutor' ? 'Prova della tutor' : q.src === 'auto' ? 'Autovalutazione dei prof' : q.f === 'pq' ? 'Dal Poliquiz' : q.f === 'q6' ? 'Dalla banca di quiz' : q.f === 'ex' ? 'Dai quiz Exercise' : q.f === 'su' ? 'Raccolta Suria' : 'Domanda nuova') + ' · ' + esc(topicName(q.it, q.k));
   function revItem(q, a, n, nota) {
     const good = a === q.c;
     return '<details class="t2-ri ' + (a == null ? 'skip' : good ? 'ok' : 'bad') + '" data-nk="' + q.k + '"><summary><span class="t2-rn num">' + n + '</span><span class="t2-rs">' + Rx(cut(q.q, 140)) + '</span><span class="t2-rv">' + (nota || (a == null ? 'non data' : good ? 'giusta' : 'sbagliata')) + '</span></summary>' +
-      '<div class="t2-rb">' + (SLOTS ? '<p class="muted small t2-da">' + fonte(q) + '</p>' : '') + (String(q.q).length > 140 ? '<div class="t2-stem">' + Rx(q.q) + '</div>' : '') + '<ul class="t2-ro">' + q.o.map((o, i) => '<li class="' + (i === q.c ? 'ok' : i === a ? 'bad' : '') + '"><span class="t2-l">(' + L5[i] + ')</span> ' + Rx(o) + (i === a ? ' <em>← la tua</em>' : '') + '</li>').join('') + '</ul>' + spiegaQ(q) + '</div></details>';
+      '<div class="t2-rb">' + '<p class="muted small t2-da">' + fonte(q) + '</p>' + (String(q.q).length > 140 ? '<div class="t2-stem">' + Rx(q.q) + '</div>' : '') + '<ul class="t2-ro">' + q.o.map((o, i) => '<li class="' + (i === q.c ? 'ok' : i === a ? 'bad' : '') + '"><span class="t2-l">(' + L5[i] + ')</span> ' + Rx(o) + (i === a ? ' <em>← la tua</em>' : '') + '</li>').join('') + '</ul>' + spiegaQ(q) + '</div></details>';
   }
   /* tutti gli errori delle prove passate, per argomento: prima gli argomenti dove se ne fanno di più */
   function errori(it) {
@@ -8689,7 +8692,7 @@ const FLOW = (() => {
   const KS = q => {
     if (!CH) { const M = PK[0][+q.k]; return M ? M.q[q.id] || M.g[q.g] || +q.k : +q.k; } const it = q.it || it_(), k = +q.k, M = PK[it][k];
     if (it === 2 && k === 20) { if (!ELD) return k; if (q.src === 'gem') return ELD.g[q.g] || 20; if (q.src === 'bank') return ELD.a[+String(q.id).split('.')[2]] || 20; return ELD.q[q.id] || ELD.g[q.g] || 20; }
-    if (!M) return k; if (q.src === 'bank') { const A = it === it_() && ADV && ADV.T[k], x = A && A.items[+String(q.id).split('.')[2]]; return x ? M.a[x.g] || M.t : k; }
+    if (!M) return k; if (q.src === 'pdf') return M.b[q.bg] || M.t; if (q.src === 'bank') { const A = it === it_() && ADV && ADV.T[k], x = A && A.items[+String(q.id).split('.')[2]]; return x ? M.a[x.g] || M.t : k; }
     return M.g[q.g] || M.q[q.id] || M.t;
   };
   const sezX = (x, k) => { if (x.Q) return KS(x.Q); if (!CH) return k * 100 + 1 + +PK[0][k].B[x.I]; if (it_() === 2 && k === 20) return x.S === 'b' ? ELD.b[x.I] : ELD.a[x.I]; const M = PK[it_()][k]; return (x.S === 'b' ? M.b : M.a)[x.g] || M.t; };
@@ -8997,7 +9000,7 @@ const FLOW = (() => {
   function kindTxt(k) {
     if (AN) { const c = f => T2.POLI.filter(q => q.f === f).length, R1 = T2.REAL.filter(q => q.it <= 15).length; return { '': 'Pesca da tutto: ' + (R1 + T2.POLI.length) + ' domande più quelle nuove. Argomenti e ordine cambiano ogni volta, e i modelli di domanda delle ultime prove non tornano subito.', ord: 'Una domanda per ogni posizione del test, nello stesso ordine dell’esame. La fonte cambia ogni volta.', real: 'Solo le ' + R1 + ' domande uscite davvero. Prima quelle che non hai ancora visto.', ex: 'Solo i ' + c('ex') + ' quiz di Exercise. Prima quelli che non hai ancora visto.', su: 'Solo le ' + c('su') + ' domande della raccolta di Paola Suria. Prima quelle che non hai ancora visto.', new: 'Solo domande nuove, costruite sui tipi del test: i numeri cambiano sempre.' }[k]; }
     const n = T2.REAL.filter(q => q.it === it_()).length;
-    return { '': it_() === 2 ? 'Circa metà dal Poliquiz, le altre uscite al test o nuove dello stesso tipo.' : 'Domande uscite davvero mescolate a domande nuove dello stesso tipo.', real: 'Solo le ' + n + ' domande uscite alle prove vere. Prima quelle che non hai ancora visto.', pq: 'Solo domande del Poliquiz, più spesso quelle che tornano di più.', new: 'Solo domande nuove, costruite sui tipi del test: ogni volta cambiano.' }[k];
+    return { '': 'Pesca da tutto: ' + (it_() === 2 ? 'domande uscite, Poliquiz, prove dei prof e della tutor, banca del corso' : 'domande uscite, i 20 test del PDF, banca del corso') + ' e domande nuove. Escono tutti i 20 argomenti, e domande e tipi delle ultime prove non tornano subito.', ord: 'Gli argomenti escono con la frequenza delle prove vere, quindi quelli che capitano spesso tornano spesso. Le domande cambiano.', real: 'Solo le ' + n + ' domande uscite alle prove vere, prima quelle che non hai ancora visto. Dopo ' + Math.floor(n / 15) + ' test le hai viste quasi tutte e ricominciano.', pq: 'Solo domande del Poliquiz, più spesso quelle che tornano di più.', new: 'Solo domande nuove: quelle costruite sui tipi del test, con numeri sempre diversi, e quelle della banca del corso.' }[k];
   }
   const on = (q, f) => { const b = main.querySelector(q); if (b) b.onclick = f; }, all = (q, f) => main.querySelectorAll(q).forEach(b => b.onclick = () => f(b));
   function simHome() {
@@ -9088,8 +9091,19 @@ const FLOW = (() => {
     const n = $('#tnext2'), k = EX[view.i].k, nx = L ? EX.findIndex((t, i) => i > view.i && (t.k === 'real') === (k === 'real')) : 0; n.disabled = nx < 0; n.textContent = L ? 'Traccia successiva →' : 'Un’altra a caso →'; n.onclick = () => (L ? go({ v: 'trace', i: nx }) : nextTrace());
     const e = store.ex[EX[view.i].id], sc = exScore(EX[view.i]); if (e && sc && sc.n === sc.all && !e.at) { e.at = Date.now(); save(); } }; }
   /* domanda di riserva per la simulazione di chimica, dagli argomenti senza domande vere */
-  function bankQ(k) { const L = ADV && ADV.T[k] ? ADV.T[k].items : null; if (!L) return null; const i = Math.floor(Math.random() * L.length), x = L[i]; if (!x.o || x.o.length !== 5) return null; const M = x.g != null && ADV.M ? ADV.M[x.g] : null; return { id: 'b' + it_() + '.' + k + '.' + i, it: it_(), k, src: 'bank', q: x.t, o: x.o, c: x.c, e: (M ? M[0] + '<br>' : '') + (Array.isArray(x.m) ? x.m.join('<br>') : x.m) }; }
-  function redo(qs) { const q = qs.shift(); if (!q) { go({ v: 'home', tab: AN ? 'exam' : 'sims' }); return; } const k = KS(q); let x = q.src === 'bank' ? null : T2.twinOf(q); if (x && KS(x) !== k) x = null; qs.forEach(z => { if (z.g && T2.GEN().G[z.g]) ses(KS(z)).back.push({ i: -1, ty: z.g, at: 0 }); }); if (x && U(k)) go(blank(k, push(k, fromQ(x, 'g')), [])); else allena(k); }
+  /* le domande della banca (e dei 20 test del PDF, 1° itinere) che stanno bene in una prova: a scelta multipla con 4 o 5 risposte.
+     La domanda completa si prepara solo quando viene scelta (pronta) */
+  const BNC = {};
+  function banca(it) {
+    if (!CH || it !== it_() || !ADV || !ADV.T || !DB) return []; if (BNC[it]) return BNC[it]; const L = [];
+    const idea = (D, x) => (D.M && x.g != null && D.M[x.g] ? D.M[x.g][0] + '<br>' : ''), testo = x => (Array.isArray(x.m) ? x.m.join('<br>') : x.m || '');
+    const una = (id, k, src, x, D, l) => { if (!x.o || x.o.length < 4 || x.o.length > 5 || x.c == null) return; const q = { id, it, k: +k, src, q: x.t, ty9: l + k + ':' + x.g, bg: x.g }; q.pronta = () => ({ id, it, k: +k, src, q: x.t, o: x.o, c: x.c, bg: x.g, ty9: q.ty9, e: idea(D, x) + testo(x) }); L.push(q); };
+    for (let k = 1; k <= 20; k++) { const t = ADV.T[k]; if (t) t.items.forEach((x, i) => una('b' + it + '.' + k + '.' + i, k, 'bank', x, ADV, 'a')); }
+    if (it === 1) DB.sims.forEach(z => { if (z.src === 'pdf') z.q.forEach((x, j) => una('p1.' + x.k + '.' + z.n + '-' + j, x.k, 'pdf', x, DB, 'b')); });
+    return (BNC[it] = L);
+  }
+  const dellaBanca = q => { if (q.src === 'bank') { const a = String(q.id).split('.'); return +a[0].slice(1) === it_() && ADV && ADV.T[a[1]] ? [ADV.T[a[1]].items[+a[2]], 'adv'] : null; } if (q.src === 'pdf' && it_() === 1 && DB) { const m = /\.(\d+)-(\d+)$/.exec(q.id), z = m && DB.sims.find(y => y.src === 'pdf' && y.n === +m[1]); return z ? [z.q[+m[2]], 'base'] : null; } return null; };
+  function redo(qs) { const q = qs.shift(); if (!q) { go({ v: 'home', tab: AN ? 'exam' : 'sims' }); return; } const k = KS(q); let x = q.src === 'bank' || q.src === 'pdf' ? null : T2.twinOf(q); if (x && KS(x) !== k) x = null; qs.forEach(z => { if (z.g && T2.GEN().G[z.g]) ses(KS(z)).back.push({ i: -1, ty: z.g, at: 0 }); }); if (x && U(k)) go(blank(k, push(k, fromQ(x, 'g')), [])); else allena(k); }
 
   /* ---------------------------------------------------------------- pagina degli argomenti */
   const FQ = {}; if (T2) T2.REAL.forEach(q => { const key = (CH ? q.it + ':' : '') + q.k; FQ[key] = (FQ[key] || 0) + Math.max(1, (q.nums || []).length); if (KS(q) !== q.k) FQ[(q.it || 2) + ':' + KS(q)] = (FQ[(q.it || 2) + ':' + KS(q)] || 0) + 1; }); POL.forEach(q => { if (q.f === 'pq') FQ['2:' + q.k] = (FQ['2:' + q.k] || 0) + q.n * .12; });
@@ -9182,7 +9196,7 @@ const FLOW = (() => {
   { const g4 = go; go = function (v) { const r = g4.call(this, v); if (view.v === 'arg') { if (typeof setTab === 'function') setTab(AN ? 'quiz' : 'topics'); renderArg(); window.scrollTo(0, 0); } return r; }; }
   { const b0 = window.appBack; window.appBack = function () { if (!$('#layer').innerHTML) { if (view.v === 'topic' && !view.poli && !view.sch) { go({ v: 'arg', k: view.k >= 100 ? par(view.k) : view.k }); return true; } if (view.v === 'arg') { go({ v: 'home', tab: AN ? 'quiz' : 'topics' }); return true; } } return b0 ? b0.apply(this, arguments) : false; }; }
   const num = k => (ELE(k) ? ELE(k).p + '.' + ELE(k).n : k);
-  return { studia, KS, num, par, allena, tipi, partiDi, U, pickNext, nextPoli, polStat, simHome, sol: q => soluz(fromQ(q, q.src === 'gem' ? 'g' : 'r'), +q.k), simStart, nextTrace, redo, bankQ, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => (x.S === 'a' && x.I === i) || (x.Q && x.Q.ai === i && x.S === 'r')), clear: () => { for (const k in cache) delete cache[k]; } };
+  return { studia, KS, num, par, allena, tipi, partiDi, U, pickNext, nextPoli, polStat, simHome, sol: q => { const b = CH ? dellaBanca(q) : null; return b && b[0] && b[0].t === q.q ? solHTML(b[0], b[1]) : soluz(fromQ(q, q.src === 'gem' ? 'g' : 'r'), +q.k); }, simStart, nextTrace, redo, banca, status, freq, ses, from: false, advIndex: (k, i) => U(k).items.findIndex(x => (x.S === 'a' && x.I === i) || (x.Q && x.Q.ai === i && x.S === 'r')), clear: () => { for (const k in cache) delete cache[k]; } };
 })();
 
 </script>
